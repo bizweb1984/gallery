@@ -1,0 +1,11 @@
+.row
+  .col-lg-6
+    %h1 Inventory Locations
+.row
+  .col-lg-12
+    = render :partial => "inventory_locations_grid", :locals =>  { :inventory_locations => @inventory_locations }
+- if can? :create, InventoryLocation
+  .row
+    .col-lg-12
+      = link_to 'New Inventory Location', new_admin_inventory_location_path, :class => "btn btn-primary"
+.modal.fade#history_content

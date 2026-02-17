@@ -1,0 +1,17 @@
+= grid(inventory_locations) do |g|
+  - g.column :name => "Name", :attribute => "name" do |inventory_location|
+    - inventory_location.name
+  - g.column :name => "Description", :attribute => "description" do |inventory_location|
+    - inventory_location.description
+  - g.column :name => "Last Inventoried", :attribute => "last_inventoried" do |inventory_location|
+    - inventory_location.last_inventoried
+  - g.column :class => "wice-grid-icons-columns" do |inventory_location|
+    - link_to edit_admin_inventory_location_path(inventory_location) do
+      %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, Inventory) ? "fa-pencil" : "fa-search-plus")}
+  - if can? :manage, Inventory
+    - g.column :class => "wice-grid-icons-columns" do |inventory_location|
+      - link_to admin_inventory_location_path(inventory_location), :method => :delete, :data => { :confirm => 'Are you sure?' } do
+        %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+    - g.column :class => "wice-grid-icons-columns" do |inventory_location|
+      - link_to history_admin_inventory_location_path(inventory_location), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true do
+        %i.fa.fa-history.fa-lg{:title => "History"}

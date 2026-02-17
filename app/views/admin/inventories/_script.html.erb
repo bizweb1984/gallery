@@ -1,0 +1,96 @@
+<script type='text/javascript'>
+  function typeahead_with_show_info(selector1, selector2) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: "<%= search_work_admin_inventories_path %>/?term=%QUERY",
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+      if($(selector2).val() != data.id) {
+        $(selector2).val(data.id);
+        $.ajax({
+          type: 'get',
+          dataType: 'script',
+          url: "/admin/inventories/show_work_info/"+data.id
+        });
+      }
+    });
+  }
+
+  function typeahead_with_updater(selector1, selector2) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: {
+        url: "<%= search_admin_inventory_locations_path %>/?term=%QUERY",
+        filter: function(parsedResponse) {
+          if (parsedResponse.length == 0) {
+            setTimeout(function() {
+              $("#inventory_location_name").val($("#search_inventory_location").val());
+              $("#inventory_location_warning").modal("show");
+            }, 1000)
+
+          }
+          return parsedResponse;
+        },
+      },
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+      if ($(selector2).val() != data.id) {
+        $(selector2).val(data.id);
+      }
+    });
+  }
+
+  typeahead_with_updater('#search_inventory_location', '#inventory_inventory_location_id');
+  $("#search_work").on("blur", function() {
+    $.ajax({
+      type: 'get',
+      url: "<%= search_work_admin_inventories_path %>",
+      data: {
+        term: $(this).val()
+      }
+    });
+  });
+
+  $("#search_work").on("keyup", function() {
+    $.ajax({
+      type: 'get',
+      url: "<%= search_work_admin_inventories_path %>",
+      data: {
+        term: $(this).val()
+      }
+    });
+  });
+
+  $("#search_work").on("focus", function() {
+    var inventoriableId = $("#search_work").val();
+    if (inventoriableId.length) {
+      $("#search_work").val("");
+    }
+  });
+
+  $("#inventory_button").click(function(event) {
+    if($("#new_inventory").length > 0) {
+      $("#new_inventory").submit();
+    }
+    if($("#edit_inventory").length > 0) {
+      $("#edit_inventory").submit();
+    }
+  });
+
+  $('body').on('click', '#no-added-inventory-location', function () {
+    $("#search_inventory_location").val("");
+  });
+
+  $("#undo-inventory").click(function(event) {
+    var last_inventoried = $(".inventory_history").last().attr("id");
+    var inventory_id = last_inventoried.split('_')[1];
+    $.ajax({
+      type: 'delete',
+      dataType: 'script',
+      url: "/admin/inventories/"+inventory_id+"/undo"
+    });
+  });
+
+</script>

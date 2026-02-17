@@ -1,0 +1,28 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Contact History
+.modal-body
+  .row
+    .col-lg-12
+      - if contact_changes.present?
+        %ul.list-group
+          - contact_changes.each do |contact_change|
+            %li.list-group-item
+              .row
+                .col-lg-3
+                  = slashed_date(contact_change.created_at)
+                .col-lg-8
+                  = raw(contact_change.content)
+        .row
+          .col-lg-12
+            .pagination.pagination-sm.non_border
+              = paginate contact_changes, :remote => true
+      - else
+        %h3
+          There's no history for this contact
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close

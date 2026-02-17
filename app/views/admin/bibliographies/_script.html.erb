@@ -1,0 +1,104 @@
+<script type='text/javascript'>
+  function typeahead_in_bibliography(selector1, selector2, path) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: path + "/?term=%QUERY",
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+      $(selector2).val(data.id);
+    });
+
+    myTypeAhead.on("keyup", function(evt, data) {
+      if($(selector1).val() == "") {
+        $(selector2).val("");
+      }
+    });
+  }
+
+  function toggle_important() {
+    var is_important = $('#bibliography_is_important').val();
+    if (is_important === "true"  || is_important === "1") {
+      $('#bibliography_is_important').val("false");
+      $('#important_biblio').text("Mark Important");
+      $("#important_message").text("The entry has been marked Not Important").fadeIn('slow').delay(3000).fadeOut('slow');
+    } else {
+      $('#bibliography_is_important').val("true");
+      $('#important_biblio').text("Marked Important");
+      $("#important_message").text("The entry has been marked Important").fadeIn('slow').delay(3000).fadeOut('slow');
+    }
+    if ($('#important_biblio').attr('data-id')) {
+      $.ajax({
+        type: 'post',
+        url: "<%= mark_important_admin_bibliographies_url %>",
+        data: {
+          id: $('#important_biblio').data("id")
+        }
+      });
+    }
+  }
+
+  if(window.location.href.indexOf("bibliographies") > -1) {
+    $("#bibliography_bibliography_type_id").change(function(event) {
+      $.get($(location).attr('href'), $(this), null, "script");
+      return false;
+    });
+  }
+
+  $("#bibliography_button").click(function(event) {
+    if($("#new_bibliography").length > 0) {
+      $("#new_bibliography").submit();
+    }
+    if($("#edit_bibliography").length > 0) {
+      $("#edit_bibliography").submit();
+    }
+  });
+
+  $('body').on('click', '.open_venue_overlay', function (){
+    $('#venue_overlay').modal('toggle');
+    typeahead_in_bibliography('#search_venue', '#venue_parent_id', '<%= search_admin_venues_path %>');
+    $('#venue_overlay').on('hidden.bs.modal', function () {
+      $('#venue_parent_id').val(null);
+      $('#search_venue').val(null);
+      $('#venue_venue_name').val(null);
+      $('#venue_address_attributes_street').val(null);
+      $('#venue_address_attributes_street2').val(null);
+      $('#venue_address_attributes_city').val(null);
+      $('#venue_address_attributes_state').val(null);
+      $('#venue_address_attributes_postal_code').val(null);
+      $('#venue_address_attributes_country').val(null);
+      $('#venue_contacts_attributes_0_phone').val(null);
+      $('#venue_contacts_attributes_0_website').val(null);
+      $('#venue_is_public_collection').val(null);
+    });
+  });
+
+  $('body').on('keypress', function(e){
+    if ( e.which == 13 && event.target.tagName != 'TEXTAREA' ) // Enter key = keycode 13
+      {
+          $(this).next().focus();  //Use whatever selector necessary to focus the 'next' input
+          return false;
+      }
+  });
+
+  var tainted = false;
+  $(document).ready(function() {
+    $(document).on('change', 'input', function() {
+      tainted = true;
+    });
+    $('#edit_bibliography').on('submit', function() {
+      tainted = false;
+    });
+    $('#new_bibliography').on('submit', function() {
+      tainted = false;
+    });
+  });
+//  window.onbeforeunload = function(e) {
+//    if (tainted) {
+//      var returnText = "You have not saved your changes. Are you sure you want to leave this page?";
+//      alert(returnText);
+//      (e || window.event).returnValue = returnText;
+//      return returnText;
+//    }
+//  };
+</script>

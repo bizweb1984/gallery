@@ -1,0 +1,55 @@
+= fields_for bibliography do |f|
+  = render :partial => 'default_fields_top', :locals => {:f => f}
+  .row
+    .col-md-4.form-group
+      = f.hidden_field :author_id
+      = label_tag "search_author", "Author(s)", :class => "control-label"
+      = text_field_tag 'search_author', bibliography.author.nil? ? "" : bibliography.author.name_only, :class => "form-control search_author", :disabled => ((can? :manage, Bibliography) ? false : true)
+      .row
+      .text-right
+        = link_to "Add New Contact", "#contact_overlay", :"data-toggle" => "modal", :class => "btn btn-primary", :disabled => ((can? :manage, Bibliography) ? false : true)
+
+    .col-md-4.form-group
+      = f.label :bibliography, "Title of Entry", :class => "control-label"
+      = f.text_field :bibliography, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :book_title, "Title of Book", :class => "control-label"
+      = f.text_field :book_title, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+  .row
+    .col-md-4.form-group
+      = f.label :edition, "Edition", :class => "control-label"
+      = f.text_field :edition, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :part, "Part of Book", :class => "control-label"
+      = f.text_field :part, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :volume, "Volume", :class => " control-label"
+      = f.text_field :volume, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+  .row
+    .col-md-4.form-group
+      = f.label :pages, "Pages", :class => " control-label"
+      = f.text_field :pages, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.hidden_field :entity_id
+      = label_tag "search_publisher", "Publisher", :class => "control-label"
+      = text_field_tag 'search_publisher', bibliography.entity.nil? ? "" : bibliography.entity.publisher_name, :class => "form-control search_publisher", :disabled => ((can? :manage, Bibliography) ? false : true)
+      .row
+      .text-right
+        = link_to "Add New Publisher", "#publisher_overlay", :"data-toggle" => "modal", :class => "btn btn-primary", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :editor, "Editor", :class => "control-label"
+      = f.text_field :editor, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+  .row
+    .col-md-8.form-group.text-right
+
+  .row
+    .col-md-4.form-group
+      = f.label :publication_date, "Year of Pub.", :class => " control-label"
+      = f.text_field :publication_date, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :publication_city, "City of Pub.", :class => "control-label"
+      = f.text_field :publication_city, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :original_pub_date, "Original Pub. Date", :class => "control-label"
+      = f.text_field :original_pub_date, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+  = render :partial => 'default_fields_bottom', :locals => {:f => f}

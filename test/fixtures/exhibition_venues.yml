@@ -1,0 +1,26 @@
+# == Schema Information
+#
+# Table name: exhibition_venues
+#
+#  id            :integer          not null, primary key
+#  exhibition_id :integer
+#  opening_date  :date
+#  closing_date  :date
+#  venue_id      :integer
+#  created_at    :datetime
+#  updated_at    :datetime
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  exhibition_id: 1
+  opening_date: 2013-10-09
+  closing_date: 2013-10-09
+  venue_id: 1
+
+two:
+  exhibition_id: 1
+  opening_date: 2013-10-09
+  closing_date: 2013-10-09
+  venue_id: 1

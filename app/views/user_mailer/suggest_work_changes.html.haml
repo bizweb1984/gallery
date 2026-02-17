@@ -1,0 +1,13 @@
+!!!
+%html
+  %head
+  %body
+    %h1
+      Hello Admins,
+    %p
+      = "Someone suggested correction for work titled: #{@work_changes.title}"
+      %br
+      The change is:
+    %p
+      = @message
+    = link_to "Open The Work", edit_admin_work_url(@work_changes.id)

@@ -1,0 +1,62 @@
+.panel-group#provenance_accordion
+  .panel.panel-default
+    .panel-heading
+      .row
+        .col-md-4
+          = link_to ("Provenance" + " (" + (venue.provenances.size).to_s + ")"), "#provenances_list", :"data-toggle" => "collapse", :"data-parent" => "#provenance_accordion"
+    .panel-collapse.collapse#provenances_list
+      .panel-body
+        .panel-group#accordion-sub
+          - if owns_currently_provenances.any?
+            .panel.panel-success
+              .panel-heading
+                = link_to "Owns Currently (#{owns_currently_provenances.size})", "#owns_currently_provenances_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion-sub"
+              .panel-collapse.collapse#owns_currently_provenances_list
+                .panel-body
+                  .row
+                    .col-md-12.container-striped
+                      - owns_currently_provenances.each do |provenance|
+                        - unless provenance.new_record?
+                          - provenance_work = provenance.work
+                          - if provenance.venue.present? && provenance.work.present?
+                            .row
+                              .col-md-12
+                                - if provenance.private_note.present?
+                                  = image_tag "view-a-comment-icon.png"
+                                = link_to provenance_work.cr_number, edit_admin_work_url(provenance_work, :edit_provenance => provenance.id), :target => '_blank'
+                                = provenance_work.title
+                                = " - #{provenance_work.circa}" if provenance_work.circa.present?
+                                %br
+                                - if provenance_work.medium_type.present?
+                                  = provenance_work.medium_type.medium_type
+                                  %br
+                                = provenance_work.measurement_in_fraction_in
+                                %br
+                                = image_tag provenance_work.photos.rank(:thumb_position).first.photo_url(:thumb) if provenance_work.photos.rank(:thumb_position).first.present?
+          - if ex_owner_provenances.any?
+            .panel.panel-info
+              .panel-heading
+                = link_to "Ex Owner (#{ex_owner_provenances.size})", "#ex_owner_provenances_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion-sub"
+              .panel-collapse.collapse#ex_owner_provenances_list
+                .panel-body
+                  .row
+                    .col-md-12.container-striped
+                      - ex_owner_provenances.each do |provenance|
+                        - unless provenance.new_record?
+                          - if provenance.venue.present?
+                            - provenance_work = provenance.work
+                            .row
+                              .col-md-12
+                                - if provenance.private_note.present?
+                                  = image_tag "view-a-comment-icon.png"
+                                = link_to provenance_work.cr_number, edit_admin_work_url(provenance_work, :edit_provenance => provenance.id), :target => '_blank'
+                                = provenance_work.title
+                                = " - #{provenance_work.circa}" if provenance_work.circa.present?
+                                %br
+                                - if provenance_work.medium_type.present?
+                                  = provenance_work.medium_type.medium_type
+                                  %br
+                                = provenance_work.measurement_in_fraction_in
+                                %br
+                                = image_tag provenance_work.photos.rank(:thumb_position).first.photo_url(:thumb) if provenance_work.photos.rank(:thumb_position).first.present?
+                                .col-md-4

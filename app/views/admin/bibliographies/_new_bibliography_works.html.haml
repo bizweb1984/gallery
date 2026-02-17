@@ -1,0 +1,10 @@
+.col-md-12
+  .row
+    .col-md-6
+      %h4 Associated Works
+    .col-md-3.text-right
+      = link_to "Add Works", "#", :class => "btn btn-primary", :"data-toggle" => "modal", :"data-target" => "#add_works_overlay"
+    .col-md-3.text-right.form-group
+      = button_tag "Remove Selected Works", :type => "button", :class => "btn btn-danger", :id => "remove_temp_works"
+  .row#included_works
+    = render :partial => 'admin/works/work', :collection => @temp_works, :locals => {:remove => true, :cbt_name => 'temp_work_ids[]'}

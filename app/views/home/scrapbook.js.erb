@@ -1,0 +1,8 @@
+boxes = '<%= j render :partial => "scrapbook_slide", :collection => @slideshows, :as => :slideshow %>'
+$('#loading_container').fadeOut('slow', function() {
+  $('.scrapbook_content').append(boxes).nested('append', boxes);
+  $('.slideshows_next').html('<%= j link_to_next_page @slideshows, "Next Page", :remote => true %>');
+
+  $.colorbox.remove();
+  scrapbook_colorbox();
+});

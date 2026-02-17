@@ -1,0 +1,122 @@
+﻿- title "Catalogue Raisonné"
+.container
+  .row.white-section
+    .col-md-12
+      .row
+        .col-md-12.thumb
+          %h2.title.catalogue_raisonne_title Catalogue Raisonné (Paintings)
+      .row#accordion-cat-raisonne{:"aria-multiselectable" => "true"}
+        .col-md-6
+          .thumb
+            %a.accordion-heading#heading-one
+              %h5.title= @catalogue_raisonne_introduction.title
+          #collapse-one
+            = @catalogue_raisonne_introduction.content.html_safe
+        .col-md-6
+          .row
+            %a.accordion-heading#heading-three
+              %h5.title Bibliography
+            .row.accordion-body#collapse-three
+              .col-sm-6.col-md-6.col-xs-6
+                %ul.list-unstyled.catabrowse
+                  %li
+                    = link_to bibliography_home_index_url do
+                      = image_tag "icons/icons_1.png"
+                      All
+                  %li
+                    = link_to bibliography_home_index_url(:type => "books") do
+                      = image_tag "icons/icons_2.png"
+                      Books
+                  %li
+                    = link_to bibliography_home_index_url(:type => "journals") do
+                      = image_tag "icons/icons_3.png"
+                      Journals
+                  %li
+                    = link_to bibliography_home_index_url(:type => "magazines") do
+                      = image_tag "icons/icons_4.png"
+                      Magazines
+                  %li
+                    = link_to bibliography_home_index_url(:type => "newspapers") do
+                      = image_tag "icons/icons_5.png"
+                      Newspaper
+              .col-sm-6.col-md-6.col-xs-6.paddless-left
+                %ul.list-unstyled.catabrowse
+                  %li
+                    = link_to bibliography_home_index_url(:type => "catalogues") do
+                      = image_tag "icons/icons_12.png"
+                      Catalogues
+                  %li
+                    = link_to bibliography_home_index_url(:type => "video") do
+                      = image_tag "icons/icons_7.png"
+                      Video
+                  %li
+                    = link_to bibliography_home_index_url(:type => "web") do
+                      = image_tag "icons/icons_8.png"
+                      Web
+                  %li
+                    = link_to bibliography_home_index_url(:type => "lectures") do
+                      = image_tag "icons/icons_9.png"
+                      Lectures
+                  %li
+                    = link_to bibliography_home_index_url(:type => "writings") do
+                      = image_tag "icons/icons_10.png"
+                      Writings
+  .row.gray-section{style: "margin-bottom:0"}
+    #searchboxshadow
+    .col-md-3
+      .thumb
+        %h5.title Search Works
+        .row
+          .col-md-12
+            = form_tag search_result_home_index_url, :method => :get do
+              .form-group
+                = text_field_tag 'search[term]', '', :class => "form-control input-shadow", placeholder: "Search Title or Catalogue Number"
+              .row
+                .col-xs-4.col-md-4.form-group
+                  = label_tag 'search[circa_begin]', 'Year'
+                  = text_field_tag 'search[circa_begin]', '', :class => "form-control input-sm input-xs input-square"
+                .input-year-to.form-group
+                  %br
+                  to
+                .col-xs-4.col-md-4.form-group
+                  = label_tag 'search[circa_end]', 'Year'
+                  = text_field_tag 'search[circa_end]', '', :class => "form-control input-sm input-xs input-square"
+                .col-xs-3.col-md-3
+                  %button.btn.btn-sm.btn-primary.btn_browse.btn-inverse{type: "submit"} SEARCH
+    .col-md-8
+      .row
+        .col-md-6
+          .thumb
+            %h5.title Search Exhibitions
+            .form
+              = form_tag exhibitions_list_home_index_url, :id => "raisonne_exhibition_form", :method => :get do
+                .form-group
+                  = text_field_tag 'search', '', :class => "form-control input-shadow", placeholder: "Search Title or Venue"
+                  = hidden_field_tag 'year', '', :id => "raisonne_exhibition_year"
+                  = hidden_field_tag 'type', 'all'
+                .row
+                  .col-xs-4.col-md-4.form-group
+                    = label_tag 'year_begin', 'Year'
+                    = text_field_tag 'year_begin', '', :class => "form-control input-sm input-xs input-square", :id => "raisonne_exhibition_year_begin"
+                  .col-xs-4.col-md-4.form-group
+                    = label_tag 'year_end', 'Year'
+                    = text_field_tag 'year_end', '', :class => "form-control input-sm input-xs input-square", :id => "raisonne_exhibition_year_end"
+                  .col-xs-4.col-md-4
+                    %button.btn.btn-sm.btn-primary.btn_browse.btn-inverse{type: "submit"} SEARCH
+        .col-md-6
+          .thumb
+            %h5.title Search Bibliography
+            .form
+              = form_tag bibliography_home_index_url, :id => "raisonne_bibliography_form", :method => :get do
+                .form-group
+                  = text_field_tag 'search', '', :class => "form-control input-shadow", placeholder: "Search any"
+                  = hidden_field_tag 'year', '', :id => "raisonne_bibliography_year"
+                .row
+                  .col-xs-4.col-md-4.form-group
+                    = label_tag 'bibliography_year_begin', 'Year'
+                    = text_field_tag 'bibliography_year_begin', '', :class => "form-control input-sm input-xs input-square", :id => "raisonne_bibliography_year_begin"
+                  .col-xs-4.col-md-4.form-group
+                    = label_tag 'bibliography_year_end', 'Year'
+                    = text_field_tag 'bibliography_year_end', '', :class => "form-control input-sm input-xs input-square", :id => "raisonne_bibliography_year_end"
+                  .col-xs-4.col-md-4
+                    %button.btn.btn-primary.btn_browse.btn-inverse{type: "submit"} SEARCH

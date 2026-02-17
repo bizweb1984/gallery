@@ -1,0 +1,64 @@
+.white-section
+  .container
+    .row.thumb
+      .col-md-6
+        %h3.title
+          %i.fa.fa-lg.fa-file-text
+          Catalogue Raisonné
+      .col-md-6.text-right-md.bio
+        = link_to "RETURN TO LIST", search_result_home_index_path(session[:search])
+        %br
+        - if @prev_work
+          = link_to "PREV", raisonne_view_home_index_url(@prev_work)
+        - if @prev_work && @next_work
+          |
+        - if @next_work
+          = link_to "NEXT", raisonne_view_home_index_url(@next_work)
+    .row
+      .col-sm-5.col-md-4
+        .thumb.cursor_pointer
+          - if @work.photos.present?
+            - if @work.default_photo.present?
+              = image_tag @work.default_photo.photo.normal.url, :class => "img-responsive art_work_view", :"data-src" => popup_home_url(@work, :search_result => session[:search])
+            - else
+              = image_tag @work.photos.rank(:thumb_position).first.photo.normal.url, :class => "img-responsive art_work_view", :"data-src" => popup_home_url(@work, :search_result => session[:search])
+          %h5.text-right-md
+            %a{href: "#"}
+              ►
+              %b FULL PAGE VIEW
+      .col-sm-7.col-md-8
+        %div
+          %p
+            = @work.cr_number
+            %br
+            %b>= @work.title
+            - if @work.circa.present?
+              = ", #{@work.circa}"
+            %br
+            = @work.medium_type_display
+            %br
+            = @work.measurement_in_fraction_in
+            %br
+            = @work.measurement_in_cm
+            %br
+            = @work.signed
+          %br
+    .row.session
+      .col-md-12
+        %dl.descriptions
+          %dt Collection
+          %dd
+            - if work.provenances.present?
+              = work.provenances[0].credit_line
+            - else
+              = work.current_owner.class.name == "Contact" ? work.current_owner.try(:full_name) : work.current_owner.try(:venue_name)
+          %dt Provenance
+          - work.provenances.each do |provenance|
+            %dd= provenance.credit_line
+          %dt Exhibitions
+          - @exhibitions.each do |exhibition|
+            %dd
+              %span= exhibition.exhibition_list
+          %dt Biliography
+          - @bibliographies.each do |bibliography|
+            %dd= raw bibliography.verbose_entry

@@ -1,0 +1,51 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    New Bibliography Entry
+.modal-body
+  = form_for bibliography, :url => create_bibliography_admin_work_url, :html => {:method => :post} do |f|
+    .row
+      .col-md-6.form-group
+        = f.hidden_field :author_id
+        = label_tag "search_contact2", "Author"
+        = text_field_tag 'search_contact2', '', :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = f.hidden_field :entity_id
+        = label_tag "search_contact3", "Entity"
+        = text_field_tag 'search_contact3', '', :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = f.label :bibliography
+        = f.text_field :bibliography, :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = f.label :bibliography_type_id
+        = f.select :bibliography_type_id, bibliography_types, {:include_blank => "Select One"}, {:class => "form-control"}
+    .row
+      .col-md-6.form-group
+        = f.label :publish_date
+        = f.text_field :publish_date, :class => "form-control cds"
+    .row
+      .col-md-6.form-group
+        = f.label :volume
+        = f.text_field :volume, :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = f.label :part
+        = f.text_field :part, :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = f.label :edition
+        = f.text_field :edition, :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = f.label :pages
+        = f.text_field :pages, :class => "form-control"
+    .row
+      .col-md-6
+        %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+          Close
+      .col-md-6.text-right
+        = f.submit :value => "Save", :class => 'btn btn-primary'

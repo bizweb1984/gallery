@@ -1,0 +1,38 @@
+# == Schema Information
+#
+# Table name: archives
+#
+#  id              :integer          not null, primary key
+#  title           :string(255)
+#  item_date       :date
+#  contact_id      :integer
+#  credit_line     :string(255)
+#  source          :string(255)
+#  created_at      :datetime
+#  updated_at      :datetime
+#  archive_type_id :integer
+#  media_type_id   :integer
+#  medium_type_id  :integer
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  title: MyString
+  file_url: MyString
+  item_date: 2013-11-12
+  contact_id: 1
+  note_id: 1
+  credit_line: MyString
+  source: MyString
+  media_type: MyString
+
+two:
+  title: MyString
+  file_url: MyString
+  item_date: 2013-11-12
+  contact_id: 1
+  note_id: 1
+  credit_line: MyString
+  source: MyString
+  media_type: MyString

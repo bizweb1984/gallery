@@ -1,0 +1,18 @@
+# == Schema Information
+#
+# Table name: backups
+#
+#  id          :integer          not null, primary key
+#  backup_time :datetime
+#  created_at  :datetime
+#  updated_at  :datetime
+#  file        :string(255)
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  backup_date: 2014-05-04 10:12:44
+
+two:
+  backup_date: 2014-05-04 10:12:44

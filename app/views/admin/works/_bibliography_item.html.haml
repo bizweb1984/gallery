@@ -1,0 +1,9 @@
+- unless bibliography.new_record?
+  .row
+    .col-md-12
+      - if bibliography.author.present?
+        = bibliography.author.name_only
+      - if bibliography.entity.present?
+        = bibliography.entity.publisher_name
+      = link_to raw(bibliography.verbose_entry), edit_admin_bibliography_path(bibliography), :target => "_blank"
+      = bibliography.publish_date.to_s

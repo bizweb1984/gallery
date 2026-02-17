@@ -1,0 +1,6 @@
+Hello Admins,
+
+= "Someone suggested correction for work titled: #{@work_changes.title}"
+The change is:
+= @message
+= link_to "Open The Work", edit_admin_work_url(@work_changes.id)

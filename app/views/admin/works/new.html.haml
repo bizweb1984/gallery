@@ -1,0 +1,10 @@
+.row
+  .col-lg-12.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "work_button"
+.row
+  .col-md-8
+    = form_for @work, :as => :work, :url => admin_works_path(@work), :method => :post do |f|
+      = render :partial => 'form', :locals => {:f => f, :medium_types => @medium_types, :media_types => @media_types, :work => @work}
+= content_for :scripts do
+  = render :partial => 'new_script'
+= link_to 'Back', admin_works_path

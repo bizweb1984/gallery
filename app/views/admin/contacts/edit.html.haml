@@ -1,0 +1,45 @@
+.row
+  .col-lg-12.text-right
+    = button_tag "Save Changes", :type => "button", class: "btn btn-primary", :id => "contact_button", :disabled => ((can? :manage, Contact) ? false : true)
+.row
+  .col-lg-8
+    .row
+      .col-md-12
+        = form_for @contact, :as => :contact, :url => admin_contact_path(@contact), :method => :put do |f|
+          = render partial: 'form', :locals => {:f => f}
+    .row
+      .col-md-12.form-group
+        .panel-group#accordion
+          = render partial: 'bibliography_panel',
+            locals: {bibliographies: @bibliographies}
+          = render partial: 'provenances_panel',
+            locals: {contact: @contact, owns_currently_provenances: @owns_currently_provenances, ex_owner_provenances: @ex_owner_provenances}
+          = render partial: 'archival_photos_panel',
+            locals: {archival_photos: @archival_photos}
+          = render partial: 'venues_panel',
+            locals: {venues: @venues, contact: @contact}
+.row
+  .col-lg-12
+    = link_to 'Back', admin_contacts_path, class: "btn btn-danger"
+.modal.fade#venue_overlay
+  .modal-header
+    %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+      ×
+    %h4
+      Associate venue
+  .modal-body
+    = form_tag add_venue_admin_contact_path(id: @contact.id), method: :post, remote: true do
+      .row
+        .col-md-6.form-group
+          = hidden_field_tag :associated_venue_id
+          = label_tag "associate_search_venue", "Search Venue", class: "control-label"
+          = text_field_tag 'associate_search_venue', '', class: "form-control", disabled: ((can? :manage, Venue) ? false : true)
+      .row
+        .col-md-6
+          %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+            Close
+        .col-md-6.form-group
+          = submit_tag "Associate", class: 'btn btn-primary', disabled: ((can? :manage, Venue) ? false : true)
+
+= content_for :scripts do
+  = render partial: 'script'

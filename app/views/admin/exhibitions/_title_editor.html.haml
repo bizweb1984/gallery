@@ -1,0 +1,7 @@
+%li
+  .row
+    .col-md-6.form-group
+      = text_field_tag "title_edit_#{exhibition.id}", exhibition.title, :class => "form-control verbose_entry", :disabled => ((can? :editor, Bibliography) ? false : true), :"data-id" => exhibition.id
+      %span{id: "update_message_#{exhibition.id}"}
+    .col-md-2.form-group
+      = button_tag "Save", :type => "button", :class => "btn btn-success is_complete", :id => "title_edit_#{exhibition.id}", :"data-id" => exhibition.id

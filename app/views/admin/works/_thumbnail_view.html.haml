@@ -1,0 +1,29 @@
+.row
+  .col-md-12.text-center.thumb_works_pagination
+    = paginate works, :remote => true
+.row
+  .col-md-12.form-group
+    .row.form-group
+      = form_tag admin_works_url, :method => "get", :id => "search_work_form" do
+        .col-md-2
+          = text_field_tag "cr_number", @cr_number, :class => "form-control cr_number", :placeholder => 'CR #'
+        .col-md-2
+          = text_field_tag "title", @title, :class => "form-control title", :placeholder => 'Title'
+        .col-md-2
+          = text_field_tag "year", @year, :class => "form-control year", :id => "filter_year", :placeholder => '____-____'
+        .col-md-2
+          = select_tag "media_type", options_from_collection_for_select(MediaType.all, 'id', 'media_type', @media_type), prompt: '-- Media Type --', :class => "form-control", :id => "media_works_admin"
+        .col-md-1
+          = label_tag "per", "Thumbnails per page"
+        .col-md-1
+          = select_tag "per", options_for_select([ ["20", "20"], ["40", "40"], ["80", "80"] ], :selected => (@per == ALL_WORKS_PER_PAGE ? 80 : @per)), :class => "form-control", :id => "media_works_admin"
+        .col-md-1
+          = label_tag "order", "Order By"
+        .col-md-1
+          = select_tag "order", options_for_select([ ["Date", "date"], ["Title", "title"], ["CR# &uarr;".html_safe, "cr_number_asc"], ["CR# &darr;".html_safe, "cr_number_desc"], ["Year &uarr;".html_safe, "year_asc"], ["Year &darr;".html_safe, "year_desc"] ], :selected => @order), :class => "form-control", :id => "order_works_admin"
+.row
+  %ul#thumbnail_works
+    = render :partial => "work_thumbnail", :collection => works
+.row
+  .col-md-12.text-center.thumb_works_pagination
+    = paginate works, :remote => true

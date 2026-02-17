@@ -1,0 +1,7 @@
+= form_tag admin_update_settings_url do
+  - @global_settings.each do |gs|
+    .checkbox
+      %label
+        = check_box_tag gs.name, true, gs.value
+        = gs.title
+  = submit_tag "Submit", class: "btn btn-default"

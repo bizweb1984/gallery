@@ -1,0 +1,19 @@
+.container
+  .navbar-header.hidden-lg.hidden-md
+    = link_to home_index_url do
+      = image_tag "logo.png", :class => "header-logo img-responsive"
+    %button.navbar-toggle.collapsed{"data-target" => ".bs-navbar-collapse", "data-toggle" => "collapse", type: "button"}
+      %span.sr-only Menu
+      %span.icon-bar
+      %span.icon-bar
+      %span.icon-bar
+  %nav.menu.collapse.navbar-collapse.bs-navbar-collapse
+    %ul.navigation.navbar-nav
+      - if user_signed_in?
+        %li.hidden-lg.hidden-md.hidden-sm
+          = link_to "Logout", destroy_user_session_url, :method => :delete
+      - else
+        %li.hidden-lg.hidden-md.hidden-sm
+          = link_to "Login", new_user_session_url
+        %li.hidden-lg.hidden-md.hidden-sm
+          = link_to "Register", new_user_registration_url

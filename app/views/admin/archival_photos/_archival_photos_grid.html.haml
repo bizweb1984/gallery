@@ -1,0 +1,27 @@
+= grid(archival_photos) do |g|
+  - g.column name: "Thumbnail" do |archival_photo|
+    - image_tag default_image_url(archival_photo, :thumb), class: "img-thumbnail"
+  - g.column :name => "Name", :attribute => "title" do |archival_photo|
+    - archival_photo.title
+  - g.column :name => "Location", :attribute => "location" do |archival_photo|
+    - archival_photo.location
+  - g.column :name => "Subject Matter", :attribute => "subject" do |archival_photo|
+    - archival_photo.subject
+  - g.column :name => "Storage Location", :attribute => "storage_location" do |archival_photo|
+    - archival_photo.storage_location
+  - g.column :name => "Date Taken", :attribute => "date_taken" do |archival_photo|
+    - archival_photo.date_taken
+  - g.column :name => 'Photo Credit', :assoc => :contact, :attribute => 'first_name' do |archival_photo| # joined table
+    - archival_photo.contact.name_only if archival_photo.contact.present?
+  - g.column name: 'CR Number' do |archival_photo| # joined table
+    - (archival_photo.works_link).html_safe if archival_photo.works.present?
+  - g.column :class => "wice-grid-icons-columns" do |archival_photo|
+    - link_to edit_admin_archival_photo_path(archival_photo) do
+      %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, ArchivalPhoto) ? "fa-pencil" : "fa-search-plus")}
+  - if can? :manage, ArchivalPhoto
+    - g.column :class => "wice-grid-icons-columns" do |archival_photo|
+      - link_to admin_archival_photo_path(archival_photo), :method => :delete, :data => { :confirm => 'Are you sure?' } do
+        %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+    - g.column :class => "wice-grid-icons-columns" do |archival_photo|
+      - link_to history_admin_archival_photo_path(archival_photo), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true do
+        %i.fa.fa-history.fa-lg{:title => "History"}

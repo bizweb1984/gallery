@@ -1,0 +1,23 @@
+.row
+  .col-lg-12.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "archival_photo_button", :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+.row
+  .col-lg-12
+    .row
+      .col-md-4
+        = form_for @archival_photo, :as => :archival_photo, :url => admin_archival_photo_path(@archival_photo), :method => :put do |f|
+          = render :partial => 'form', :locals => {:f => f}
+      .col-md-4
+        = render :partial => "photo", :locals => {:new_photo => @photo, :archival_photo => @archival_photo, :url => create_photo_admin_archival_photo_url}
+    .row
+      .col-md-12
+        = render :partial => 'archival_photo_works', :locals => {:archival_photo => @archival_photo, :archival_photo_works => @archival_photo_works}
+= link_to "Back", admin_archival_photos_path, :class => "btn btn-danger"
+
+.modal.fade#contact_overlay
+  = render :partial => 'admin/contacts/contact_overlay', :locals => {:contact => @contact}
+.modal.fade#add_works_overlay{:"data-width" => "720"}
+  = render :partial => 'admin/works/add_works_overlay', :locals => {:associated => @archival_photo, :works => @works, :search_path_name => admin_archival_photo_search_work_path(@archival_photo), :add_path_name => admin_archival_photo_add_selected_works_path(@archival_photo)}
+= content_for :scripts do
+  = render :partial => 'script'
+  = render :partial => 'edit_script'

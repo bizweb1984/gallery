@@ -1,0 +1,13 @@
+<% if @form_name != "" %>
+  $('#bibliography_form').html("<%= j render :partial => @form_name, :locals => { :bibliography => @bibliography } %>");
+  setup_datepicker();
+  <% if @form_name == "auction_catalogue" || @form_name == "website"%>
+    typeahead_in_bibliography('#main_search_venue', '#bibliography_venue_id', '<%= search_admin_venues_path %>');
+  <% else %>
+    typeahead_in_bibliography('#search_author', '#bibliography_author_id', '<%= search_admin_contacts_path %>');
+  <% end %>
+  typeahead_in_bibliography('#search_publisher', '#bibliography_entity_id', '<%= search_admin_publishers_path %>');
+  $('#bibliography_verbose_entry').redactor();
+<% else %>
+  $('#bibliography_form').html("");
+<% end %>

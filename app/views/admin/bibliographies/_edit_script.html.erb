@@ -1,0 +1,35 @@
+<script type='text/javascript'>
+  $('#included_works_bibliography').sortable({
+    delay: 500,
+    update: function(){
+      $.ajax({
+          type: 'post',
+          data: $('#included_works_bibliography').sortable('serialize'),
+          dataType: 'script',
+          url: "<%= admin_bibliography_sort_works_path(@bibliography) %>"
+      });
+    }
+  });
+
+  typeahead_in_bibliography('#main_search_venue', '#bibliography_venue_id', '<%= search_admin_venues_path %>');
+  typeahead_in_bibliography('#search_author', '#bibliography_author_id', '<%= search_admin_contacts_path %>');
+  typeahead_in_bibliography('#search_publisher', '#bibliography_entity_id', '<%= search_admin_publishers_path %>');
+
+  $('body').on('click', '.note_overlay', function() {
+    $.ajax({
+      type: 'get',
+      dataType: 'script',
+      url: "/admin/bibliographies/"+$(this).attr('data-parentid')+"/works/"+$(this).attr('data-objectid')+"/edit"
+    });
+    return false;
+  });
+
+  $('.size_tooltip').tooltip();
+  $('body').on('keypress', function(e){
+    if ( e.which == 13 && event.target.tagName != 'TEXTAREA' ) // Enter key = keycode 13
+      {
+          $(this).next().focus();  //Use whatever selector necessary to focus the 'next' input
+          return false;
+      }
+  });
+</script>

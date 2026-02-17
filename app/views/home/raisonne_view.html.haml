@@ -1,0 +1,99 @@
+﻿- title "Philip Guston - #{@work.title}#{', ' +@work.circa if @work.circa.present?} - #{@work.cr_number}"
+.white-section
+  .container
+    .row.thumb
+      .col-md-6
+        %h3.title
+          %i.fa.fa-lg.fa-file-text
+          Catalogue Raisonné
+      .col-md-6.text-right-md.bio
+        = link_to "RETURN TO LIST", search_result_home_index_path(session[:search])
+        %br
+        - if @prev_work
+          = link_to "PREV", raisonne_view_home_index_url(@prev_work)
+        - if @prev_work && @next_work
+          |
+        - if @next_work
+          = link_to "NEXT", raisonne_view_home_index_url(@next_work)
+    .row
+      .col-sm-5.col-md-4
+        .thumb.cursor_pointer#results_raisonne(data-popup=@popup_params_raisonne)
+          = image_tag default_work_role_image_url(@work), :class => "img-responsive raisonne_image", :"data-slideshowindex" => @index_default_photo
+          - if @photos.size > 1
+            .jcarousel-skin-tango.raisonne_view_thumbnails
+              .jcarousel-container.jcarousel-container-horizontal{:style => "position: relative; display: block;"}
+                .jcarousel-clip.jcarousel-clip-horizontal{:style => "position: relative;"}
+                  %ul#works_images2.jcarousel-list.jcarousel-list-horizontal{:style => "position: relative"}
+                    - @photos.each_with_index do |photo, idx|
+                      - unless photo.new_record?
+                        %li.jcarousel-item.jcarousel-item-horizontal.jcarousel-item-1.jcarousel-item-1-horizontal{:jcarouselindex => (idx+1).to_s, :style => "float: left; list-style: none outside none;"}
+                          = link_to photo.photo_url(:slideshow), :class => "raisonne_thumb", :"data-idx" => idx do
+                            = image_tag photo.photo_url(:thumb)
+      .col-sm-7.col-md-8
+        %div
+          %p
+            %b
+              = "#{@work.title}#{", #{@work.circa}" if @work.circa.present?}"
+            %br
+            = @work.medium_type_display
+            %br
+            = raw "<span class='size_tooltip' data-toggle='tooltip' data-placement='top' title='#{@work.measurement_in_cm}'>#{@work.measurement_in_fraction_in}</span>"
+            %br
+            = @work.cr_number
+            %br
+            = @work.signed
+    .row.session
+      .col-md-12
+        %dl.descriptions
+          %dt Collection
+          %dd
+            - if @provenances.present?
+              = @provenances.shift.credit_line
+            - else
+              = @work.current_owner.class.name == "Contact" ? @work.current_owner.try(:full_name) : @work.current_owner.try(:venue_name)
+          %dt Provenance
+          - @provenances.each do |provenance|
+            %dd
+              = provenance.credit_line
+              - if provenance.attachments.downloadable.present?
+                %ul
+                  - provenance.attachments.downloadable.each do |attachment|
+                    %li
+                      = link_to attachment.file_name.url do
+                        = attachment.file_name_identifier
+                        %i.fa.fa-download
+          %dt Exhibitions
+          - @exhibitions.each do |exhibition|
+            %dd
+              - if exhibition.is_hidden?
+                = exhibition.exhibition_list
+              - else
+                = link_to exhibition.exhibition_list, exhibitions_home_index_path(exhibition), :title => (exhibition.group_show ? "group exhibition" : "solo exhibition")
+              - if exhibition.has_child?
+                Travelled to:
+            - if exhibition.has_child?
+              .row{:style => 'margin-bottom:10px'}
+                - exhibition.child_exhibitions_with_certain_work(@work).each do |child_exhibition|
+                  .col-md-11.col-xs-11.exhibition-child-indent
+                    - if child_exhibition.is_hidden?
+                      = child_exhibition.exhibition_list(false)
+                    - else
+                      = link_to child_exhibition.exhibition_list(false), exhibitions_home_index_path(child_exhibition), :title => (child_exhibition.group_show ? "group exhibition" : "solo exhibition")
+
+          %dt Bibliography
+          - @bibliographies.each do |bibliography|
+            %dd
+              = raw bibliography.verbose_entry_plus(@work)
+          - if @work.note.present? && @work.note.note.present?
+            %dt
+              Note
+              %dd
+                = @work.note.note
+          - if current_user.present?
+            %dt
+              = link_to raisonne_view_pdf_home_index_url(cr: @work.cr_number, format: "pdf") do
+                %i.fa.fa-lg{title: "Print", class: "fa-file-pdf-o"}
+                CR PDF
+#raisonne_slideshow.hidden
+  - @photos.each_with_index do |photo, idx|
+    = link_to "#", photo.photo_url(:slideshow), :class => "gallery", :rel => "gallery", :"data-idx" => photo.id

@@ -1,0 +1,128 @@
+%table.table-striped.table-bordered.table
+  %thead
+    %tr
+      %th.wice-grid{colspan: 9}
+        = paginate exhibitions
+        %div{style: 'float:right'}
+          = page_entries_info exhibitions
+    %tr
+      %th
+      %th
+        = sortable "exhibitions.exhibition_title", "Exhibition Title"
+      %th
+        = sortable "exhibitions.opening_date", "Start Year"
+      %th
+        = sortable "venues.venue_name", "Venue"
+      %th
+
+      %th
+
+      %th
+    %tr#filter_exhibitions_table
+      %th
+        = link_to "All", "#", :id => "check_all"
+      %th
+        = text_field_tag "exhibition_title", @exhibition_title, class: "form-control title"
+      %th
+        = text_field_tag "year", @year, class: "form-control year", id: "filter_year", placeholder: "____"
+      %th
+        = text_field_tag "venue", @venue, class: "form-control title"
+      - if can? :manage, Work
+        %th{colspan: 3}
+          = select_tag "per", options_for_select([["20", "20"], ["40", "40"], ["80", "80"], ["all", "all"] ], :selected => (@per == 1000000 ? "all" : @per)), :class => "form-control", id: "per_exhibition_admin"
+      - else
+        %th{colspan: 3}
+          = select_tag "per", options_for_select([["20", "20"], ["40", "40"], ["80", "80"], ["all", "all"] ], :selected => (@per == ALL_WORKS_PER_PAGE ? "all" : @per)), :class => "form-control", id: "per_exhibition_admin"
+  %tbody
+    - exhibitions.each do |exhibition|
+      %tr{class: cycle('odd', 'even')}
+        %td= check_box_tag "ids[]", exhibition.id, false
+        %td{style: "position:relative;"}
+          - if exhibition.parent_id
+            = "#{exhibition.exhibition_title}&nbsp;<i class='fa exhibition-icon #{exhibition.group_show ? '' : 'fa-male'}'></i>&nbsp;<i class='icon-suitcase'>#{image_tag('suitcase.png', :class => 'btn-suitcase')}</i>".html_safe
+            .traveling-show
+              = link_to edit_admin_exhibition_path(Exhibition.find(exhibition.parent_id)), :target => "_blank" do
+                .row
+                  .col-md-12
+                    - if Exhibition.find(exhibition.parent_id).venue.present?
+                      = Exhibition.find(exhibition.parent_id).venue.try(:venue_name) + ", " + Exhibition.find(exhibition.parent_id).try(:venue).try(:address).try(:city).to_s + "."
+                      = Exhibition.find(exhibition.parent_id).group_show? ? "Group Show" : ""
+                      - if Exhibition.find(exhibition.parent_id).opening_date.present? && Exhibition.find(exhibition.parent_id).closing_date.present?
+                        = Exhibition.find(exhibition.parent_id).opening_date.to_formatted_s(:long) + " - " + Exhibition.find(exhibition.parent_id).closing_date.to_formatted_s(:long)
+              - Exhibition.find(exhibition.parent_id).child_exhibitions.each do |child_exhibition|
+                = link_to edit_admin_exhibition_path(child_exhibition), :target => "_blank" do
+                  .row
+                    .col-md-11.col-md-offset-1
+                      - if child_exhibition.venue.present?
+                        = child_exhibition.venue.try(:venue_name) + ", " + child_exhibition.try(:venue).try(:address).try(:city).to_s + "."
+                        = child_exhibition.group_show? ? "Group Show" : ""
+                        - if child_exhibition.opening_date.present? && child_exhibition.closing_date.present?
+                          = child_exhibition.opening_date.to_formatted_s(:long) + " - " + child_exhibition.closing_date.to_formatted_s(:long)
+          - else
+            - if exhibition.child_exhibitions.size > 0
+              = "#{exhibition.exhibition_title}&nbsp;<i class='fa exhibition-icon #{exhibition.group_show ? '' : 'fa-male'}'></i>&nbsp;<i class='icon-suitcase'>#{image_tag('suitcase.png', :class => 'btn-suitcase')}</i>".html_safe
+              .traveling-show
+                = link_to edit_admin_exhibition_path(exhibition), :target => "_blank" do
+                  .row
+                    .col-md-12
+                      - if exhibition.venue.present?
+                        = exhibition.venue.try(:venue_name) + ", " + exhibition.try(:venue).try(:address).try(:city).to_s + "."
+                        = exhibition.group_show? ? "Group Show" : ""
+                        - if exhibition.opening_date.present? && exhibition.closing_date.present?
+                          = exhibition.opening_date.to_formatted_s(:long) + " - " + exhibition.closing_date.to_formatted_s(:long)
+                - exhibition.child_exhibitions.each do |child_exhibition|
+                  = link_to edit_admin_exhibition_path(child_exhibition), :target => "_blank" do
+                    .row
+                      .col-md-11.col-md-offset-1
+                        - if child_exhibition.venue.present?
+                          = child_exhibition.venue.try(:venue_name) + ", " + child_exhibition.try(:venue).try(:address).try(:city).to_s + "."
+                          = child_exhibition.group_show? ? "Group Show" : ""
+                          - if child_exhibition.opening_date.present? && child_exhibition.closing_date.present?
+                            = child_exhibition.opening_date.to_formatted_s(:long) + " - " + child_exhibition.closing_date.to_formatted_s(:long)
+            - else
+              = "#{exhibition.exhibition_title}&nbsp;<i class='fa exhibition-icon #{exhibition.group_show ? '' : 'fa-male'}'></i>".html_safe
+        %td
+          = exhibition.opening_closing
+        %td
+          = exhibition.venue.venue_name if exhibition.venue.present?
+        - if can? :manage, Exhibition
+          %td
+            = link_to edit_admin_exhibition_path(exhibition) do
+              %i.fa.fa-lg{title: "Edit", class: ((can? :manage, Exhibition) ? "fa-pencil" : "fa-search-plus")}
+          %td
+            = link_to admin_exhibition_path(exhibition), method: :delete, data: { confirm: 'Are you sure?' } do
+              %i.fa.fa-trash-o.fa-lg{title: "Delete"}
+          %td
+            =  link_to history_admin_exhibition_path(exhibition), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true do
+              %i.fa.fa-history.fa-lg{title: "History"}
+        - elsif can? :edit, Exhibition
+          %td{colspan: 3}
+            = link_to edit_admin_exhibition_path(exhibition) do
+              %i.fa.fa-lg{title: "Edit", class: "fa-pencil"}
+        - else
+          %td{colspan: 3}
+            = link_to edit_admin_exhibition_path(exhibition) do
+              %i.fa.fa-lg{title: "Edit", class: ((can? :manage, Exhibition) ? "fa-pencil" : "fa-search-plus")}
+  %tfoot
+    %tr
+      %td.wice-grid{colspan: 9}
+        = paginate exhibitions
+        %div{:style => 'float:right'}
+          = page_entries_info exhibitions
+:javascript
+  $('.icon-suitcase').hover(function() {
+    var parent = $(this).parent();
+    parent.find('.traveling-show').addClass('hover');
+    parent.find('.traveling-show').hover(function() {
+      $(this).addClass('hover');
+    },function() {
+      $(this).removeClass('hover');
+    });
+  },function() {
+    var parent = $(this).parent();
+    parent.find('.traveling-show').removeClass('hover');
+  });
+
+
+
+

@@ -1,0 +1,9 @@
+%li.saved_search
+  .col-md-9.col-xs-9
+    = link_to truncate(saved_search.title, :length => 25), {:search => saved_search.saved_search}
+  .col-md-1.col-xs-1
+    = link_to edit_admin_saved_search_path({:id => saved_search.id, :search => saved_search.saved_search, :saved_search_type => saved_search.saved_search_type}), :remote => true do
+      %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, Contact) ? "fa-pencil" : "fa-search-plus")}
+  .col-md-1.col-xs-1 
+    = link_to admin_saved_search_path(saved_search), :method => :delete, :remote => true, :data => { :confirm => 'Are you sure?' }, :class => "remove_saved_search" do
+      %i.fa.fa-trash-o.fa-lg{:title => "Delete"}

@@ -1,0 +1,60 @@
+.row
+  .col-lg-2
+    %h1 Works
+  .col-lg-10
+    %br
+    - if @list_view == "listing_view"
+      = link_to "Thumbnail View", admin_works_url(params.merge(:search => params[:search].present? ? params[:search].except(:save_search) : nil, :view_type => "thumbnail_view")), class: "btn btn-primary"
+    - else
+      = link_to "List View", admin_works_url(params.merge(:search => params[:search].present? ? params[:search].except(:save_search) : nil, :view_type => "listing_view")), class: "btn btn-primary"
+    - if can? :create, Work
+      = link_to 'New Work', new_admin_work_path, class: "btn btn-primary"
+    .btn-group.dropdown
+      = link_to "Advanced Search", new_admin_saved_search_path(:saved_search_type => "works"), :remote => true, class: "btn btn-primary"
+      %a.btn.btn-primary.dropdown-toggle{:"data-toggle" => "dropdown", role: "button", href: "#"}
+        %span.caret
+      = content_tag :ul, id: 'saved-search-list', class: 'dropdown-menu pull-right' do
+        - if @saved_searches.any?
+          = render partial: "shared/saved_search", :collection => @saved_searches
+        - else
+          = content_tag :li, class: 'hidden-sm hidden-xs' do
+            .col-md-12
+              = content_tag :p, 'No Data', class: 'text-center'
+    .btn-group.dropdown
+      %a.btn.btn-primary.save-set
+        Saved Sets
+      %a.btn.btn-primary.dropdown-toggle{:"data-toggle" => "dropdown", role: "button", href: "#"}
+        %span.caret
+      = content_tag :ul, id: 'saved-recordset-list', class: 'dropdown-menu pull-right' do
+        - if @saved_recordsets.any?
+          = render partial: "shared/saved_recordset", :collection => @saved_recordsets
+        - else
+          = content_tag :li, class: 'hidden-sm hidden-xs' do
+            .col-md-12
+              = content_tag :p, 'No Data', class: 'text-center'
+  .col-lg-2
+    %br
+.row
+  #listing_works
+    = render partial: @list_view, :locals =>  { :works => @works }
+- if can? :create, Work
+  .row
+    .col-lg-2
+      - if @list_view == "listing_view"
+        = link_to "Thumbnail View", admin_works_url(:view_type => "thumbnail_view"), class: "btn btn-primary"
+      - else
+        = link_to "List View", admin_works_url(:view_type => "listing_view"), class: "btn btn-primary"
+    .col-lg-2
+      = link_to 'New Work', new_admin_work_path, class: "btn btn-primary"
+.modal.fade#suggestwork
+  = render partial: 'suggestion_form'
+.modal.fade#history_content
+.modal.fade#advanced_search
+.modal.fade#export_excel
+  = render partial: 'export_excel', locals: {excel_generator: @excel_generator}
+.modal.fade#save_search_selected_works
+  = render partial: "save_search_selected_works_form", locals: {url_search: admin_works_url}
+.modal.fade#save_recordset
+  = render partial: "save_recordset", locals: {url_search: admin_works_url}
+= content_for :scripts do
+  = render partial: 'index_script'

@@ -1,0 +1,115 @@
+<script type='text/javascript'>
+  var searchAsync = function(event) {
+    var query = {};
+    var is_filled = false;
+
+    // check previous URL and get params order if any
+    query_tring = window.location.search.substring(1);
+    queries = query_tring.split('&');
+
+    for(i=0; i<queries.length; i++) {
+        temp = queries[i].split('=');
+        if(temp[0] == "order" || temp[0] == "direction") {
+          query[temp[0]] = temp[1];
+        }
+    }
+
+    query['search'] = {};
+    $("input, select", '#filter_exhibitions_table').each(function(index, el) {
+      if($(this).val() !== '' || $(this).is("select")){
+        query['search'][$(this).attr('name')] = $(this).val();
+        is_filled = true;
+      }
+    });
+    event.preventDefault();
+
+    if (is_filled == true) {
+      var params = $.param(query);
+      window.location.href = "/admin/exhibitions?" + params;
+    }
+  };
+
+  $(".save-exhibition-set").click(function() {
+    $('#save_exhibition_recordset h4').text('Save Exhibition Recordset');
+    $('#search_set_title').val('').prop( "disabled", false );
+    $('#search_set_id').remove();
+
+    if ($("input:checkbox:checked").length > 0) {
+      $('#save_exhibition_recordset tbody').empty();
+      $("input:checkbox:checked").each(function(){
+        $('<tr></tr>').html(
+            '<td>' + $(this).parents('tr').children().eq(1).text() + '</td>' +
+            '<td>' + $(this).parents('tr').children().eq(2).text() + '</td>' +
+            '<td>' + $(this).parents('tr').children().eq(3).text() + '</td>' +
+            '<td class="grid-icons-columns" style="text-align:center"><a class="save_recordset_delete" data-confirm="Are you sure?" href="#" rel="nofollow"><i class="fa fa-trash-o fa-lg" title="Delete"></i></a></td>'
+        ).append($('<input>').attr({
+          type: 'hidden',
+          id: 'search_ids_',
+          name: 'search[ids][]',
+          value: $(this).val()
+        })).appendTo('#save_exhibition_recordset tbody');
+      });
+    } else {
+      $('#save_exhibition_recordset tbody').html("<tr><td colspan=4 class='text-center'>Please select at least one record from list to add recordset</td></tr>");
+    }
+
+    $('#save_exhibition_recordset').modal("show");
+    return false;
+  });
+
+  $(".append-set").click(function() {
+    $('#save_exhibition_recordset').find('#search_set_title').val($(this).attr('data-set-title')).prop( "disabled", true );
+    $('#save_exhibition_recordset h4').text('Append to Recordset');
+
+    $('<input>').attr({
+      type: 'hidden',
+      id: 'search_set_id',
+      name: 'search[set_id]',
+      value: $(this).attr('data-set-id')
+    }).appendTo('#save_exhibition_recordset form');
+
+    if ($("input:checkbox:checked").length > 0) {
+      $('#save_exhibition_recordset tbody').empty();
+      $("input:checkbox:checked").each(function(){
+        $('<tr></tr>').html(
+            '<td>' + $(this).parents('tr').children().eq(1).text() + '</td>' +
+            '<td>' + $(this).parents('tr').children().eq(2).text() + '</td>' +
+            '<td>' + $(this).parents('tr').children().eq(3).text() + '</td>' +
+            '<td class="grid-icons-columns" style="text-align:center"><a class="save_recordset_delete" data-confirm="Are you sure?" href="#" rel="nofollow"><i class="fa fa-trash-o fa-lg" title="Delete"></i></a></td>'
+        ).append($('<input>').attr({
+          type: 'hidden',
+          id: 'search_ids_',
+          name: 'search[ids][]',
+          value: $(this).val()
+        })).appendTo('#save_exhibition_recordset tbody');
+      });
+    } else {
+      $('#save_exhibition_recordset tbody').html("<tr><td colspan=4 class='text-center'>Please select at least one record from list to append</td></tr>");
+    }
+
+    $('#save_exhibition_recordset').modal("show");
+    // $('#save_recordset form').submit();
+    return false;
+  });
+
+  $(document).on("change", "#per_exhibition_admin", function(event) {
+    var value = $(this).val();
+    if(value == "all") {
+      var result = confirm("Would you like to see ALL 3000+?");
+      if (result == false) {
+        $(this).val("20")
+      }
+    }
+    searchAsync(event);
+  });
+
+  $("input, select", "#filter_exhibitions_table").keypress(function(event) {
+    if (event.which == 13) {
+      searchAsync(event);
+    }
+  });
+
+  $('document').ready(function() {
+    window.history.replaceState({}, window.document.title, window.location.pathname + window.location.search.replace('%2B', '%20'))
+  });
+</script>

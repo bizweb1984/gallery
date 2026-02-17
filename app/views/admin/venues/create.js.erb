@@ -1,0 +1,8 @@
+<% if @success %>
+  <% if params[:original_page] %>
+  	location.reload();
+  <% else %>
+	  $('#new_venue')[0].reset();
+	  $('#venue_overlay').modal("hide");
+	<% end %>
+<% end %>

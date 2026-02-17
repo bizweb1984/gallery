@@ -1,0 +1,12 @@
+- if art_work_slide.photos.present?
+  .new_slide
+    = image_tag default_work_image_url(art_work_slide, :slideshow), :'data-zoom-image' => default_work_image_url(art_work_slide)
+      - if is_zoom(art_work_slide)
+        = link_to '#', :class => 'zoom_view', :'data-src' => popup_home_url(art_work_slide.default_photo.present? ? art_work_slide.default_photo.id : art_work_slide.photos.first.id) do
+          %i.fa.fa-lg.fa-search-plus
+    .swiper-caption
+      .swiper-title
+        = work.title
+      = image_tag 'share_pinterest.png'
+      = image_tag 'share_share.png'
+      = link_to image_tag('share_facebook.png'), "http://www.facebook.com/sharer/sharer.php?u=#{CGI.escape raisonne_view_home_index_url(art_work_slide)}", :target => "_blank"

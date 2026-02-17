@@ -1,0 +1,22 @@
+.row
+  .col-md-12.text-center
+    = paginate @exhibitions
+.row
+  .col-md-12.form-group
+    .row.form-group
+      = form_tag title_edit_admin_exhibitions_url,
+                 :id => "search_exhibition_title_editor_form",
+                 :method => "get" do
+        .col-md-2
+          = text_field_tag "exhibition_title", @exhibition_title,
+                           :class => "form-control", :placeholder => 'Title'
+.row
+  .col-md-12.form-group
+    - if @exhibitions.present?
+      %ul#biblio_editor
+        = render :partial => "title_editor", :collection => @exhibitions, :as => :exhibition
+    - else
+      No exhibitions
+
+= content_for :scripts do
+  = render :partial => 'title_edit_script'

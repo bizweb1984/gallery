@@ -1,0 +1,14 @@
+<% if @bibliography.issue? %>
+  $(".btn", "#vb_issue_" + <%= @bibliography.id%>).text("MARKED AS ISSUE");
+  if ($(".btn", "#vb_status_" + <%= @bibliography.id%>).text() == "COMPLETE") {
+    $(".btn", "#vb_status_" + <%= @bibliography.id%>).text("PENDING");
+    $(".btn", "#vb_status_" + <%= @bibliography.id%>).toggleClass('btn-primary btn-success');
+  }
+  $("#is_complete_" + <%= @bibliography.id%>).attr( "disabled", true );
+  $("#update_message_"+ <%= @bibliography.id%>).text("The verbose entry has been marked as issue").fadeIn('slow').delay(3000).fadeOut('slow');
+<% else %>
+  $(".btn", "#vb_issue_" + <%= @bibliography.id%>).text("MARK AS ISSUE");
+  $("#is_complete_" + <%= @bibliography.id%>).attr( "disabled", false );
+  $("#update_message_"+ <%= @bibliography.id%>).text("The verbose entry has been marked not as issue").fadeIn('slow').delay(3000).fadeOut('slow');
+<% end %>
+$(".btn", "#vb_issue_" + <%= @bibliography.id%>).toggleClass('btn-primary btn-warning');

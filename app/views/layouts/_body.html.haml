@@ -1,0 +1,34 @@
+%body
+  .flash_notification
+    = render :partial => "layouts/flash_messages", :flash => flash
+  %nav#navbar.navbar.navbar-static-top.hidden-xs
+    .container
+      %ul.nav.navbar-nav.navbar-right
+        - if user_signed_in?
+          %li
+            = link_to "Logout", destroy_user_session_url, :method => :delete
+        - else
+          %li
+            = link_to "Login", new_user_session_url
+          %li
+            = link_to "Register", new_user_registration_url
+  %header#header.navbar.navbar-static-top.bs-docs-nav.clearfix.hidden-xs
+    = link_to home_index_url do
+      = image_tag "logo.png", :class => "header-logo img-responsive"
+    = render "layouts/header"
+  %header#header-mobile.navbar.navbar-fixed-top.bs-docs-nav.clearfix.hidden-lg.hidden-md.hidden-sm
+    = render "layouts/header"
+  #content.clearfix
+    = yield
+    = yield :scripts
+  #loading_container
+    = image_tag "clock.gif"
+  - unless user_signed_in?
+    .modal.fade#registration_request{:"data-width" => "360"}
+      = render "home/registration_request_overlay"
+  %footer#footer.clearfix
+    .container
+      .row.clearfix
+        .col-md-2.thumb
+          = image_tag "guston-logo.png"
+        = render 'layouts/footer' unless @disable_footer

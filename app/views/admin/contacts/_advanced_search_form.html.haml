@@ -1,0 +1,39 @@
+.modal-header
+  %button.close{"aria-hidden" => "true", "data-dismiss" => "modal"}
+    ×
+  %h4
+    Advanced Search
+.modal-body#advanced_search_form
+  = form_tag admin_contacts_url, :method => 'get' do
+    .row
+      .col-md-6.form-group
+        = label_tag 'grid[first_name]', 'First Name '
+        = text_field_tag 'grid[first_name]', params[:grid].present? ? params[:grid][:first_name] : '', :class => "form-control"
+      .col-md-6.form-group
+        = label_tag 'grid[last_name]', 'Last Name'
+        = text_field_tag 'grid[last_name]', params[:grid].present? ? params[:grid][:last_name] : '', :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = label_tag 'grid[title]', 'Title'
+        = text_field_tag 'grid[title]', params[:grid].present? ? params[:grid][:title] : '', :class => "form-control"
+      .col-md-6.form-group
+        = label_tag 'grid[company]', 'Company'
+        = text_field_tag 'grid[company]', params[:grid].present? ? params[:grid][:company] : '', :class => "form-control"
+    .row
+      .col-md-4.form-group
+        = label_tag 'grid[email]', 'Email'
+        = text_field_tag 'grid[email]', params[:grid].present? ? params[:grid][:email] : '', :class => "form-control"
+      .col-md-4.form-group
+        %br
+        = label_tag 'grid[save_search]' do
+          = check_box_tag 'grid[save_search]', true, params[:grid].present? ? true : false
+          Save Search
+      .col-md-4.form-group
+        = label_tag 'grid[search_title]', 'Search Title'
+        = text_field_tag 'grid[search_title]', params[:grid].present? ? params[:grid][:search_title] : '', :class => "form-control"
+    .row
+      .col-md-6
+        %a.btn.btn-danger{"data-dismiss" => "modal", href: "#"}
+          Close
+      .col-md-6.text-right
+        = submit_tag "Search", :class => 'btn btn-primary'

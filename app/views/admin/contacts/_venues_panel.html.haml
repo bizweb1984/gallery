@@ -1,0 +1,15 @@
+.panel.panel-default
+  .panel-heading
+    .row
+      .col-md-4
+        = link_to ("Venues (#{(venues.size).to_s})"), "#venues_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion", id: 'venue_counter'
+      - if can? :manage, Venue
+        .col-md-4
+          = link_to "+New", "#", :class => 'new_venue_link'
+  .panel-collapse.collapse#venues_list
+    .panel-body
+      .row
+        .col-md-12.container-striped#venues_container
+          - venues.each do |venue|
+            - unless venue.new_record?
+              = render partial: 'venue_item', locals: {contact: contact, venue: venue}

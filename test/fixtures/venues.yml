@@ -1,0 +1,28 @@
+# == Schema Information
+#
+# Table name: venues
+#
+#  id                   :integer          not null, primary key
+#  venue_name           :string(255)
+#  created_at           :datetime
+#  updated_at           :datetime
+#  parent_id            :integer
+#  contact_id           :integer
+#  is_public_collection :boolean
+#  default_photo_id     :integer
+#  is_closed            :boolean
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  venue_name: MyString
+  addres_id: 1
+  contact_id: 1
+  note_id: 1
+
+two:
+  venue_name: MyString
+  addres_id: 1
+  contact_id: 1
+  note_id: 1

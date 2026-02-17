@@ -1,0 +1,8 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Edit venue
+.modal-body
+  = form_for venue, :url => admin_venue_url(venue), :html => {:method => :put, :remote => true} do |f|
+    = render :partial => "form", :locals => {:f => f, :original_venues => @original_venues, contact: contact_build}

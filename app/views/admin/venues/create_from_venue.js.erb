@@ -1,0 +1,16 @@
+$('#contacts_container').append(
+  '<%=j render partial: "/admin/venues/contact_item", locals: {contact: @contact, venue: @venue} %>'
+);
+$('#contact_overlay').modal('toggle');
+$('#contact_honorific').val(null);
+$('#contact_first_name').val(null);
+$('#contact_last_name').val(null);
+$('#contact_title').val(null);
+$('#contact_company').val(null);
+$('#contact_phone').val(null);
+$('#contact_fax').val(null);
+$('#contact_website').val(null);
+$('#contact_email').val(null);
+$('#contact_id').val(null);
+$('#search_contact').val(null);
+$('#contact_counter').text('<%= "Venues (#{@contacts_size})" %>')

@@ -1,0 +1,48 @@
+.white-section
+  .container
+    - @works.each do |work|
+      .row
+        .col-sm-5.col-md-4.col-xs-5
+          .thumb.cursor_pointer
+            = image_tag image_pdf_path_with_fallback(work), :class => "img-responsive art_work_view", :"data-src" => popup_home_url(work, :search_result => session[:search])
+        .col-sm-7.col-md-8.col-xs-7
+          %div
+            %p
+              = work.cr_number
+              %br
+              %b>= work.title
+              - if work.circa.present?
+                = ", #{work.circa}"
+              %br
+              = work.medium_type_display
+              %br
+              = work.measurement_in_fraction_in
+              %br
+              = work.measurement_in_cm
+              %br
+              = work.signed
+            %br
+      .row.session.break-print
+        .col-md-12
+          %dl.descriptions
+            %dt Collection
+            %dd
+              - if work.provenances.present?
+                = work.provenances[0].credit_line
+              - else
+                = work.current_owner.class.name == "Contact" ? work.current_owner.try(:full_name) : work.current_owner.try(:venue_name)
+            %dt Provenance
+            - work.provenances.each do |provenance|
+              %dd= provenance.credit_line
+            %dt Exhibitions
+            - work.exhibitions.each do |exhibition|
+              %dd
+                %span= exhibition.exhibition_list
+            %dt Biliography
+            - work.bibliographies.order(sort_date: :asc).each do |bibliography|
+              %dd= raw bibliography.verbose_entry
+            - if work.note.present? && work.note.note.present?
+              %dt
+                Note
+                %dd
+                  = work.note.note

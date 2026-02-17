@@ -1,0 +1,46 @@
+.row
+  .col-md-6.form-group
+    = f.hidden_field :contact_id
+    = label_tag "search_owner", "Name of Owner"
+    = text_field_tag 'search_owner', (provenance.contact_id.present? ? provenance.contact.name_only : ''), :class => "form-control search_owner", :autocomplete => "off"
+  .col-md-6.form-group
+    = f.hidden_field :venue_id
+    = label_tag "search_provenance_venue", "Name of Institution"
+    = text_field_tag 'search_provenance_venue', (provenance.venue_id.present? ? provenance.venue.venue_name : ''), :class => "form-control search_venue", :autocomplete => "off"
+.row
+  .col-md-6.form-group
+    = link_to "Add new contact", "#contact_overlay", :"data-toggle" => "modal", :class => "btn btn-primary"
+  .col-md-6.form-group
+    = link_to "Add new venue", '#', id: 'new_venue_link', :class => "btn btn-primary"
+.row
+  .col-md-4.form-group
+    = f.label :date_acquired, 'Acquired'
+    = f.text_field :date_acquired, :class => "form-control"
+    .text-right
+      = link_to "Year Only", "", :id => "acquired_year", :"data-id" => "acquired"
+  .col-md-4.text-center
+    TO
+  .col-md-4.form-group
+    = f.label :date_transfered, 'Transfered'
+    = f.text_field :date_transfered, :class => "form-control"
+    .text-right
+      = link_to "Year Only", "", :id => "transfered_year", :"data-id" => "transfered"
+.row
+  .col-md-12.form-group
+    = f.label :credit_line
+    = f.text_area :credit_line, :class => "form-control", :rows => '5'
+.row
+  .col-md-12.form-group
+    = f.label :private_note
+    = f.text_area :private_note, :class => "form-control", :rows => '5'
+.row
+  .col-md-3.form-group
+    = f.label :is_public do
+      = f.check_box :is_public, :disabled => ((can? :manage, Work) ? false : true)
+      Public
+.row
+  .col-md-6
+    %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+      Close
+  .col-md-6.text-right
+    = f.submit :value => "Save", :class => 'btn btn-primary'

@@ -1,0 +1,24 @@
+= fields_for bibliography do |f|
+  = render :partial => 'default_fields_top', :locals => {:f => f}
+  .row
+    .col-md-4.form-group
+      = f.hidden_field :author_id
+      = label_tag "search_author", "Speaker(s)", :class => "control-label"
+      = text_field_tag 'search_author', bibliography.author.nil? ? "" : bibliography.author.name_only, :class => "form-control search_author", :disabled => ((can? :manage, Bibliography) ? false : true)
+      .row
+      .text-right
+        = link_to "Add New Contact", "#contact_overlay", :"data-toggle" => "modal", :class => "btn btn-primary", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :bibliography, "Title", :class => "control-label"
+      = f.text_field :bibliography, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :publication_date, "Date of Pub.", :class => " control-label"
+      = f.text_field :publication_date, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+  .row
+    .col-md-4.form-group
+      = f.label :publication_city, "Location", :class => "control-label"
+      = f.text_field :publication_city, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+    .col-md-4.form-group
+      = f.label :sponsor, "Sponsor", :class => "control-label"
+      = f.text_field :sponsor, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+  = render :partial => 'default_fields_bottom', :locals => {:f => f}

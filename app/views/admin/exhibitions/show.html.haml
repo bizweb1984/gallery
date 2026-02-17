@@ -1,0 +1,24 @@
+%p#notice= notice
+
+.row
+  .col-lg-12
+    %h1
+      = @exhibition.exhibition_title
+  .col-md-8
+    %h5
+      Note
+    %p
+      - if @exhibition.note.present?
+        = @exhibition.note.note.blank? ? "No note for this exhibition" : @exhibition.note.note
+      - else
+        "No note for this exhibition"
+  .col-md-8
+    %h5
+      Catalog Excerpt
+    %p
+      = @exhibition.excerpt.excerpt.blank? ? "No catalog excerpt for this exhibition" : @exhibition.excerpt.excerpt
+
+
+= link_to 'Edit', edit_admin_exhibition_path(@exhibition), :class => "btn btn-primary"
+\|
+= link_to 'Back', admin_exhibitions_path, :class => "btn btn-danger"

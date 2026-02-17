@@ -1,0 +1,15 @@
+.row
+  .col-lg-12.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "exhibition_button"
+.row
+  .col-lg-12
+    .row
+      .col-md-4
+        = form_for @exhibition, :as => :exhibition, :url => admin_exhibitions_path(@exhibition), :method => :post do |f|
+          = render :partial => 'form', :locals => {:f => f}
+= link_to 'Back', admin_exhibitions_path, :class => "btn btn-danger"
+.modal.fade#venue_overlay
+  = render partial: 'admin/venues/venue_overlay', locals: {venue: @venue, original_venues: @original_venues, contact: @contact}
+.modal.fade#edit_venue_overlay
+= content_for :scripts do
+  = render :partial => 'new_script'

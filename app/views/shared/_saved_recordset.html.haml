@@ -1,0 +1,12 @@
+%li.saved_recordset
+  .col-md-8.col-sm-8.col-xs-8
+    = link_to truncate(saved_recordset.title, :length => 25), {:search => saved_recordset.saved_search}
+  .col-md-4.col-sm-4.col-xs-4
+    = link_to '#', :remote => true, :class => 'append-set', :data => { 'set-id' => saved_recordset.id, 'set-title' => saved_recordset.title } do
+      %i.fa.fa-plus.fa-lg{:title => "Append"}
+    = link_to edit_admin_saved_recordset_path({:id => saved_recordset.id, :search => saved_recordset.saved_search, :saved_search_type => saved_recordset.saved_search_type}), :remote => true do
+      %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, Work) ? "fa-pencil" : "fa-search-plus")}
+    = link_to admin_saved_recordset_path(saved_recordset), :method => :delete, :remote => true, :data => { :confirm => 'Are you sure delete this recordset?' }, :class => "remove_saved_recordset" do
+      %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+    = link_to '', :data => {id: saved_recordset.id}, class: 'export_link' do
+      = image_tag 'excel.svg', width: '14'

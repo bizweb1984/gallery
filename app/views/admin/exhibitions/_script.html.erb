@@ -1,0 +1,64 @@
+<script type='text/javascript'>
+  if ($("#show_venue_info").html() == '') {
+    $("#show_venue_info").hide();
+  }
+
+  function typeahead_with_updater(selector1, selector2) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: "<%= search_admin_venues_path %>/?term=%QUERY",
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+      if ($(selector2).val() != data.id) {
+        $(selector2).val(data.id);
+
+        if (selector2 === '#exhibition_venue_id') {
+          var info = "<a href='#' id='edit_venue_link' data-target='#edit_venue_overlay' data-toggle='modal' data-objectid='" +
+            data.id + "'>" + data.value + "</a><br/>" + data.street + "<br/>" +
+            data.city + ", " + data.state + " " + data.postal_code +
+            "<br/>Phone: " + data.phone + "<br/>" +
+            "<a href='" + data.website + "'>" + data.website + "</a><br/>Contact: " + data.contact
+          $("#show_venue_info").fadeOut(function() {
+            $(this).html(info).fadeIn(1000);
+          });
+        }
+      }
+    });
+  }
+
+  function typeahead_for_exhibition(selector1, selector2) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: "<%= search_admin_exhibitions_path %>/?term=%QUERY",
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+      if ($(selector2).val() != data.id) {
+        $(selector2).val(data.id);
+      }
+    });
+  }
+
+  typeahead_with_updater('#form_search_venue', '#exhibition_venue_id');
+  typeahead_for_exhibition('#search_exhibition', '#exhibition_parent_id');
+
+  $("#exhibition_button").click(function(event) {
+    if($("#new_exhibition").length > 0) {
+      $("#new_exhibition").submit();
+    }
+    if($("#edit_exhibition").length > 0) {
+      $("#edit_exhibition").submit();
+    }
+  });
+
+  $('body').on('click', '#edit_venue_link', function() {
+    $.ajax({
+        type: 'get',
+        dataType: 'script',
+        url: "/admin/venues/"+$(this).attr('data-objectid')+"/edit"
+    });
+    return false;
+  });
+
+</script>

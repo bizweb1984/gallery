@@ -1,0 +1,13 @@
+= grid(venues_grid) do |g|
+  - g.column :name => "Venue Name", :attribute => "venue_name" do |venue|
+    - venue.venue_name
+  - g.column name: "City", attribute: "city", assoc: :address do |venue|
+    - venue.address.city if venue.address
+  - g.column name: "Country", attribute: "country", assoc: :address do |venue|
+    - venue.address.country if venue.address
+  - g.column :class => "wice-grid-icons-columns" do |venue|
+    - link_to edit_admin_venue_path(venue) do
+      %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, Contact) ? "fa-pencil" : "fa-search-plus")}
+  - g.column :class => "wice-grid-icons-columns" do |venue|
+    - link_to admin_venue_path(venue), method: :delete, data: { confirm: 'Are you sure?' } do
+      %i.fa.fa-trash-o.fa-lg{title: "Delete"}

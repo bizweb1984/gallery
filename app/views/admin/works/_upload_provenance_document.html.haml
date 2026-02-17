@@ -1,0 +1,19 @@
+%ul#form_provenance_attachment_list.list-group{style: 'margin-top: 20px;'}
+  - attachments.each do |attachment|
+    = render partial: "provenance_attachment_list", locals: {attachment: attachment}
+
+= form_for new_attachment, url: upload_provenance_attachment_admin_work_url, html: {method: :post, multipart: true, remote: true} do |f|
+  = f.hidden_field :attachable_id, value: provenance.id
+  = f.hidden_field :attachable_type, value: "provenance"
+  .row
+    .col-md-12
+      = f.label :file_name, "Upload Documents"
+  .row
+    .col-md-6.form-group
+      = f.file_field :file_name, class: "form-control", disabled: ((can? :manage, Work) ? false : true)
+    .col-md-3.form-group
+      = f.label :is_viewable do
+        = f.check_box :is_viewable, :disabled => ((can? :manage, Work) ? false : true)
+        Public
+    .col-md-3.form-group
+      = f.submit value: "Upload", class: 'btn btn-primary btn-block', disabled: ((can? :manage, Work) ? false : true)

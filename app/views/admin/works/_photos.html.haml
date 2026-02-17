@@ -1,0 +1,61 @@
+.row
+  .col-md-12
+    - if photos.size > 0
+      .jcarousel-skin-tango
+        .jcarousel-container.jcarousel-container-horizontal{:style => "position: relative; display: block;"}
+          .jcarousel-clip.jcarousel-clip-horizontal{:style => "position: relative;"}
+            %ul#works_images.jcarousel-list.jcarousel-list-horizontal{:style => "overflow: hidden; position: relative; top: 0px; margin: 0px; padding: 0px; left: 0px; width: 660px;"}
+              - photos.each_with_index do |photo, idx|
+                - unless photo.new_record?
+                  %li.jcarousel-item.jcarousel-item-horizontal.jcarousel-item-1.jcarousel-item-1-horizontal{:jcarouselindex => (idx+1).to_s, :style => "float: left; list-style: none outside none;", :"data-id" => photo.id, :id => "photo_thumb_#{photo.id}"}
+                    .image-overlay.img-holder
+                      - if can? :manage, Work
+                        - default_class = work.default_photo_id == photo.id ? 'set-default image-default' : 'image-default'
+                        = link_to delete_photo_admin_work_url(work.id, :photoid => photo.id), :method => :delete, :data => {:confirm => "Are you sure you want to delete this photo?"}, :class => 'image-delete right' do
+                          %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+                        = link_to default_photo_admin_work_url(work.id, :photoid => photo.id), :class => default_class do
+                          %i.fa.fa-check-square.fa-lg{:title => "Set as default"}
+                        = link_to lock_photo_admin_work_url(work.id, :photoid => photo.id), :class => 'image-lock' do
+                          - if photo.is_viewable?
+                            %i.fa.fa-unlock.fa-lg{:title => "Unlocked"}
+                          - else
+                            %i.fa.fa-lock.fa-lg{:title => "Locked"}
+                      .filename
+                        = photo.photo.file.filename
+                      = link_to photo.photo_url, :target => "_blank" do
+                        = image_tag photo.photo_url(:thumb)
+
+          .jcarousel-prev.jcarousel-prev-horizontal.jcarousel-prev-disabled.jcarousel-prev-disabled-horizontal{:disabled => "disabled", :style => "display: block;"}
+          .jcarousel-next.jcarousel-next-horizontal{:style => "display: block;"}
+    - else
+      %h4
+        No photo for this work. Please upload a photo
+- if work.photos.rank(:thumb_position).first.present? && !work.photos.rank(:thumb_position).first.new_record?
+  .row
+    .col-md-12
+      .image-overlay
+        - if work.default_photo.present?
+          = link_to zoom_photo_admin_work_url(work.id, :photoid => work.default_photo.id), :class => 'image-zoom' do
+            - if work.default_photo.is_zoom_on?
+              %i.fa.fa-search-minus.fa-lg.text-success{:title => "Zoom is on"}
+            - else
+              %i.fa.fa-search-plus.fa-lg.text-danger{:title => "Zoom is off"}
+          = image_tag work.default_photo.photo_url(:normal).to_s, :class => 'img-responsive'
+        - else
+          = link_to zoom_photo_admin_work_url(work.id, :photoid => work.photos.rank(:thumb_position).first.id), :class => 'image-zoom' do
+            - if work.photos.rank(:thumb_position).first.is_zoom_on?
+              %i.fa.fa-search-minus.fa-lg{:title => "Zoom on"}
+            - else
+              %i.fa.fa-search-plus.fa-lg{:title => "Zoom off"}
+          = image_tag work.photos.rank(:thumb_position).first.photo_url(:normal).to_s, :class => 'img-responsive'
+.row
+  .col-md-12
+    = form_for new_photo, :url => create_photo_admin_work_url, :html => {:method => :post, :multipart => true} do |f|
+      .row
+        .col-md-8.form-group
+          = f.label :photo, "File"
+          = f.file_field :photo, :class => "form-control", :disabled => ((can? :manage, Photo) ? false : true)
+        .col-md-4.form-group
+          %br
+          %span.help-block
+            = f.submit :value => "Upload", :class => 'btn btn-primary', :disabled => ((can? :manage, Photo) ? false : true)

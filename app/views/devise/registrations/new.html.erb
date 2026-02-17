@@ -1,0 +1,40 @@
+<%- title "Sign Up" %>
+<div class="white-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <%= bootstrap_devise_error_messages! %>
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h4><%= t('.sign_up', :default => "Sign up") %></h4>
+          </div>
+          <div class="panel-body">
+            <%= form_for(resource, :as => resource_name, :url => registration_path(resource_name), html: { role: "form" }) do |f| %>
+              <div class="form-group">
+                <%= f.label :email %>
+                <%= f.email_field :email, autofocus: true, class: "form-control" %>
+              </div>
+              <div class="form-group">
+                <%= f.label :password %><br />
+                <%= f.password_field :password, class: "form-control" %>
+              </div>
+              <div class="form-group">
+                <%= f.label :password_confirmation %>
+                <%= f.password_field :password_confirmation, class: "form-control" %>
+              </div>
+              <div class="form-group">
+                From time to time we may have information about exhibitions, literature and other materials regarding Philip Guston.
+                <%= f.label :newsletter, :class => 'checkbox-inline' do %>
+                  <%= f.check_box :newsletter %>
+                  Click here if you would like to receive emails from us. We will never share your address with a 3rd party
+                <% end %>
+              </div>
+              <%= f.submit t('.sign_up', :default => "Sign up"), class: "btn btn-primary" %>
+            <% end %>
+          </div>
+        </div>
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</div>

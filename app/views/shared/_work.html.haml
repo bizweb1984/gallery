@@ -1,0 +1,23 @@
+.row.form-group{:id => "works_#{work.id}"}
+  .col-md-2
+    = image_tag default_work_image_url(work, :thumb), :class => "img-responsive"
+  .col-md-3
+    - if (can? :manage, Work)
+      = link_to work.year_with_title, edit_admin_work_url(work)
+    - else
+      = work.year_with_title
+    %br
+    = work.cr_number
+    %br
+    = work.medium_type_display
+    %br
+    = raw "<span class='size_tooltip' data-toggle='tooltip' data-placement='top' title_with_year='#{work.measurement_in_cm}'>#{work.measurement_in_fraction_in}</span>"
+  - if (can? :manage, Work)
+    - associated_work = parent_works.where(:work_id => work.id).first
+    - #bibliography_work = bibliography.bibliography_works.where(:work_id => work.id).first
+    .col-md-4
+      = raw "Note: <span id='associated_work_note_#{associated_work.id}'>#{associated_work.note.try(:note)}</span>"
+    .col-md-2
+      = link_to "Edit Note", "#", :"data-toggle" => "modal", :"data-target" => "#note_overlay", :"data-objectid" => work.id, :"data-parentid" => parent.id, :class => "note_overlay btn btn-default", :style => 'padding:13px'
+    .col-md-1
+      = check_box_tag cbt_name, work.id, false, :class => "selected_works"

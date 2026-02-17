@@ -1,0 +1,20 @@
+!!!
+%html
+  %head
+    %title= content_for?(:title) ? yield(:title) : "PhilipGuston"
+    %meta{'http-equiv' => 'Content-Type', :content => 'text/html', :charset => "utf-8"}/
+    = wicked_pdf_stylesheet_link_tag    "pdf"
+    = wicked_pdf_javascript_include_tag "pdf"
+  %body
+    %header#header.navbar.navbar-static-top.bs-docs-nav.clearfix
+      = wicked_pdf_image_tag "logo.png", :class => "header-logo img-responsive"
+      .container
+    #content.clearfix
+      = yield
+      = yield :scripts
+    %footer#footer.clearfix
+      .container
+        .row.clearfix
+          .col-md-2.thumb
+            = link_to home_index_url do
+              = wicked_pdf_image_tag "guston-logo.png"

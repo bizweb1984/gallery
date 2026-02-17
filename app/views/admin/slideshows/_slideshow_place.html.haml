@@ -1,0 +1,41 @@
+- if slideshow.present? && (can? :manage, Slideshow)
+  .row
+    .col-md-12
+      - unless params[:place] == 'scrapbook'
+        = form_for slideshow, :url => admin_slideshow_url(slideshow), :html => {:method => :put, :remote => true, :class => "form-inline"} do |f|
+          .form-group
+            = f.label :delay_time
+            = f.text_field :delay_time, :class => "form-control", :placeholder => "Delay (in ms)", :value => slideshow.delay_time
+          .form-group
+            = f.label :transition_time
+            = f.text_field :transition_time, :class => "form-control", :placeholder => "Transition (in ms)", :value => slideshow.transition_time
+          .form-group
+            .row.additional_bottom_margin
+              &nbsp;
+            = f.submit "Save", :class => "btn btn-primary"
+.row
+  - if params[:place] == 'scrapbook'
+    .col-md-12.gridster
+      .row
+        .col-md-6
+          %h4
+          = "#{location.titleize} Slideshow"
+        - if can? :manage, Slideshow
+          .col-md-4.text-right.form-group
+            = link_to "Add Archival Photo", "#", :class => "btn btn-primary add_archival_photos_overlay", :"data-toggle" => "modal", :"data-target" => "#add_archival_photos_overlay", :"data-place" => location
+      %ul.list-thumbnail-archival_photos{:id => "#{location}_slideshow"}
+        = render :partial => 'slideshow', :collection => slideshows, :locals => {:remove => true, :cbt_name => cbt_name}
+  - else
+    .col-md-12
+      = form_tag delete_selected_works_admin_slideshows_path(:place => location), :method => :delete, :remote => true do |f|
+        = hidden_field_tag cbt_name
+        .row
+          .col-md-6
+            %h4
+            = "#{location.titleize} Slideshow"
+          - if can? :manage, Slideshow
+            .col-md-3.text-right.form-group
+              = link_to "Add Works", "#", :class => "btn btn-primary add_works_overlay", :"data-toggle" => "modal", :"data-target" => "#add_works_overlay", :"data-place" => location
+              = submit_tag "Remove Selected", :class => "btn btn-danger"
+        %ul.list-thumbnail-works{:id => "#{location}_slideshow"}
+          = render :partial => 'slideshow', :collection => slideshows, :locals => {:remove => true, :cbt_name => cbt_name}

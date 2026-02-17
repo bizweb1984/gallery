@@ -1,0 +1,16 @@
+.row
+  .col-md-6.form-group
+    = f.label :bibliography_type_id, "Format:", :class => "control-label"
+    = f.select :bibliography_type_id, @bibliography_types, { :include_blank => true }, :class => "form-control bibliography_type", :disabled => ((can? :manage, Bibliography) ? false : true)
+  .col-md-6.form-group
+    = f.label :bibliography, "Bibliography ID", :class => "control-label"
+    = f.text_field :bibliography, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+
+  .row
+  #bibliography_form.col-md-12.form-group
+    = render :partial => @form_name, :locals => { :bibliography => @bibliography } if @form_name.present?
+- if params[:action] == "new"
+  #new_bibliography_works.row
+.row
+  .col-md-12.form-group
+    = f.submit :value => "Save Changes", :class => "btn btn-primary", :data => {:disable_with => 'Saving...'}, :disabled => ((can? :manage, Bibliography) ? false : true)

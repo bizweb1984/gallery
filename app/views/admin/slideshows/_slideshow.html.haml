@@ -1,0 +1,28 @@
+- if slideshow.place == 'scrapbook'
+  %li{:"data-col" => slideshow.data_col, :"data-row" => slideshow.data_row, :"data-sizex" => slideshow.width, :"data-sizey" => slideshow.height}  
+    .image-overlay.gridster-wrap{:class => "size#{slideshow.width}#{slideshow.height}"}
+      = link_to "#", :"data-toggle" => "modal", :"data-target" => "#edit_caption", :"data-objectid" => slideshow.id, :class => "edit_caption image-edit", :id => "edit_caption_#{slideshow.id}" do
+        %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, Work) ? "fa-pencil" : "fa-search-plus")}
+      - if can? :manage, Work
+        = link_to delete_scrapbook_admin_slideshows_path(slideshow), :method => :delete, :remote => true, :data => { :confirm => 'Are you sure?' }, :class => "image-delete" do
+          %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+      - if slideshow.sourceable_type == "Work"
+        = image_tag default_work_image_url(slideshow.sourceable, :"scrapbook#{slideshow.width}#{slideshow.height}"), :class => "img-responsive img-thumbnail"
+      - else
+        = image_tag default_image_url(slideshow.sourceable, :"scrapbook#{slideshow.width}#{slideshow.height}"), :class => "img-responsive img-thumbnail"
+
+- else
+  %li{:id => "work_#{slideshow.sourceable.id}"}
+    - if slideshow.sourceable_type == "Work"
+      = image_tag default_work_image_url(slideshow.sourceable, :thumb), :class => "img-responsive"
+    - else
+      = image_tag default_image_url(slideshow.sourceable, :thumb), :class => "img-responsive"
+    .row
+      .col-md-6.form-group
+        = (can? :manage, Slideshow) ? (link_to slideshow.caption, "#", :"data-toggle" => "modal", :"data-target" => "#edit_caption", :"data-objectid" => slideshow.id, :class => "edit_caption", :id => "edit_caption_#{slideshow.id}") : slideshow.caption
+        - if slideshow.place == 'scrapbook'
+          %br
+          = slideshow.width.to_s + " x " + slideshow.height.to_s
+      - if can? :manage, Slideshow
+        .col-md-6.form-group
+          = check_box_tag cbt_name, slideshow.sourceable.id, false, :class => "selected_works"

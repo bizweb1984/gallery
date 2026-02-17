@@ -1,0 +1,6 @@
+- if excel_generator.requested?
+  = submit_tag "Export", class: 'btn btn-primary', disabled: false, id: 'export-excel-button'
+- elsif excel_generator.processing?
+  = link_to 'Processing', '#', class: 'btn btn-primary', id: 'processing-button', disabled: true
+- elsif excel_generator.finished?
+  = link_to 'Download', export_download_admin_works_url(saved_search_id: excel_generator.saved_search_id), class: 'btn btn-primary', id: 'processing-button', target: '_blank', :"data-download" => true

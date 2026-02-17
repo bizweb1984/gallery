@@ -1,0 +1,33 @@
+<% if @saved_search_type == "works" %>
+  $('#advanced_search').html('<%= j render :partial => "shared/advanced_search_form",
+    locals: {url_search: admin_works_url, medium_type: @medium_type, status: @status} %>');
+<% else %>
+  $('#advanced_search').html('<%= j render :partial => "admin/#{@saved_search_type}/advanced_search_form" %>');
+<% end %>
+$('<input>').attr({
+    type: 'hidden',
+    id: 'search_saved_search_id',
+    name: 'search[saved_search_id]',
+    value: '<%= @saved_search.id %>'
+}).appendTo('#advanced_search_form form');
+$('#advanced_search').modal("show");
+setup_datepicker();
+function typeahead_with_updater(selector1, selector2, path) {
+  var myTypeAhead = $(selector1).typeahead({
+    remote: path + "/?term=%QUERY",
+    limit: 15
+  });
+
+  myTypeAhead.on("typeahead:selected", function(evt, data) {
+    $(selector2).val(data.id);
+  });
+
+  myTypeAhead.on("keyup", function(evt, data) {
+    if($(selector1).val() === "") {
+      $(selector2).val("");
+    }
+  });
+}
+
+typeahead_with_updater('#search_venue_name', '#search_venue_id', '<%= search_admin_venues_path %>');
+typeahead_with_updater('#search_contact_name', '#search_contact_id', '<%= search_admin_contacts_path %>');

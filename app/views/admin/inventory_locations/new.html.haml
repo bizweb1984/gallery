@@ -1,0 +1,10 @@
+.row
+  .col-lg-12.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "inventory_location_button"
+.row
+  .col-md-8
+    = form_for @inventory_location, :as => :inventory_location, :url => admin_inventory_locations_path(@inventory_location), :method => :post do |f|
+      = render :partial => 'form', :locals => {:f => f}
+= link_to 'Back', admin_inventory_locations_path, :class => "btn btn-danger"
+= content_for :scripts do
+  = render :partial => 'script'

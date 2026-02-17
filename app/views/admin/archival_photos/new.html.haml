@@ -1,0 +1,14 @@
+.row
+  .col-lg-12.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "archival_photo_button"
+.row
+  .col-lg-12
+    .row
+      .col-md-4
+        = render :partial => "photo", :locals => {:new_photo => @photo, :archival_photo => @archival_photo, :url => create_photo_admin_archival_photos_url}
+= link_to "Back", admin_archival_photos_path, :class => "btn btn-danger"
+
+.modal.fade#contact_overlay
+  = render :partial => 'admin/contacts/contact_overlay', :locals => {:contact => @contact}
+= content_for :scripts do
+  = render :partial => 'script'

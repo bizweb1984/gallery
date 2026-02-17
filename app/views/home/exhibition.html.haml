@@ -1,0 +1,76 @@
+﻿.white-section
+  .container
+    .row
+      .col-md-12.exhibition_container
+        .row
+          .col-md-12
+            %h2.title Exhibitions
+        .row.exhibition_row{style:"margin-bottom:25px"}
+          - if @exhibition.cover_image.present?
+            .col-md-4.exhibitions_height#exhibition_cover
+              .thumb
+                = image_tag default_role_cover_image_url(@exhibition, :normal), :class => 'img-responsive exhibitions_img_full'
+            .col-md-6.exhibitions_height#exhibitions_center
+              %h3.title= @exhibition.exhibition_title
+              %div
+                %p
+                  - if @venue
+                    = @venue.venue_name
+                    %br
+                    = "#{@venue.address.city}, #{@venue.address.state} #{@venue.address.country}" if @venue.address
+                    %br
+                  = @exhibition.opening_closing
+              .thumb
+                %div
+                  %p
+                    = @exhibition.excerpt.excerpt.html_safe if @exhibition.excerpt.excerpt
+                    = link_to "Read More", "#catalogue_excerpt", :class => "readmore"
+            .col-md-2.exhibitions_height
+              #results_exhibition.row.scroll_y-3(data-popup=@popup_params_exhibition)
+                - @installation_photos.each_with_index do |photo,idx|
+                  .col-xs-12.col-sm-12.col-md-12
+                    .thumb
+                      = image_tag photo.photo_url(:thumb), :class => "img-thumbnail img-responsive art_work_installation_photos cursor_pointer", :"data-src" => popup_home_url(@exhibition.id, :photo_id => photo.id, :exhibition => true), :"data-slideshowindex" => idx
+          - else
+            .col-md-10.exhibitions_height#exhibitions_center
+              %h3.title= @exhibition.exhibition_title
+              %div
+                %p
+                  - if @venue
+                    = @venue.venue_name
+                    %br
+                    = "#{@venue.address.city}, #{@venue.address.state} #{@venue.address.country}" if @venue.address
+                    %br
+                  = @exhibition.opening_closing
+              .thumb
+                %div
+                  %p
+                    = @exhibition.excerpt.excerpt.html_safe if @exhibition.excerpt.excerpt
+                    = link_to "Read More", "#catalogue_excerpt", :class => "readmore"
+            .col-md-2.exhibitions_height
+              #results_exhibition.row.scroll_y-3(data-popup=@popup_params_exhibition)
+                - @installation_photos.each_with_index do |photo,idx|
+                  .col-xs-12.col-sm-12.col-md-12
+                    .thumb
+                      = image_tag photo.photo_url(:thumb), :class => "img-thumbnail img-responsive art_work_installation_photos cursor_pointer", :"data-src" => popup_home_url(@exhibition.id, :photo_id => photo.id, :exhibition => true), :"data-slideshowindex" => idx
+    #results.row(data-popup=@popup_params)
+      .col-md-12
+        - @exhibition_works.in_groups_of(4, false) do |exhibition_works|
+          .row
+            - exhibition_works.each do |work|
+              .col-sm-4.col-md-3
+                .thumb
+                  = front_thumbnail(default_work_image_url(work, :thumb2), popup_home_url(@exhibition.id, :work_id => work.id, :exhibition => true), raisonne_view_home_index_url(work), work.popup_position)
+                  .capt
+                    - if work.media_type_id != 2 || !current_user.has_role?(:visitor)
+                      = link_to raisonne_view_home_index_url(work) do
+                        %b
+                          = "#{work.title}#{", #{work.circa}" if work.circa.present?}"
+                    - else
+                      %b
+                        = "#{work.title}#{", #{work.circa}" if work.circa.present?}"
+                    %p
+                      = work.medium_type_display
+                      %br
+                      = raw "<span class='size_tooltip' data-toggle='tooltip' data-placement='top' title='#{work.measurement_in_cm}'>#{work.measurement_in_fraction_in}</span>"
+.modal.fade#raisonne_page_overlay

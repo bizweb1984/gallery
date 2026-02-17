@@ -1,0 +1,3 @@
+$("#note_overlay").html("<%= j(render :partial => 'shared/note_overlay', :locals => {:associated_work => @exhibition_work, :url_path => admin_exhibition_work_url(@exhibition_work)}) %>");
+$("#note_overlay").modal("show");
+$('.edit_exhibition_work').validate();

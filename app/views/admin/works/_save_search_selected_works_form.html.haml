@@ -1,0 +1,18 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Save Search Selected Works
+.modal-body
+  = form_tag url_search, :method => :get do
+    = hidden_field_tag 'save_search_selected_works', true
+    .row
+      .col-md-6.form-group
+        = label_tag 'search[search_title]', 'Search Title'
+        = text_field_tag 'search[search_title]', params[:search].present? ? params[:search][:search_title] : '', :class => "form-control"
+    .row
+      .col-md-6
+        %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+          Close
+      .col-md-6.text-right
+        = submit_tag "Search", :class => 'btn btn-primary'

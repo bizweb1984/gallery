@@ -1,0 +1,37 @@
+# == Schema Information
+#
+# Table name: provenances
+#
+#  id              :integer          not null, primary key
+#  work_id         :integer
+#  edition_id      :integer
+#  created_at      :datetime
+#  updated_at      :datetime
+#  contact_id      :integer
+#  credit_line     :text
+#  private_note    :text
+#  position        :integer
+#  is_owner        :boolean          default(FALSE)
+#  venue_id        :integer
+#  date_acquired   :date
+#  date_transfered :date
+#  is_public       :boolean          default(FALSE)
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  work_id: 1
+  owner_id: 1
+  date_acquired: 2013-10-09
+  date_transfered: 2013-10-09
+  note_id: 1
+  edition_id: 1
+
+two:
+  work_id: 1
+  owner_id: 1
+  date_acquired: 2013-10-09
+  date_transfered: 2013-10-09
+  note_id: 1
+  edition_id: 1

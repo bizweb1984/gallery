@@ -1,0 +1,71 @@
+.modal-header
+  %button.close{"aria-hidden" => "true", "data-dismiss" => "modal"}
+    ×
+  %h4
+    Advanced Search
+.modal-body#advanced_search_form
+  = form_tag "#", :method => :get do
+    .row
+      .col-md-6.form-group
+        = label_tag 'search[verbose_entry]', 'Verbose Entry'
+        = text_field_tag 'search[verbose_entry]', params[:search].present? ? params[:search][:verbose_entry] : '', :class => "form-control"
+      .col-md-6.form-group
+        = label_tag 'search[short_entry]', 'Short Entry'
+        = text_field_tag 'search[short_entry]', params[:search].present? ? params[:search][:short_entry] : '', :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = label_tag 'search[bibliography]', 'Work Name/Title'
+        = text_field_tag 'search[bibliography]', params[:search].present? ? params[:search][:bibliography] : '', :class => "form-control"
+      .col-md-6.form-group
+        = label_tag 'search[author]', 'Author'
+        = text_field_tag 'search[author]', params[:search].present? ? params[:search][:author] : '', :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = label_tag 'search[publisher]', 'Publisher'
+        = text_field_tag 'search[publisher]', params[:search].present? ? params[:search][:publisher] : '', :class => "form-control"
+      .col-md-6.form-group
+        = label_tag 'search[venue]', 'Venue'
+        = text_field_tag 'search[venue]', params[:search].present? ? params[:search][:venue] : '', :class => "form-control"
+    .row
+      .col-md-6.form-group
+        = label_tag 'search[bibliography_type]', 'Bibliography Type'
+        = select_tag 'search[bibliography_type]', options_from_collection_for_select(BibliographyType.all, 'id', 'bibliography_type', params[:search].present? ? params[:search][:bibliography_type] : ''), :include_blank => true, :class => "form-control"
+      .col-md-6.form-group
+        = label_tag 'search[published_date]', 'Published Date'
+        = text_field_tag 'search[published_date]', params[:search].present? ? params[:search][:published_date] : '', :class => "form-control cds"
+    .row
+      .col-md-4.form-group
+        = label_tag 'search[sort_date]', 'Sort Date'
+        = text_field_tag 'search[sort_date]', params[:search].present? ? params[:search][:sort_date] : '', :class => "form-control cds"
+      .col-md-4.form-group
+        %br
+        = label_tag 'search[save_search]' do
+          = check_box_tag 'search[save_search]', true, params[:search].present? ? true : false
+          Save Search
+      .col-md-4.form-group
+        = label_tag 'search[search_title]', 'Search Title'
+        = text_field_tag 'search[search_title]', params[:search].present? ? params[:search][:search_title] : '', :class => "form-control search-bilio-title"
+    .row
+      .col-md-6
+        %a.btn.btn-danger{"data-dismiss" => "modal", href: "#"}
+          Close
+      .col-md-6.text-right
+        = submit_tag "Search", :class => 'btn btn-primary biliography search'
+:javascript
+  $("#advanced_search_form .btn.btn-primary.biliography.search").bind("click", function (event) {
+    event.preventDefault();
+    var chkState = $("#search_save_search").is(':checked'),
+        title = '';
+
+    if(chkState) {
+      title = $("#advanced_search_form .search-bilio-title").val();
+      if(title=='') {
+        // $("#search_required").css("display","inherit");
+        alert("please input the value in search title field for saving search result.")
+      } else {
+        $("#advanced_search_form").find('form').submit();
+      }
+    } else {
+      $("#advanced_search_form").find('form').submit();
+    }
+  })

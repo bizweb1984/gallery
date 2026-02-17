@@ -1,0 +1,31 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Save Recordset
+.modal-body
+  = form_tag url_search, :method => :get do
+    = hidden_field_tag 'save_recordset', true
+    .row
+      .col-md-6.form-group
+        = label_tag 'search[set_title]', 'Recordset Title'
+        = text_field_tag 'search[set_title]', params[:search].present? ? params[:search][:set_title] : '', :required => true, :class => "form-control"
+    .row
+      .col-md-12
+        %table.table-striped.table-bordered.table
+          %thead
+            %tr
+              %th
+                CR #
+              %th
+                Title
+              %th
+                Year
+              %th
+          %tbody
+    .row
+      .col-md-6
+        %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+          Close
+      .col-md-6.text-right
+        = submit_tag "Save", :class => 'btn btn-primary'

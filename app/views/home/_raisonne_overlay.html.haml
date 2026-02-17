@@ -1,0 +1,82 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4.title
+    %i.fa.fa-lg.fa-file-text
+    Catalogue Raisonné
+.modal-body
+  .container-fluid
+    .row
+      .col-sm-5.col-md-5
+        .thumb
+          = image_tag default_work_image_url(@work), :class => "img-responsive"
+      .col-sm-7.col-md-7
+        %div
+          %p
+            %b>= @work.title
+            - if @work.circa.present?
+              = ", #{@work.circa}"
+            %br
+            = @work.medium_type_display
+            %br
+            = @work.measurement_in_fraction_in
+            %br
+            = @work.measurement_in_cm
+            %br
+            = @work.cr_number
+            %br
+            = @work.signed
+          %br
+    .row.session
+      .col-md-12
+        %dl.descriptions
+          %dt Collection
+          %dd
+            - if @provenances.present?
+              = @provenances.shift.credit_line
+            - else
+              = @work.current_owner.class.name == "Contact" ? @work.current_owner.try(:full_name) : @work.current_owner.try(:venue_name)
+          %dt Provenance
+          - @provenances.each do |provenance|
+            %dd
+              = provenance.credit_line
+              - if provenance.attachments.downloadable.present?
+                %ul
+                  - provenance.attachments.downloadable.each do |attachment|
+                    %li
+                      = link_to attachment.file_name.url do
+                        = attachment.file_name_identifier
+                        %i.fa.fa-download
+          %dt Exhibitions
+          - @exhibitions.each do |exhibition|
+            %dd
+              - if exhibition.is_hidden?
+                = exhibition.exhibition_list
+              - else
+                = link_to exhibition.exhibition_list, exhibitions_home_index_path(exhibition), :title => (exhibition.group_show ? "group exhibition" : "solo exhibition")
+              - if exhibition.has_child?
+                Travelled to:
+            - if exhibition.has_child?
+              .row{:style => 'margin-bottom:10px'}
+                - exhibition.child_exhibitions.each do |child_exhibition|
+                  .col-md-11.col-xs-11.exhibition-child-indent
+                    - if child_exhibition.is_hidden?
+                      child_exhibition.exhibition_list(false)
+                    - else
+                      = link_to child_exhibition.exhibition_list(false), exhibitions_home_index_path(child_exhibition), :title => (child_exhibition.group_show ? "group exhibition" : "solo exhibition")
+
+
+          %dt Bibliography
+          - @bibliographies.each do |bibliography|
+            %dd
+              = raw bibliography.verbose_entry_plus(@work)
+          - if @work.note.present? && @work.note.note.present?
+            %dt
+              Note
+              %dd
+                = @work.note.note
+          - if current_user.present?
+            %dt
+              = link_to raisonne_view_pdf_home_index_url(cr: @work.cr_number, format: "pdf") do
+                %i.fa.fa-lg{title: "Print", class: "fa-file-pdf-o"}
+                CR PDF

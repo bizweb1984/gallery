@@ -1,0 +1,17 @@
+# == Schema Information
+#
+# Table name: excerpts
+#
+#  id         :integer          not null, primary key
+#  excerpt    :text
+#  created_at :datetime
+#  updated_at :datetime
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  excerpt: MyText
+
+two:
+  excerpt: MyText

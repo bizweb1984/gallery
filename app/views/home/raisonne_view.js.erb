@@ -1,0 +1,5 @@
+$("#raisonne_page_overlay").html("<%= j raw(render partial: 'raisonne_overlay', locals: { work: @work, prev_work: @prev_work, next_work: @next_work, popup_params_raisonne: @popup_params_raisonne, index_default_photo: @index_default_photo, photos: @photos, provenances: @provenances, exhibitions: @exhibitions, bibliographies: @bibliographies }) %>");
+$("#raisonne_page_overlay").modal("show");
+$('body').on('click', '.modal-backdrop', function() {
+  $("#raisonne_page_overlay").modal("hide");
+});

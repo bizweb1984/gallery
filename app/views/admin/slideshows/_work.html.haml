@@ -1,0 +1,8 @@
+%li{:id => "work_#{work.id}"}
+  = image_tag default_work_image_url(work, :thumb), :class => "img-responsive"
+  .row
+    .col-md-6.form-group
+      = work.title
+    - if can? :manage, Slideshow
+      .col-md-6.form-group
+        = radio_button_tag radio_button_name, work.id, false

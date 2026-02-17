@@ -1,0 +1,53 @@
+# == Schema Information
+#
+# Table name: contacts
+#
+#  id               :integer          not null, primary key
+#  honorific        :string(255)
+#  first_name       :string(255)
+#  last_name        :string(255)
+#  title            :string(255)
+#  company          :string(255)
+#  phone            :string(255)
+#  fax              :string(255)
+#  website          :string(255)
+#  social           :string(255)
+#  email            :string(255)
+#  created_at       :datetime
+#  updated_at       :datetime
+#  contact_type_id  :integer
+#  date_added       :date
+#  date_last_edited :date
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  honorific: MyString
+  first_name: MyString
+  last_name: MyString
+  title: MyString
+  company: MyString
+  phone: MyString
+  fax: MyString
+  website: MyString
+  social: MyString
+  email: MyString
+  type: 
+  note_id: 1
+  address_id: 1
+
+two:
+  honorific: MyString
+  first_name: MyString
+  last_name: MyString
+  title: MyString
+  company: MyString
+  phone: MyString
+  fax: MyString
+  website: MyString
+  social: MyString
+  email: MyString
+  type: 
+  note_id: 1
+  address_id: 1

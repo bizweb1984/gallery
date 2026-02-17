@@ -1,0 +1,15 @@
+.row
+  .col-md-12
+    = form_for bibliography, :url => admin_bibliography_delete_selected_works_path(bibliography), :html => {:method => :delete, :remote => true} do |f|
+      = hidden_field_tag "bibliography[work_ids][]"
+      .row
+        .col-md-6
+          %h4 Associated Works
+        .col-md-3.text-right
+          = link_to "Add Works", "#", :class => "btn btn-primary", :"data-toggle" => "modal", :"data-target" => "#add_works_overlay"
+        .col-md-3.text-right.form-group
+          = f.submit "Remove Selected Works", :class => "btn btn-danger"
+      %ul#included_works_bibliography.list-thumbnail-works
+        = render partial: 'shared/work2', collection: bibliography_works,
+                 as: :work,
+                 locals: {cbt_name: 'bibliography[work_ids][]', parent: bibliography, parent_works: bibliography.bibliography_works}

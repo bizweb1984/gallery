@@ -1,0 +1,28 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Archival Photo History
+.modal-body
+  .row
+    .col-lg-12
+      - if archival_photo_changes.present?
+        %ul.list-group
+          - archival_photo_changes.each do |archival_photo_change|
+            %li.list-group-item
+              .row
+                .col-lg-3
+                  = slashed_date(archival_photo_change.created_at)
+                .col-lg-8
+                  = raw(archival_photo_change.content)
+        .row
+          .col-lg-12
+            .pagination.pagination-sm.non_border
+              = paginate archival_photo_changes, :remote => true
+      - else
+        %h3
+          There's no history for this archival photo
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close

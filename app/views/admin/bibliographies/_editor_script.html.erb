@@ -1,0 +1,152 @@
+<script type='text/javascript'>
+  function searchAsync(event) {
+    var query = {};
+    var is_filled = false;
+
+    // check previous URL and get params order if any
+    query_tring = window.location.search.substring(1);
+    queries = query_tring.split("&");
+
+    for(i=0; i<queries.length; i++) {
+        temp = queries[i].split('=');
+        if(temp[0] == "order") {
+          query[temp[0]] = temp[1];
+        }
+    }
+
+    query = {};
+    $("input, select", "#search_biblio_editor_form").each(function(index, el) {
+      if($(this).val() != ""){
+        query[$(this).attr("name")] = $(this).val();
+        is_filled = true;
+      }
+    });
+    event.preventDefault();
+
+    if(is_filled == true) {
+      var params = $.param(query);
+      window.location.href = "/admin/bibliographies/editor?" + params;
+    }
+  };
+
+  function saveHistory(id, text) {
+    $.ajax({
+      type: 'post',
+      url: "/admin/bibliographies/" + id + "/save_editor_history",
+      data: {
+        text: text
+      }
+    });
+  }
+
+  function deleteHistory(id, textAria) {
+    $.ajax({
+      type: 'post',
+      url: "/admin/bibliographies/" + id + "/delete_editor_history",
+      success: function(data) {
+        textAria.revisionTracker('undo');
+        textAria.redactor('set', data, {start: true});
+      }
+    });
+  }
+
+  $("input, select", "#search_biblio_editor_form").keypress(function(event) {
+    if (event.which == 13) {
+      searchAsync(event);
+    }
+  });
+
+  $(document).on("change", "#per_biblio_editor, #order_biblio_editor, #marked_as_biblio_editor", function(event) {
+    searchAsync(event);
+  });
+
+  $(".mark_as_issue").click(function() {
+    var that = $(this);
+    $.ajax({
+      type: 'post',
+      url: "<%= mark_verbose_entry_as_issue_admin_bibliographies_url %>",
+      data: {
+        id: that.data("id")
+      }
+    });
+  });
+
+  $(".is_complete").click(function() {
+    var that = $(this);
+    $.ajax({
+      type: 'post',
+      url: "<%= mark_verbose_entry_complete_admin_bibliographies_url %>",
+      data: {
+        id: that.data("id")
+      },
+      success: function() {
+        if($(".btn", "#vb_status_"+ that.data("id")).text() == "PENDING") {
+          $(".btn", "#vb_status_"+ that.data("id")).text("COMPLETE");
+          $("#update_message_"+ that.data("id")).text("The verbose entry has been marked complete").fadeIn('slow').delay(3000).fadeOut('slow');
+        }
+        else {
+          $(".btn", "#vb_status_"+ that.data("id")).text("PENDING");
+          $("#update_message_"+ that.data("id")).text("The verbose entry has been marked pending").fadeIn('slow').delay(3000).fadeOut('slow');
+        }
+        $(".btn", "#vb_status_"+ that.data("id")).toggleClass("btn-primary btn-success");
+      }
+    });
+  });
+
+  var timeoutId;
+  $('.verbose_entry').each(function() {
+    $(this).revisionTracker();
+    $(this).revisionTracker('save');
+    saveHistory($(this).data('id'), $(this).val());
+  });
+
+  $('.verbose_entry').redactor({
+    changeCallback: function() {
+      var that = this;
+
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(function() {
+        saveHistory($(that.$element).data('id'), $(that.$element).val());
+        that.$element.revisionTracker('save');
+        $.ajax({
+          type: 'post',
+          url: "/admin/bibliographies/update_verbose_entry",
+          data: {
+            id: that.opts.id,
+            bibliography: {verbose_entry: that.get()}
+          },
+          success: function() {
+            $("#update_message_"+that.opts.id).text("The verbose entry has been updated").fadeIn('slow').delay(3000).fadeOut('slow');
+          }
+        });
+      }, 3000);
+    }
+  });
+
+  $('.note_issue').change(function() {
+    var that = $(this);
+    if (timeoutId) clearTimeout(timeoutId);
+    timeoutId = setTimeout(function() {
+      $.ajax({
+        type: 'post',
+        url: "/admin/bibliographies/update_note_issue",
+        data: {
+          id: that.data("id"),
+          bibliography: {note_issue: that.val()}
+        },
+        success: function() {
+          $("#update_message_"+that.data("id")).text("The note issue has been updated").fadeIn('slow').delay(3000).fadeOut('slow');
+        }
+      });
+    }, 3000);
+  });
+
+  $('.bibliography_editor_reset').click(function(e) {
+    var currentId = $(this).data('id');
+    var textAria = $('textarea.verbose_entry[data-id=' + currentId +']');
+    deleteHistory(currentId, textAria);
+
+    e.preventDefault();
+
+  });
+</script>

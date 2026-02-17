@@ -1,0 +1,72 @@
+.row
+  .col-md-12.form-group
+    = f.hidden_field :parent_id
+    = label_tag "search_venue", "Original Venue"
+    = text_field_tag 'search_venue', (@original_venue.present? ? @original_venue.venue_name : ''), class: "form-control", autocomplete: "off"
+.row
+  .col-md-12.form-group
+    = f.label :venue_name
+    = f.text_field :venue_name, class: "form-control", :required => true
+= f.fields_for :address do |address|
+  .row
+    .col-md-12.form-group
+      = address.label :street
+      = address.text_field :street, class: "form-control"
+  .row
+    .col-md-12.form-group
+      = address.label :street2
+      = address.text_field :street2, class: "form-control"
+  .row
+    .col-md-12.form-group
+      = address.label :city
+      = address.text_field :city, class: "form-control"
+  .row
+    .col-md-12.form-group
+      = address.label :state
+      = address.text_field :state, class: "form-control"
+  .row
+    .col-md-12.form-group
+      = address.label :postal_code
+      = address.text_field :postal_code, class: "form-control"
+  .row
+    .col-md-12.form-group
+      = address.label :country
+      = address.text_field :country, class: "form-control"
+-#= f.fields_for :contacts, contact do |contact_field|
+-#  .row
+-#    .col-md-12.form-group
+-#      = contact_field.label :phone
+-#      = contact_field.text_field :phone, class: "form-control"
+-#  .row
+-#    .col-md-12.form-group
+-#      = contact_field.label :website
+-#      = contact_field.text_field :website, class: "form-control"
+.row
+  .col-md-12.form-group
+    = f.label :phone
+    = f.text_field :phone, class: "form-control"
+.row
+  .col-md-12.form-group
+    = f.label :website
+    = f.text_field :website, class: "form-control"
+
+= f.fields_for :note do |note|
+  .row
+    .col-md-12.form-group
+      = note.label :note
+      = note.text_area :note, class: "form-control", :rows => '5', :disabled => ((can? :manage, Venue) ? false : true)
+.row
+  .col-md-6.form-group
+    .checkbox
+      = f.label :is_public_collection do
+        = f.check_box :is_public_collection, :disabled => ((can? :manage, Venue) ? false : true)
+        Public Collection
+  .col-md-6.form-group
+    .checkbox
+      = f.label :is_closed do
+        = f.check_box :is_closed, :disabled => ((can? :manage, Venue) ? false : true)
+        Closed
+
+.row
+  .col-md-4.form-group
+    = f.submit :value => "Save Changes", class: 'btn btn-primary', :disabled => ((can? :manage, Venue) ? false : true)

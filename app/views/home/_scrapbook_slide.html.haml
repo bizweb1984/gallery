@@ -1,0 +1,4 @@
+%li{:"data-col" => slideshow.data_col, :"data-row" => slideshow.data_row, :"data-sizex" => slideshow.width, :"data-sizey" => slideshow.height}
+  .gridster-wrap{:class => "size#{slideshow.width}#{slideshow.height}"}
+    = link_to default_image_url(slideshow.sourceable), :class => "scrapbook_view", :title => slideshow.caption do
+      = image_tag default_image_url(slideshow.sourceable, "scrapbook#{slideshow.width}#{slideshow.height}".to_sym), :class => "img-thumbnail img-responsive"

@@ -1,0 +1,36 @@
+﻿.white-section
+  .container
+    .row
+      .col-md-9
+        - if params["search"] && params["search"]["tag"]
+          - case params["search"]["tag"]
+          - when "Early"
+            %h3.title Early Work
+          - when "Murals"
+            %h3.title Murals
+          - when "Abstract"
+            %h3.title Abstract Work
+          - when "Figurative"
+            %h3.title A Return to Figurative
+          - when "Late"
+            %h3.title Late Work
+          - else
+            %h3.title Catalogue Search Result
+        - else
+          %h3.title Catalogue Search Result
+      .col-md-3.session
+        .form-horizontal
+          .form-group
+            %label.col-sm-6.control-label{style: "text-align:left"} View Results:
+            .col-sm-6
+              = form_tag request.original_url, method: :get, id: 'limit_form', remote: true do
+                = select_tag :limit, options_for_select([["12 Per Page", 12], ["24 Per Page", 24], ["48 Per Page", 48]], selected: params[:limit] || 24), class: 'form-control input-sm input-xs input-square'
+    #results.row{"data-popup" => @popup_params, "data-work-ids" => session[:query].to_json}
+      - @works.in_groups_of(2) do |works|
+        = render :partial => "result", :locals => {:works => works}
+
+    #result-pagination.session.text-center
+      = paginate @works
+.modal.fade#raisonne_page_overlay
+= content_for :scripts do
+  = render partial: 'search_script'

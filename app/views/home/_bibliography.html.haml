@@ -1,0 +1,4 @@
+- bibliographies.each do |bibliography|
+  %div.bibliograph
+    = image_tag bibliography.icon, :title => bibliography.bibliography_type.try(:bibliography_type)
+    %div= raw(bibliography.verbose_entry.present? ? bibliography.verbose_entry : bibliography.show_virtual_entry)

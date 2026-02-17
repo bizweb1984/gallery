@@ -1,0 +1,3 @@
+$("#thumbnail_archival_photos").html("<%= j render :partial => 'archival_photo_thumbnail', :collection => @archival_photos %>");
+$("#thumb_archival_photos_pagination").html("<%= j paginate @archival_photos, :remote => true %>");
+$("#page_desc").text('<%= raw("Page #{@archival_photos.current_page} of #{@archival_photos.total_pages}") %>');

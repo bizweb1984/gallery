@@ -1,0 +1,99 @@
+= form_tag pdfs_admin_works_path, :method => "get", :target => "_blank" do
+  = hidden_field_tag "format", "pdf"
+
+  %table.table-striped.table-bordered.table
+    %thead
+      %tr
+        - if can? :manage, Work
+          %th.wice-grid{:colspan => 9}
+            = paginate works
+            %div{:style => 'float:right'}
+              = page_entries_info works
+        - else
+          %th.wice-grid{:colspan => 9}
+            = paginate works
+            %div{:style => 'float:right'}
+              = page_entries_info works
+      %tr
+        %th{style: "width:1%"}
+        %th{style: "width:11%"}
+          Thumbnail
+        %th{style: "width:21%"}
+          = sortable "title"
+        %th{style: "width:11%"}
+          = sortable "cr_number", "CR #"
+        %th{style: "width:11%"}
+          = sortable "circa_begin", "Year"
+        %th{style: "width:10%"}
+          = sortable "media_type_id", "Media Type"
+        %th{style: "width:10%"}
+          = sortable "medium_type_id", "Medium Type"
+        %th{style: "width:8%"}
+          = sortable "height", "Measurement"
+        - if can? :manage, Work
+          %th{style: "width:12%"}
+            = select_tag "create_pdf_select", options_for_select([["Report", "report"], ["Raisonné View", "raisonne_view"]]), :class => "form-control"
+        - else
+          %th{style: "width:12%"}
+            = select_tag "create_pdf_select", options_for_select([["Report", "report"], ["Raisonné View", "raisonne_view"]]), :class => "form-control"
+      %tr#filter_works_table
+        %th
+          = link_to "All", "#", :id => "check_all"
+        %th
+        %th= text_field_tag "title", @title, :class => "form-control title"
+        %th= text_field_tag "cr_number", @cr_number, :class => "form-control cr_number"
+        %th= text_field_tag "year", @year, :class => "form-control year", :id => "filter_year", :placeholder => "____-____"
+        %th= select_tag "media_type", options_from_collection_for_select(MediaType.all, "id", "media_type", @media_type), :prompt => "All Media", :class => "form-control", :id => "media_works_admin"
+        %th= text_field_tag "medium_type", @medium_type, class: "form-control", id: "medium_works_admin"
+
+        %th= text_field_tag "measurement", @measurement, :class => "form-control measurement"
+        - if can? :manage, Work
+          %th
+            = select_tag "per", options_for_select([["20", "20"], ["40", "40"], ["80", "80"], ["all", "all"] ], :selected => (@per == 1000000 ? "all" : @per)), :class => "form-control", id: "per_works_admin"
+        - else
+          %th
+            = select_tag "per", options_for_select([["20", "20"], ["40", "40"], ["80", "80"], ["all", "all"] ], :selected => (@per == ALL_WORKS_PER_PAGE ? "all" : @per)), :class => "form-control", id: "per_works_admin"
+    %tbody
+      - works.each do |work|
+        %tr{:class => cycle('odd', 'even')}
+          %td= check_box_tag "ids[]", work.id, false
+          %td= image_tag default_work_image_url(work, :thumb), :class => "img-thumbnail small-thumbnail"
+          %td= work.title
+          %td= work.cr_number
+          %td= work.circa
+          %td= work.media_type.media_type if work.media_type.present?
+          %td= work.medium_type.medium_type if work.medium_type.present?
+          %td= raw "<div class='size_tooltip' data-toggle='tooltip' data-placement='top' title='#{work.measurement_in_cm}'>#{work.measurement_in_fraction}</div>"
+          %td.grid-icons-columns
+            = link_to edit_admin_work_path(work) do
+              %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, Work) ? "fa-pencil" : "fa-search-plus")}
+              Edit
+            %br
+            - if can? :manage, Work
+              = link_to admin_work_path(work), :method => :delete, :data => { :confirm => 'Are you sure?' } do
+                %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+                Delete
+              %br
+              = link_to history_admin_work_path(work), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true do
+                %i.fa.fa-history.fa-lg{:title => "History"}
+                History
+              %br
+              = link_to '#', :"data-id" => work.id, :class => 'suggest_correction' do
+                %i.fa.fa-comment.fa-lg{:title => "Suggest a correction"}
+                Suggest
+              %br
+            = link_to admin_work_path(work, :format => "pdf") do
+              %i.fa.fa-lg{:title => "Print", :class => "fa-file-pdf-o"}
+              CR PDF
+    %tfoot
+      %tr
+        - if can? :manage, Work
+          %td.wice-grid{:colspan => 11}
+            = paginate works
+            %div{:style => 'float:right'}
+              = page_entries_info works
+        - else
+          %td.wice-grid{:colspan => 8}
+            = paginate works
+            %div{:style => 'float:right'}
+              = page_entries_info works

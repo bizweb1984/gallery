@@ -1,0 +1,15 @@
+<script type='text/javascript'>
+  $(document).ready(function() {
+    $('footer').bind('inview', function(event, isInView, visiblePartX, visiblePartY) {
+      if (isInView) {
+        if ($('.slideshows_next a').length) {
+          $('#loading_container').fadeIn('slow');
+          $.get($('.slideshows_next a').attr('href'),
+            '',
+            function() {},
+            'script');
+        }
+      }
+    });
+  });
+</script>

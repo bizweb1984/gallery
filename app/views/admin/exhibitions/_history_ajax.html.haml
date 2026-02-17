@@ -1,0 +1,42 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Exhibition History
+.modal-body
+  .row
+    .col-lg-12
+      - if exhibition_changes.present?
+        %ul.list-group
+          - exhibition_changes.each do |exhibition_change|
+            %li.list-group-item
+              .row
+                .col-lg-3
+                  = slashed_date(exhibition_change.created_at)
+                .col-lg-8
+                  = raw(exhibition_change.content)
+        .row
+          .col-lg-12
+            .pagination.pagination-sm.non_border
+              = paginate exhibition_changes, :remote => true
+      - else
+        %h3
+          There's no history for this exhibition
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close
+
+:ruby
+  def show
+    self.resource = resource_class.confirm_by_token(params[:confirmation_token])
+    yield resource if block_given?
+
+    if resource.errors.empty?
+      set_flash_message(:notice, :confirmed) if is_flashing_format?
+      sign_in(resource) # <= THIS LINE ADDED
+      respond_with_navigational(resource){ redirect_to after_sign_in_path_for(resource) }
+    else
+      respond_with_navigational(resource.errors, :status => :unprocessable_entity){ render :new }
+    end
+  end

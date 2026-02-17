@@ -1,0 +1,28 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Work History
+.modal-body
+  .row
+    .col-lg-12
+      - if work_changes.present?
+        %ul.list-group
+          - work_changes.each do |wc|
+            %li.list-group-item
+              .row
+                .col-lg-3
+                  = slashed_date(wc.created_at)
+                .col-lg-8
+                  = raw(wc.content)
+        .row
+          .col-lg-12
+            .pagination.pagination-sm.non_border
+              = paginate work_changes, :remote => true
+      - else
+        %h3
+          There's no history for this work
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close

@@ -1,0 +1,32 @@
+.row
+  .col-lg-4
+    %h1 Slideshows
+- case params[:place]
+- when 'home'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'home_slideshow[work_ids][]', :location => 'home'}
+- when 'works'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'works_slideshow[work_ids][]', :location => 'works'}
+- when 'selected_paintings'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'selected_paintings_slideshow[work_ids][]', :location => 'selected_paintings'}
+- when 'selected_drawings'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'selected_drawings_slideshow[work_ids][]', :location => 'selected_drawings'}
+- when 'litographs'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'litographs_slideshow[work_ids][]', :location => 'litographs'}
+- when 'murals'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'murals_slideshow[work_ids][]', :location => 'murals'}
+- when 'selected_drawings'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'selected_drawings_slideshow[work_ids][]', :location => 'selected_drawings'}
+
+- when 'timeline'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'timeline_slideshow[work_ids][]', :location => 'timeline'}
+- when 'scrapbook'
+  = render :partial => 'slideshow_place', :locals => {:slideshows => @slideshows, :slideshow => @slideshow, :remove => true, :cbt_name => 'scrapbook_slideshow[archival_photo_ids][]', :location => 'scrapbook'}
+- if params[:place] == 'scrapbook'
+  .modal.fade#add_archival_photos_overlay{:"data-width" => "720"}
+    = render :partial => 'add_archival_photo_overlay', :locals => {:slideshow => @new_slideshow}
+- else
+  .modal.fade#add_works_overlay{:"data-width" => "720"}
+    = render :partial => 'add_work_overlay', :locals => {:slideshow => @new_slideshow}
+.modal.fade#edit_caption
+= content_for :scripts do
+  = render :partial => 'script'

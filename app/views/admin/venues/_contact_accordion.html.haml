@@ -1,0 +1,23 @@
+.panel-group#contact_accordion
+  .panel.panel-default
+    .panel-heading
+      .row
+        .col-md-4
+          - cs = @contact_build.new_record? ? '0' : contacts.size.to_s
+          = link_to ("Contacts (" + cs + ")"), "#contacts_list",
+            :"data-toggle" => "collapse", :"data-parent" => "#contact_accordion",
+            id: 'contact_counter'
+
+        - if can? :manage, Contact
+          .col-md-4
+            = link_to "+New", "#", id: 'new_contact_link',
+              :"data-toggle" => "modal", :"data-target" => "#contact_overlay"
+    .panel-collapse.collapse#contacts_list
+      .panel-body
+        .row
+          .col-md-12.container-striped#contacts_container
+            - contacts.each do |contact|
+              - unless contact.new_record?
+                = render partial: 'contact_item',
+                  locals: {contact: contact, venue: venue}
+

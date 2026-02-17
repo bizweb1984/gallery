@@ -1,0 +1,29 @@
+.row
+  .col-lg-12.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "bibliography_button", :disabled => ((can? :manage, Bibliography) ? false : true)
+.row
+  .col-lg-12
+    .row
+      .col-md-8
+        = form_for @bibliography, :as => :bibliography, :url => admin_bibliography_path(@bibliography), :method => :put do |f|
+          = render partial: 'form', locals: {:f => f}
+      .col-md-4
+        %h4 Reference Image
+        = render partial: "photo", locals: {:new_photo => @photo, :bibliography => @bibliography}
+    .row
+      .col-md-12
+        = render partial: 'bibliography_works', locals: {:bibliography => @bibliography, :bibliography_works => @bibliography_works}
+= link_to 'Back', admin_bibliographies_path, :class => "btn btn-danger"
+.modal.fade#add_works_overlay{:"data-width" => "720"}
+  = render partial: 'admin/works/add_works_overlay', locals: {:associated => @bibliography, :works => @works, :search_path_name => admin_bibliography_search_work_path(@bibliography), :add_path_name => admin_bibliography_add_selected_works_path(@bibliography)}
+.modal.fade#venue_overlay
+  = render partial: 'admin/venues/venue_overlay',
+   locals: {venue: @venue, original_venues: @original_venues, contact: @contact}
+.modal.fade#contact_overlay
+  = render partial: 'admin/contacts/contact_overlay', locals: {contact: @new_contact}
+.modal.fade#publisher_overlay
+  = render partial: 'admin/publishers/publisher_overlay', locals: {:publisher => @publisher}
+.modal.fade#note_overlay
+= content_for :scripts do
+  = render partial: 'script'
+  = render partial: 'edit_script'

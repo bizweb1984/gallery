@@ -1,0 +1,7 @@
+- slideshows.each do |slideshow|
+  .swiper-slide
+    .home-slideshow-container
+      = image_tag default_work_image_url(slideshow.sourceable, :slideshow),
+        class: "img-responsive"
+      %p
+        = slideshow.caption

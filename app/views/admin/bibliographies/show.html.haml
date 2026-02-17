@@ -1,0 +1,11 @@
+%p#notice= notice
+
+.row
+  .col-lg-12
+    %h1
+      = @bibliography.bibliography
+
+
+= link_to 'Edit', edit_admin_bibliography_path(@bibliography), :class => "btn btn-primary"
+\|
+= link_to 'Back', admin_bibliographies_path, :class => "btn btn-danger"

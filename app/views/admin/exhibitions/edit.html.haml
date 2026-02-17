@@ -1,0 +1,38 @@
+.row
+  .col-lg-8
+    = link_to 'View Public Exhibition Page', exhibitions_home_index_path(@exhibition), target: '_blank', class: 'label label-primary'
+  .col-lg-2.text-right
+    = button_tag "Arrange Photos", :type => "button", :class => "btn btn-primary", :id => "arrange_button", :disabled => ((can? :manage, Exhibition) ? false : true)
+  .col-lg-2.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "exhibition_button", :disabled => ((can? :manage, Exhibition) ? false : true)
+.row
+  .col-lg-12
+    .row
+      - if can? :edit, :all
+        .col-md-4
+          = form_for @exhibition, :as => :exhibition, :url => admin_exhibition_path(@exhibition), :method => :put do |f|
+            = render :partial => "form", :locals => {:f => f}
+      .col-md-8
+        .row
+          .col-md-6
+            %h4 Exhibition Cover Image
+            = render :partial => "photos", :locals => {:new_photo => @photo, :exhibition => @exhibition, :photo_type => "cover_image"}
+          .col-md-6
+            %h4 Installation Photos
+            = render :partial => "photos", :locals => {:installation_photos => @installation_photos, :new_photo => @photo, :exhibition => @exhibition, :photo_type => "installation_photos"}
+            - if can? :edit, :all
+              = render :partial => 'attachments', :locals => {:attachments => @attachments, :new_attachment => @attachment, :exhibition => @exhibition}
+        - if can? :edit, :all
+          .row
+            .col-md-12
+              = render :partial => 'exhibition_works', :locals => {:exhibition => @exhibition, :exhibition_works => @exhibition_works}
+= link_to "Back", admin_exhibitions_path, :class => "btn btn-danger"
+.modal.fade#venue_overlay
+  = render partial: 'admin/venues/venue_overlay', locals: {venue: @venue, original_venues: @original_venues, contact: @contact}
+.modal.fade#add_works_overlay{:"data-width" => "720"}
+  = render :partial => 'admin/works/add_works_overlay', :locals => {:associated => @exhibition, :works => @works, :search_path_name => admin_exhibition_search_work_path(@exhibition), :add_path_name => admin_exhibition_add_selected_works_path(@exhibition)}
+.modal.fade#edit_venue_overlay
+.modal.fade#arrange_photos
+.modal.fade#note_overlay
+= content_for :scripts do
+  = render :partial => 'edit_script'

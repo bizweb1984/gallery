@@ -1,0 +1,11 @@
+<% if @success %>
+  $("#inventory_location_warning").modal("hide");
+  $("#inventory_inventory_location_id").val("<%= @inventory_location.id %>");
+<% else %>
+  if($('.alert-info', '.flash_notification').length > 0) {
+    $('.flash_notification').show().fadeOut(4000);
+  }
+  else {
+    $('.flash_notification').append("<div class='alert alert-info'><button class='close' data-dismiss='alert'>×</button><%= @errors %></div>").show().fadeOut(4000);    
+  }
+<% end %>

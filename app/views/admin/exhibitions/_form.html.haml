@@ -1,0 +1,74 @@
+.row
+  .col-md-12.form-group
+    = f.label :exhibition_title
+    = f.text_field :exhibition_title, :class => "form-control", :required => true, :disabled => ((can? :manage, Exhibition) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.hidden_field :venue_id
+    = label_tag "form_search_venue", "Venue"
+    = text_field_tag 'form_search_venue', @exhibition.venue.blank? ? "" : @exhibition.venue.venue_name, :class => "form-control search_venue", :disabled => ((can? :manage, Exhibition) ? false : true)
+    = link_to "New venue", "#", id: "new_venue_link", class: "btn btn-primary pull-right",
+      disabled: ((can? :manage, Exhibition) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.hidden_field :parent_id
+    = label_tag "search_exhibition", "Original Exhibition"
+    = text_field_tag 'search_exhibition', @exhibition.previous_exhibition.blank? ? "" : @exhibition.previous_exhibition.exhibition_title, :class => "form-control search_venue", :disabled => ((can? :manage, Exhibition) ? false : true)
+    - if @exhibition.persisted?
+      = link_to "Remove original exhibition", remove_parent_exhibition_admin_exhibition_path(@exhibition),
+      class: "btn btn-primary pull-right", method: :delete, disabled: ((can? :manage, Exhibition) ? false : true)
+.row
+  .col-md-12.form-group
+    #show_venue_info
+      - if !@exhibition.new_record? && @exhibition.venue.present?
+        = render :partial => "venue_info", :locals => {:venue => @exhibition.venue}
+.row
+  .col-md-12.form-group
+    .row
+      .col-md-4.form-group
+        = f.label "Opened"
+        = f.text_field :opening_date, :class => "form-control cds", :disabled => ((can? :manage, Exhibition) ? false : true)
+      .col-sm-4.text-center
+        %br
+        to
+      .col-md-4.form-group
+        = f.label "Closed"
+        = f.text_field :closing_date, :class => "form-control cds", :disabled => ((can? :manage, Exhibition) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.label :exhibition_date_string
+    = f.text_field :exhibition_date_string, :class => "form-control", :disabled => ((can? :manage, Exhibition) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.fields_for :note do |note|
+      = note.label :note
+      = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Exhibition) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.fields_for :excerpt do |excerpt|
+      = excerpt.label "Catalog Excerpt"
+      = excerpt.text_area :excerpt, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Exhibition) ? false : true)
+.row
+  .col-md-6.form-group
+    .checkbox
+      = f.label :group_show do
+        = f.check_box :group_show, :disabled => ((can? :manage, Exhibition) ? false : true)
+        Group Exhibition?
+  .col-md-6.form-group
+    .checkbox
+      = f.label :is_exhibition_work do
+        = f.check_box :is_exhibition_work, :disabled => ((can? :manage, Exhibition) ? false : true)
+        Featured
+.row
+  .col-md-12.form-group
+    .checkbox
+      = f.label :is_hidden do
+        = f.check_box :is_hidden, :disabled => ((can? :manage, Exhibition) ? false : true)
+        Hide
+.row
+  .col-md-12.form-group
+    .row.form-group.form-inline
+      .col-md-6.form-group
+        = f.submit :value => "Save Changes", :class => "btn btn-primary", :disabled => ((can? :manage, Exhibition) ? false : true)
+= content_for :scripts do
+  = render :partial => 'script'

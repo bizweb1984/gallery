@@ -1,0 +1,35 @@
+.modal-header
+  .row
+    .col-md-12.form-group
+      %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+        ×
+  .row
+    .col-md-4
+      %h4 Add Archival Photo to slideshow
+    = form_tag search_admin_archival_photos_path, :method => "get", :id => "search_archival_photo_form" do
+      .col-md-5.form-group
+        = text_field_tag "search_archival_photo", "", :class => "form-control search_archival_photo", :placeholder => 'search'
+      .col-md-3.form-group
+        = select_tag 'archival_photo_filter', options_for_select([ ["Title", "title"], ["Subject", "subject"] ]), :class => "form-control"
+.modal-body
+  .col-md-12.form-group
+    = form_for slideshow, :url => admin_slideshows_url, :html => {:method => :post, :remote => true} do |f|
+      .row
+        %ul#archival_photos_list.list-thumbnail-archival_photos-overlay
+      .row
+        .col-md-12.form-group
+          = f.label :caption
+          = f.text_field :caption, :class => "form-control", :required => true
+      .row
+        .col-md-2.form-group
+          = f.label :width
+          = f.select :width, options_for_select([[1,1],[2,2],[3,3]], :selected => 1), {}, :class => "form-control", :required => true
+        .col-md-2.form-group
+          = f.label :height
+          = f.select :height, options_for_select([[1,1],[2,2],[3,3]], :selected => 1), {}, :class => "form-control", :required => true
+      .row
+        .col-md-6
+          %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+            Close
+        .col-md-6.text-right
+          = f.submit :value => "Save", :class => 'btn btn-primary'

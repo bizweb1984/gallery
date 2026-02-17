@@ -1,0 +1,7 @@
+<% if @associated_object.present? %>
+  $('#works_list').html("<%= j render :partial => 'admin/works/work', :collection => @works, :locals => {:associated => @associated_object, :cbt_name => @associated_object.class.name.underscore + '[work_ids][]' } %>");
+<% elsif URI(request.referer).path.include?('slideshows') %>
+  $('#works_list').html("<%= j render :partial => 'admin/slideshows/work', :collection => @works, :locals => {:radio_button_name => 'slideshow[work_id]'} %>");
+<% else %>
+  $('#works_list').html("<%= j render :partial => 'admin/works/work', :collection => @works, :locals => {:temp_works => @temp_works, :cbt_name => 'temp_work_ids[]' } %>");
+<% end %>

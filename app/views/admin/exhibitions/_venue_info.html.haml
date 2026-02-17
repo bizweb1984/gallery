@@ -1,0 +1,17 @@
+- if can? :manage, Venue
+  = link_to venue.venue_name, "#", :"data-toggle" => "modal", :"data-target" => "#edit_venue_overlay", :"data-objectid" => venue.id, :id => "edit_venue_link"
+- else
+  = venue.venue_name
+%br
+= venue.try(:address).try(:street)
+%br
+= "#{venue.try(:address).try(:city)}, #{venue.try(:address).try(:state)} #{venue.try(:address).try(:postal_code)}, #{venue.try(:address).try(:country)}"
+%br
+- venue.contacts.each do |contact|
+  = "Phone: #{contact.phone}"
+  - if contact.website.present?
+    %br
+    = link_to contact.website, contact.website
+  - if contact.name_only.present?
+    %br
+    = "Contact: #{contact.name_only}"

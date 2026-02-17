@@ -1,0 +1,29 @@
+.row
+  .col-md-12
+    = form_for new_attachment, :url => create_attachment_admin_work_url, :html => {:method => :post, :multipart => true} do |f|
+      .row
+        .col-md-8.form-group
+          = f.label :file_name, "Upload Documents"
+          = f.file_field :file_name, :class => "form-control"
+        .col-md-4.form-group
+          %br
+          %span.help-block
+            = f.submit :value => "Upload", :class => 'btn btn-primary'
+- attachments.each do |attachment|
+  - unless attachment.new_record?
+    .row
+      .col-md-5
+        = link_to attachment.file_name_url, :target => '_blank', :class => 'break-word' do
+          = File.basename(attachment.file_name.to_s)
+      .col-md-5
+        = attachment.updated_at.to_s(:date_only)
+      - if can? :manage, Work
+        .col-md-1
+          = link_to delete_attachment_admin_work_url(work.id, :attachmentid => attachment.id), :method => :delete, :data => {:confirm => "Are you sure you want to delete this attachment?"} do
+            %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+        .col-md-1
+          = link_to lock_attachment_admin_work_url(work.id, :attachmentid => attachment.id) do
+            - if attachment.is_viewable?
+              %i.fa.fa-unlock.fa-lg{:title => "Unlocked"}
+            - else
+              %i.fa.fa-lock.fa-lg{:title => "Locked"}

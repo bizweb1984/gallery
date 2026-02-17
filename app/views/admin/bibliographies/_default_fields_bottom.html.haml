@@ -1,0 +1,43 @@
+.row
+  .col-md-12.form-group
+    = f.label :verbose_entry
+    %br
+    %span
+      = f.text_area :verbose_entry, :class => "form-control", :rows => '5', :value => @bibliography.verbose_entry.present? ? @bibliography.verbose_entry : @bibliography.show_virtual_entry, :disabled => ((can? :manage, Bibliography) ? false : true), :class => "redactor"
+.row
+  .col-md-12.form-group
+    = f.label :short_entry
+    %br
+    %span
+      = f.text_area :short_entry, :class => "form-control", :rows => '5', :value => @bibliography.short_entry, :disabled => ((can? :manage, Bibliography) ? false : true)
+.row
+  .col-md-4.form-group
+    = f.fields_for :note do |note|
+      = note.label :note
+      = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Bibliography) ? false : true)
+  .col-md-4.form-group
+    = f.fields_for :excerpt do |excerpt|
+      = excerpt.label "Web Excerpt"
+      = excerpt.text_area :excerpt, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Bibliography) ? false : true)
+  .col-md-4.form-group
+    = f.label :comment
+    = f.text_area :comment, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Bibliography) ? false : true)
+.row
+  .col-md-4
+    .checkbox
+      = f.label :is_bibliography_work do
+        = f.check_box :is_bibliography_work, :disabled => ((can? :manage, Bibliography) ? false : true)
+        Featured
+  .col-md-4
+    .checkbox
+      = f.label :is_hidden do
+        = f.check_box :is_hidden, disabled: ((can? :manage, Bibliography) ? false : true)
+        Hidden
+  .col-md-4
+    = f.hidden_field :is_important
+    %a.btn.btn-default#important_biblio{:onclick => "toggle_important()", :"data-id" => @bibliography.id, :disabled => ((can? :manage, Bibliography) ? false : true)}
+      - if @bibliography.is_important == 'true' || @bibliography.is_important == '1' || @bibliography.is_important
+        Marked Important
+      - else
+        Mark Important
+    %span#important_message

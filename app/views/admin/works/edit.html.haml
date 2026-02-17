@@ -1,0 +1,111 @@
+.row
+  .col-lg-4
+    = link_to 'View Public CR Page', raisonne_view_home_index_url(@work), target: '_blank', class: 'label label-primary'
+  .col-lg-8.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "work_button", :disabled => ((can? :manage, Work) ? false : true)
+.col-md-8
+  = form_for @work, :as => :work, :url => admin_work_path(@work), :method => :put do |f|
+    = render :partial => 'form', :locals => {:f => f, :medium_types => @medium_types, :media_types => @media_types, :work => @work}
+  .row
+    .col-md-12
+      .panel-group#accordion
+        .panel.panel-default
+          .panel-heading
+            .row
+              .col-md-4
+                = link_to ("Provenance" + " (" + (@provenances.size).to_s + ")"), "#provenances_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion", :id => 'toggle_provenance_link'
+              - if can? :manage, Work
+                .col-md-4
+                  = link_to "+New", "#", :class => 'new_provenance_link'
+          .panel-collapse.collapse.in#provenances_list
+            .panel-body
+              .row
+                .col-md-12
+                  %ul.provenance_list_ul#provenance_list_container.container-striped
+                    - @provenances.each do |provenance|
+                      - unless provenance.new_record?
+                        = render :partial => "provenance", :locals => {:provenance => provenance}
+        .panel.panel-default
+          .panel-heading
+            .row
+              .col-md-4
+                = link_to ("Exhibitions" + " (" + (@exhibition_length).to_s + ")"), "#exhibitions_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion"
+          .panel-collapse.collapse#exhibitions_list
+            .panel-body
+              .row
+                .col-md-12.container-striped
+                  - @exhibitions.each do |exhibition|
+                    = link_to edit_admin_exhibition_path(exhibition), :target => "_blank" do
+                      .row
+                        .col-md-12
+                          - if exhibition.venue.present?
+                            = exhibition.venue.try(:venue_name) + ", " + exhibition.try(:venue).try(:address).try(:city).to_s + "."
+                            = exhibition.group_show? ? "Group Show" : ""
+                            - if exhibition.opening_date.present? && exhibition.closing_date.present?
+                              = exhibition.opening_date.to_formatted_s(:long) + " - " + exhibition.closing_date.to_formatted_s(:long)
+                    - exhibition.child_exhibitions_with_certain_work(@work).each do |child_exhibition|
+                      = link_to edit_admin_exhibition_path(child_exhibition), :target => "_blank" do
+                        .row
+                          .col-md-11.col-md-offset-1
+                            - if child_exhibition.venue.present?
+                              = child_exhibition.venue.try(:venue_name) + ", " + child_exhibition.try(:venue).try(:address).try(:city).to_s + "."
+                              = child_exhibition.group_show? ? "Group Show" : ""
+                              - if child_exhibition.opening_date.present? && child_exhibition.closing_date.present?
+                                = child_exhibition.opening_date.to_formatted_s(:long) + " - " + child_exhibition.closing_date.to_formatted_s(:long)
+        .panel.panel-default
+          .panel-heading
+            .row
+              .col-md-4
+                = link_to ("Bibliography" + " (" + (@bibliographies.size).to_s + ")"), "#bibliography_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion", id: 'bibliography_toggle_number'
+              - if can? :manage, Work
+                .col-md-4
+                  = link_to "+New", "#", :class => 'new_bibliography_link', :"data-toggle" => "modal", :"data-target" => "#bibliography_overlay"
+          .panel-collapse.collapse#bibliography_list
+            .panel-body
+              .row
+                .col-md-12.container-striped
+                  - @bibliographies.each do |bibliography|
+                    = render partial: '/admin/works/bibliography_item', locals: { bibliography: bibliography }
+        .panel.panel-default
+          .panel-heading
+            .row
+              .col-md-4
+                = link_to ("Archival Photos (#{@archival_photos.size-1})"), "#archival_photos_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion"
+              - if can? :manage, Work
+                .col-md-4
+                  = link_to "+New", "#", :class => 'new_archival_photo_link', :"data-toggle" => "modal", :"data-target" => "#archival_photo_overlay"
+          .panel-collapse.collapse#archival_photos_list
+            .panel-body
+              .row
+                .col-md-12.container-striped
+                  - @archival_photos.each do |archival_photo|
+                    - unless archival_photo.new_record?
+                      .row
+                        .col-md-12
+                          = "#{link_to archival_photo.title, edit_admin_archival_photo_path(archival_photo), :target => '_blank'}, ".html_safe
+                          = (archival_photo.location.present? ? "Location: #{archival_photo.location}" : "Unknown Location") + ", "
+                          = (archival_photo.contact.present? ? "Photographer #{archival_photo.contact.name_only}" : "Unknown Photographer") + ", "
+                          = archival_photo.negative_id.present? ? "Negative # #{archival_photo.negative_id}" : "Unknown Negative #"
+/ Circa div
+.col-md-4
+  = render :partial => 'photos', :locals => {:photos => @photos, :new_photo => @photo, :work => @work}
+  %hr
+  = render :partial => 'attachments', :locals => {:attachments => @attachments, :new_attachment => @attachment, :work => @work}
+
+.modal.fade#proverlay
+.modal.fade#phoverlay
+  = render :partial => 'phoverlay', :locals => {}
+.modal.fade#contact_overlay{:"data-width" => "360"}
+  = render :partial => 'admin/contacts/contact_overlay', :locals => {:contact => @contact}
+.modal.fade#history_content
+.modal.fade#bibliography_overlay{:"data-width" => "650"}
+  = render :partial => 'bibliography_overlay', :locals => {:bibliography => @bibliography, :work => @work}
+.modal.fade#venue_overlay{:"data-width" => "360"}
+  = render partial: 'admin/venues/venue_overlay',
+    locals: {venue: @venue, original_venues: @original_venues, contact: @venue_contact}
+.modal.fade#publisher_overlay{:"data-width" => "360"}
+  = render :partial => 'admin/publishers/publisher_overlay', :locals => {:publisher => @publisher}
+.modal.fade#archival_photo_overlay
+  = render :partial => 'archival_photo_overlay', :locals => {:archival_photo => @archival_photo, :work => @work}
+= content_for :scripts do
+  = render :partial => 'edit_script'

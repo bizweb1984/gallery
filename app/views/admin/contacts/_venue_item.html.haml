@@ -1,0 +1,9 @@
+.row
+  .col-md-12
+    - if can? :manage, Venue
+      = link_to "#", :class => 'delete_venue_link',
+        :'data-contactid' => contact.id, :"data-venueid" => venue.id do
+        %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+      = link_to venue.venue_name, edit_admin_venue_path(venue), target: '_blank'
+    - else
+      = venue.venue_name

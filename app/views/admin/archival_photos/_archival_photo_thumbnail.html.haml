@@ -1,0 +1,22 @@
+%li
+  .row
+    .col-md-6.text-right
+      .image-overlay.img-holder
+        = image_tag default_image_url(archival_photo_thumbnail, :thumb), :class => "img-thumbnail"
+        .action-icons
+          = link_to edit_admin_archival_photo_path(archival_photo_thumbnail) do
+            %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, ArchivalPhoto) ? "fa-pencil" : "fa-search-plus")}
+          - if can? :manage, ArchivalPhoto
+            = link_to admin_archival_photo_path(archival_photo_thumbnail), :method => :delete, :data => { :confirm => 'Are you sure?' } do
+              %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+            = link_to history_admin_archival_photo_path(archival_photo_thumbnail) do
+              %i.fa.fa-history.fa-lg{:title => "History"}
+    .col-md-6
+      = archival_photo_thumbnail.title
+      %br
+      = archival_photo_thumbnail.location
+      %br
+      = archival_photo_thumbnail.date_taken
+      %br
+      - if archival_photo_thumbnail.contact.present?
+        = archival_photo_thumbnail.contact.name_only

@@ -1,0 +1,20 @@
+# == Schema Information
+#
+# Table name: reference_works
+#
+#  id           :integer          not null, primary key
+#  work_id      :integer
+#  reference_id :integer
+#  created_at   :datetime
+#  updated_at   :datetime
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  work_id: 1
+  reference_id: 1
+
+two:
+  work_id: 1
+  reference_id: 1

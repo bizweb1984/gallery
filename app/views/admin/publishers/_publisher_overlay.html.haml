@@ -1,0 +1,54 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Add new publisher
+.modal-body
+  = form_for publisher, :url => admin_publishers_url, :html => {:method => :post, :remote => true} do |f|
+    .row
+      .col-md-12.form-group
+        = f.label :publisher_name
+        = f.text_field :publisher_name, :class => "form-control", :required => true
+    = f.fields_for :contact do |contact|
+      .row
+        .col-md-12.form-group
+          = contact.label :honorific
+          = contact.text_field :honorific, :class => "form-control"
+      .row
+        .col-md-12.form-group
+          = contact.label :first_name
+          = contact.text_field :first_name, :class => "form-control", :required => true
+      .row
+        .col-md-12.form-group
+          = contact.label :last_name
+          = contact.text_field :last_name, :class => "form-control"
+      .row
+        .col-md-12.form-group
+          = contact.label :title
+          = contact.text_field :title, :class => "form-control"
+      .row
+        .col-md-12.form-group
+          = contact.label :company
+          = contact.text_field :company, :class => "form-control"
+      .row
+        .col-md-12.form-group
+          = contact.label :phone
+          = contact.text_field :phone, :class => "form-control"
+      .row
+        .col-md-12.form-group
+          = contact.label :fax
+          = contact.text_field :fax, :class => "form-control"
+      .row
+        .col-md-12.form-group
+          = contact.label :website
+          = contact.text_field :website, :class => "form-control"
+      .row
+        .col-md-12.form-group
+          = contact.label :email
+          = contact.email_field :email, :class => "form-control"
+    .row
+      .col-md-6
+        %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+          Close
+      .col-md-6.text-right
+        = f.submit :value => "Save", :class => 'btn btn-primary'

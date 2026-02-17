@@ -1,0 +1,70 @@
+.row
+  .col-md-6.form-group
+    = f.label :honorific
+    = f.text_field :honorific, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+  .col-md-6.form-group
+    = f.label :company
+    = f.text_field :company, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+.row
+  .col-md-6.form-group
+    = f.label :title
+    = f.text_field :title, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+  .col-md-6.form-group
+    = f.label :first_name
+    = f.text_field :first_name, :class => "form-control", :required => true, :disabled => ((can? :manage, Contact) ? false : true)
+.row
+  .col-md-6.form-group
+    = f.label :last_name
+    = f.text_field :last_name, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+  .col-md-6.form-group
+    = f.label :phone
+    = f.text_field :phone, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+.row
+  .col-md-6.form-group
+    = f.label :fax
+    = f.text_field :fax, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+  .col-md-6.form-group
+    = f.label :email
+    = f.email_field :email, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+.row
+  .col-md-6.form-group
+    = f.label :website
+    = f.text_field :website, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+  .col-md-6.form-group
+    = f.hidden_field :contact_type_id
+    = label_tag "search_contact_type", "Contact Type"
+    = text_field_tag 'search_contact_type', @contact.contact_type.blank? ? "" : @contact.contact_type.contact_type, :class => "form-control"
+.row
+  .col-md-12
+    %h4 Address
+= f.fields_for :address do |address|
+  .row
+    .col-md-6.form-group
+      = address.label :street
+      = address.text_field :street, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+    .col-md-6.form-group
+      = address.label :street2
+      = address.text_field :street2, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+  .row
+    .col-md-6.form-group
+      = address.label :city
+      = address.text_field :city, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+    .col-md-6.form-group
+      = address.label :state
+      = address.text_field :state, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+  .row
+    .col-md-6.form-group
+      = address.label :country
+      = address.text_field :country, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+    .col-md-6.form-group
+      = address.label :postal_code
+      = address.text_field :postal_code, :class => "form-control", :disabled => ((can? :manage, Contact) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.fields_for :note do |note|
+      = note.label :note
+      = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Contact) ? false : true)
+.row
+  .col-md-4.form-group
+    = f.submit :value => "Save Changes", :class => "btn btn-primary", :disabled => ((can? :manage, Contact) ? false : true)
+

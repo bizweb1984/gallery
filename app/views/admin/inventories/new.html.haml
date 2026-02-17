@@ -1,0 +1,46 @@
+.row
+  .col-lg-6
+    %h1 Take Inventory
+.row
+  .col-md-6
+    = form_for @inventory, :as => :inventory, :url => admin_inventories_path(@inventory), :method => :post, :remote => true do |f|
+      .row
+        .col-md-6.form-group
+          = f.hidden_field :inventoriable_id
+          = label_tag "search_work", "Enter a Catalogue Number"
+          = text_field_tag 'search_work', "", :class => "form-control"
+        .col-md-6.form-group
+          = f.hidden_field :inventory_location_id, :class => "persistant"
+          = label_tag "search_inventory_location", "Enter a Location"
+          = label_tag "persistant", :class => 'checkbox-inline inventory-checkbox-padding' do
+            = check_box_tag "persistant", "1", false, :class => "persistant"
+            Persistent
+          = text_field_tag 'search_inventory_location', "", :class => "form-control search_inventory_location persistant"
+      .row#show_work_info
+        .col-md-12.form-group
+      .row
+        .col-md-6.form-group
+          = f.label :inventory_date, "Last Inventory Date"
+          = f.text_field :inventory_date, :class => "form-control cds"
+        .col-md-6.form-group
+          = f.label :inventory_time, "Last Inventory Time"
+          = f.text_field :inventory_time, :class => "form-control timepicker"
+      .row
+        .col-md-6.form-group
+          = f.fields_for :note do |note|
+            = note.label :note
+            = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Inventory) ? false : true)
+      .row.form-group
+        .col-md-12.text-right
+          %a.btn.btn-danger#undo-inventory{:disabled => true}
+            Undo
+          = f.submit :value => "Save", :class => 'btn btn-primary'
+  .col-md-6
+    .row
+      .col-md-12.form-group
+        %h4 Inventory History
+    #inventory_history
+.modal.fade#inventory_location_warning{:"data-width" => "360"}
+  = render :partial => 'inventory_location_warning', :locals => {:inventory_location => @inventory_location}
+= content_for :scripts do
+  = render :partial => 'script'

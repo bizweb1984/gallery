@@ -1,0 +1,12 @@
+- title "A Retrospective View"
+.row
+  .col-md-12.session
+    #film_roll
+      - @slideshows.each do |slideshow|
+        %div
+          .works_slideshow_container
+            = link_to "#" do
+              = image_tag default_work_image_url(slideshow.sourceable, :normal), :class => "img-responsive art_work_view"
+            .caption.works_slideshow_container_caption
+              %p= slideshow.caption
+    #retrospective.slideshow-recordset

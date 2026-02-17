@@ -1,0 +1,76 @@
+<script type='text/javascript'>
+  $("#contact_button").click(function(event) {
+    if($("#new_contact").length > 0) {
+      $("#new_contact").submit();
+    }
+    if($("#edit_contact").length > 0) {
+      $("#edit_contact").submit();
+    }
+  });
+
+  function typeahead_with_updater(selector1, selector2, path) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: path + "/?term=%QUERY",
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+        $(selector2).val(data.id);
+    });
+
+    myTypeAhead.on("keyup", function(evt, data) {
+      if ($(selector1).val() === "") {
+        $(selector2).val("");
+      }
+    });
+  }
+
+  function delete_venue(contactId, venueId) {
+    var sure_delete = confirm("Do you want to disassociate this venue?");
+    if (sure_delete) {
+      $.ajax({
+        type: 'delete',
+        dataType: 'script',
+        data: {
+          id: contactId,
+          venue_id: venueId
+        },
+        url: '/admin/contacts/' + contactId + '/delete_venue'
+      });
+    }
+  };
+  typeahead_with_updater('#search_contact_type', '#contact_contact_type_id', '<%= search_contact_type_admin_contacts_path %>');
+  $('body').on('click', '.delete_venue_link', function() {
+    delete_venue($(this).data('contactid'), $(this).data('venueid'))
+  });
+
+  $('body').on('click', '.new_venue_link', function() {
+    $('#venue_overlay').modal('toggle');
+    typeahead_with_updater('#associate_search_venue', '#associated_venue_id', '<%= search_admin_venues_path %>');
+    $('#venue_overlay').on('hidden.bs.modal', function() {
+      $('#associated_venue_id').val(null);
+      $('#associate_search_venue').val(null);
+    });
+  });
+
+  var tainted = false;
+  $(document).ready(function() {
+    $(document).on('change', 'input', function() {
+      tainted = true;
+    });
+    $('#edit_contact').on('submit', function() {
+      tainted = false;
+    });
+    $('#new_contact').on('submit', function() {
+      tainted = false;
+    });
+  });
+//  window.onbeforeunload = function(e) {
+//    if (tainted) {
+//      var returnText = "You have not saved your changes. Are you sure you want to leave this page?";
+//      alert(returnText);
+//      (e || window.event).returnValue = returnText;
+//      return returnText;
+//    }
+//  };
+</script>

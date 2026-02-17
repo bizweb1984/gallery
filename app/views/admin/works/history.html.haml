@@ -1,0 +1,23 @@
+.row
+  .col-lg-12
+    %h1 Work History
+.row
+  .col-lg-12
+    - if @work_changes.present?
+      %ul.list-group
+        - @work_changes.each do |work_change|
+          %li.list-group-item
+            .row
+              .col-lg-3
+                = slashed_date(work_change.created_at)
+              .col-lg-8
+                = raw(work_change.content)
+      .row
+        .col-lg-12
+          .pagination.pagination-sm.non_border
+            = paginate @work_changes
+    - else
+      %h3
+        There's no history for this work
+
+= link_to 'Back', admin_works_path, :class => "btn btn-danger"

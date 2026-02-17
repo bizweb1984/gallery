@@ -1,0 +1,30 @@
+.swiper-container{:class => (params[:exhibition].present? ? "swiper-nav2" : "swiper-nav")}
+  .swiper-wrapper
+    .swiper-slide.arrow-right
+      .swiper-nav-img-wrapper
+        %a{:href => "#"}
+          %i.fa.fa-8x.fa-caret-square-o-right
+    - @installation_photos.each do |installation_photo|
+      .swiper-slide{:class => ("active-nav" if installation_photo.id == @photo.id)}
+        .swiper-nav-img-wrapper
+          = image_tag installation_photo.photo_url(:thumb)
+    .swiper-slide.arrow-left
+      .swiper-nav-img-wrapper
+        %a{:href => "#"}
+          %i.fa.fa-8x.fa-caret-square-o-left
+.swiper-container.swiper-content
+  .swiper-wrapper
+    - @installation_photos.each do |installation_photo|
+      .swiper-slide{:class => ("slide-active" if installation_photo.id == @photo.id)}
+        .artworkview_container_parent
+          .artworkview_container
+            = image_tag installation_photo.photo_url(:slideshow), :'data-zoom-image' => installation_photo.photo_url
+            - if installation_photo.is_zoom_on?
+              = link_to '#', :class => 'zoom_view', :'data-src' => popup_home_url(installation_photo.id) do
+                %i.fa.fa-lg.fa-search-plus
+        .swiper-caption
+          = image_tag 'share_pinterest.png'
+          = image_tag 'share_share.png'
+          = link_to image_tag('share_facebook.png'), "#"
+.minimize_swiper
+  = link_to "HIDE THUMBNAILS", "#", :class => "hide_thumbnails"

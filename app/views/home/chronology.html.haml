@@ -1,0 +1,33 @@
+﻿- title "Chronology"
+.white-section
+  .container
+    .row
+    .col-md-3
+      %h3.title A Chronology
+    #main-nav
+      .col-md-12
+        %ol.nav.navbar-nav.navbar-period
+          %li.control-period
+            = link_to "<i class='fa fa-chevron-right'></i>".html_safe, "#"
+          %li.dropdown-period{:class => "active"}
+            = link_to "1913-1939", "#chronology-1913-1939", :"data-toggle" => "dropdown", :class => "disabled", :"data-hover" => "dropdown"
+          %li.dropdown-period
+            = link_to "1940-1949", "#chronology-1940-1949", :"data-toggle" => "dropdown", :class => "disabled", :"data-hover" => "dropdown"
+          %li.dropdown-period
+            = link_to "1950-1959", "#chronology-1950-1959", :"data-toggle" => "dropdown", :class => "disabled", :"data-hover" => "dropdown"
+          %li.dropdown-period
+            = link_to "1960-1967", "#chronology-1960-1967", :"data-toggle" => "dropdown", :class => "disabled", :"data-hover" => "dropdown"
+          %li.dropdown-period
+            = link_to "1968-1980", "#chronology-1968-1980", :"data-toggle" => "dropdown", :class => "disabled", :"data-hover" => "dropdown"
+
+    #chronology
+      = render partial: 'chronology_1913_1939'
+      = render partial: 'chronology_1940_1949'
+      = render partial: 'chronology_1950_1959'
+      = render partial: 'chronology_1960_1967'
+      #chronology-1968-1980
+        .col-md-12
+        .separator.scrollable-data
+          / = image_tag('life_home/chronology-separator.jpg')
+
+

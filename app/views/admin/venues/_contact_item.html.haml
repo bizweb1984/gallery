@@ -1,0 +1,13 @@
+.row
+  .col-md-12
+    - if can? :manage, Contact
+      = link_to "#", class: 'delete_contact_link',
+        :"data-objectid" => contact.id, :"data-venueid" => venue.id do
+        %i.fa.fa-trash-o.fa-lg{title: "Delete"}
+      = link_to contact.full_name,
+        edit_admin_contact_url(contact),
+        target: '_blank'
+    - else
+      = link_to contact.full_name,
+          admin_contacts_url,
+          target: '_blank'

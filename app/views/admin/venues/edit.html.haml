@@ -1,0 +1,22 @@
+.row
+  .col-lg-8
+    .row
+      .col-md-12
+        = form_for @venue, :url => admin_venue_url, :html => {:method => :put} do |f|
+          = render partial: "admin/venues/form", locals: {f: f, original_venues: @original_venues, contact: @contact_build}
+    .row
+      .col-md-12.form-group
+        = render partial: 'provenance_accordion',
+          locals: {venue: @venue, owns_currently_provenances: @owns_currently_provenances, ex_owner_provenances: @ex_owner_provenances}
+        = render partial: 'exhibition_accordion',
+          locals: {exhibitions: @exhibitions}
+        = render partial: 'contact_accordion',
+          locals: {contacts: @contacts, venue: @venue}
+    = render partial: 'photos', :locals => {:photos => @photos, :new_photo => @venue.photos.build, :venue => @venue}
+.row
+  .col-lg-12
+    = link_to 'Back', admin_venues_path, :class => "btn btn-danger"
+.modal.fade#contact_overlay{:"data-width" => "640"}
+  = render partial: 'admin/venues/contact_overlay', locals: {venue: @venue, contact: @contact}
+= content_for :scripts do
+  = render partial: 'edit_script'

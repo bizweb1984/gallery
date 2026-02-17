@@ -1,0 +1,15 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    New Bibliography
+.modal-body
+  = form_for bibliography, :as => :bibliography, :url => admin_bibliographies_path, :method => :post, :remote => true do |f|
+    = hidden_field_tag "bibliography[work_ids][]", work.id
+    = render :partial => 'admin/bibliographies/form', :locals => {:f => f}
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close
+= content_for :scripts do
+  = render :partial => 'admin/bibliographies/script'

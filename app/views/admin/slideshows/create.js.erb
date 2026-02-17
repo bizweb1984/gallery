@@ -1,0 +1,36 @@
+<% if @success %>
+  <% if @slideshow.place == 'scrapbook' %>
+    $("#add_archival_photos_overlay").modal("hide");
+    $("#search_archival_photo_form")[0].reset();
+    $("#archival_photos_list").html("");
+  <% else %>
+    $("#add_works_overlay").modal("hide");
+    $("#search_work_form")[0].reset();
+    $("#works_list").html("");
+  <% end %>
+  $("#new_slideshow")[0].reset();
+  <% case @slideshow.place %>
+  <% when "home" %>
+    $("#home_slideshow").html("<%= j render :partial => 'slideshow', :collection => @home_slideshow, :locals => {:remove => true, :cbt_name => 'home_slideshow[work_ids][]'} %>");
+  <% when "works" %>
+    $("#works_slideshow").html("<%= j render :partial => 'slideshow', :collection => @works_slideshow, :locals => {:remove => true, :cbt_name => 'works_slideshow[work_ids][]'} %>");
+  <% when "selected_paintings" %>
+    $("#selected_paintings_slideshow").html("<%= j render :partial => 'slideshow', :collection => @selected_paintings_slideshow, :locals => {:remove => true, :cbt_name => 'selected_paintings_slideshow[work_ids][]'} %>");
+  <% when "selected_drawings" %>
+    $("#selected_drawings_slideshow").html("<%= j render :partial => 'slideshow', :collection => @selected_drawings_slideshow, :locals => {:remove => true, :cbt_name => 'selected_drawings_slideshow[work_ids][]'} %>");
+  <% when "murals" %>
+    $("#murals_slideshow").html("<%= j render :partial => 'slideshow', :collection => @murals_slideshow, :locals => {:remove => true, :cbt_name => 'murals_slideshow[work_ids][]'} %>");
+  <% when "litographs" %>
+    $("#litographs_slideshow").html("<%= j render :partial => 'slideshow', :collection => @litographs_slideshow, :locals => {:remove => true, :cbt_name => 'litographs_slideshow[work_ids][]'} %>");
+  <% when "timeline" %>
+    $("#timeline_slideshow").html("<%= j render :partial => 'slideshow', :collection => @timeline_slideshow, :locals => {:remove => true, :cbt_name => 'timeline_slideshow[work_ids][]'} %>");
+  <% else %>
+    gridster.add_widget("<%= j render :partial => 'slideshow', :locals => {:slideshow => @slideshow} %>", "", "", 1, 1);
+    $.ajax({
+      type: 'post',
+      data: { gridster_position: gridster.serialize() },
+      dataType: 'script',
+      url: "<%= sort_slideshow_admin_slideshows_path(:place => 'scrapbook') %>"
+    });
+  <% end %>
+<% end %>

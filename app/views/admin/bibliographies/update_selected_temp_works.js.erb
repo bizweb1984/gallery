@@ -1,0 +1,17 @@
+if($("#add_works_overlay").is(':visible')) {
+  $("#add_works_overlay").modal("hide");
+  $("#works_list").html("");
+}
+
+$("#search_work_form")[0].reset();
+$("#included_works").html("<%= j render :partial => 'admin/works/work', :collection => @temp_works, :locals => {:remove => true, :cbt_name => 'temp_work_ids[]'} %>")
+$(".temp_work_ids").remove();
+$("#search_work_form").append("<input class=\"temp_work_ids\" id=\"temp_work_ids_\" name=\"temp_work_ids[]\" type=\"hidden\">");
+$(".bibliography_work_ids").remove();
+$("#selected_works").append("<input class=\"temp_work_ids\" id=\"temp_work_ids_\" name=\"temp_work_ids[]\" type=\"hidden\">");
+
+<% @temp_works.each do |temp_work| %>
+  $("#search_work_form").append("<input class=\"temp_work_ids\" id=\"temp_work_ids_\" name=\"temp_work_ids[]\" type=\"hidden\" value=\"<%= temp_work.id %>\">");
+  $("#selected_works").append("<input class=\"temp_work_ids\" id=\"temp_work_ids_\" name=\"temp_work_ids[]\" type=\"hidden\" value=\"<%= temp_work.id %>\">");
+  $("#new_bibliography").append("<input class=\"bibliography_work_ids\" id=\"bibliography_work_ids_\" name=\"bibliography[work_ids][]\" type=\"hidden\" value=\"<%= temp_work.id %>\">");
+<% end %>

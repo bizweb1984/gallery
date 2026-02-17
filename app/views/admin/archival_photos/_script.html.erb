@@ -1,0 +1,47 @@
+<script type='text/javascript'>
+  function typeahead_with_updater(selector1, selector2) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: "<%= search_admin_contacts_path %>/?term=%QUERY",
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+      $(selector2).val(data.id);
+    });
+  }
+
+  typeahead_with_updater('#search_contact', '#archival_photo_contact_id');
+
+  $("#archival_photo_date_taken").inputmask("9999");
+
+  $("#archival_photo_button").click(function(event) {
+    if($("#new_archival_photo").length > 0) {
+      $("#new_archival_photo").submit();
+    }
+    if($("#edit_archival_photo").length > 0) {
+      $("#edit_archival_photo").submit();
+    }
+  });
+
+  var tainted = false;
+  $(document).ready(function() {
+    $(document).on('change', 'input', function() {
+      tainted = true;
+    });
+    $('#edit_archival_photo').on('submit', function() {
+      tainted = false;
+    });
+    $('#new_photo').on('submit', function() {
+      tainted = false;
+    });
+  });
+//  window.onbeforeunload = function(e) {
+//    if (tainted) {
+//      var returnText = "You have not saved your changes. Are you sure you want to leave this page?";
+//      alert(returnText);
+//      (e || window.event).returnValue = returnText;
+//      return returnText;
+//    }
+//  };
+
+</script>

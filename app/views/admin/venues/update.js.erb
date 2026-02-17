@@ -1,0 +1,5 @@
+<% if @success %>
+  $('.edit_venue')[0].reset();
+  $('#edit_venue_overlay').modal("hide");
+  $("#show_venue_info").html("<%= j render :partial => 'admin/exhibitions/venue_info', :locals => {:venue => @venue} %>");
+<% end %>

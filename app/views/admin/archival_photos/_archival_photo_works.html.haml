@@ -1,0 +1,13 @@
+.row
+  .col-md-12
+    = form_for archival_photo, :url => admin_archival_photo_delete_selected_works_path(archival_photo), :html => {:method => :delete, :remote => true} do |f|
+      = hidden_field_tag "archival_photo[work_ids][]"
+      .row
+        .col-md-6
+          %h4 Associated Works
+        .col-md-3.text-right
+          = link_to "Add Works", "#", :class => "btn btn-primary", :"data-toggle" => "modal", :"data-target" => "#add_works_overlay"
+        .col-md-3.text-right.form-group
+          = f.submit "Remove Selected Works", :class => "btn btn-danger"
+      %ul#included_works.list-thumbnail-works
+        = render :partial => 'admin/works/work', :collection => archival_photo_works, :locals => {:remove => true, :cbt_name => 'archival_photo[work_ids][]'}

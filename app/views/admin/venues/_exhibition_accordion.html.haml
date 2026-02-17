@@ -1,0 +1,16 @@
+.panel-group#exhibition_accordion
+  .panel.panel-default
+    .panel-heading
+      .row
+        .col-md-4
+          = link_to ("Exhibitions" + " (" + (exhibitions.size).to_s + ")"), "#exhibitions_list", :"data-toggle" => "collapse", :"data-parent" => "#exhibition_accordion"
+    .panel-collapse.collapse#exhibitions_list
+      .panel-body
+        .row
+          .col-md-12.container-striped
+            - exhibitions.each do |exhibition|
+              .row
+                .col-md-12
+                  = link_to exhibition.exhibition_list,
+                            edit_admin_exhibition_url(exhibition),
+                            target: '_blank'

@@ -1,0 +1,13 @@
+.row
+  .col-lg-12.text-right
+    = button_tag "Save Changes", :type => "button", :class => "btn btn-primary", :id => "contact_button"
+.row
+  .col-lg-12
+    .row
+      .col-md-8
+        = form_for @contact, :as => :contact, :url => admin_contacts_path(@contact), :method => :post do |f|
+          = render :partial => 'form', :locals => {:f => f}
+= link_to 'Back', admin_contacts_path, :class => "btn btn-danger"
+
+= content_for :scripts do
+  = render :partial => 'script'

@@ -1,0 +1,12 @@
+﻿- title "Scrapbook"
+.white-section
+  .container
+    .row
+      .col-md-12
+        %h3.title Scrapbook
+    .row
+      .col-md-12.scrapbook_content.gridster
+        %ul
+          = render :partial => "scrapbook_slide", :collection => @slideshows, :as => :slideshow
+= content_for :scripts do
+  = render :partial => 'scrapbook_script'

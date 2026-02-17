@@ -1,0 +1,17 @@
+.panel.panel-default
+  .panel-heading
+    .row
+      .col-md-4
+        = link_to ("Archival Photos (#{(archival_photos.size).to_s})"), "#archival_photos_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion"
+  .panel-collapse.collapse#archival_photos_list
+    .panel-body
+      .row
+        .col-md-12.container-striped
+          - archival_photos.each do |archival_photo|
+            - unless archival_photo.new_record?
+              .row
+                .col-md-12
+                  = "#{link_to archival_photo.title, edit_admin_archival_photo_path(archival_photo), :target => '_blank'}, ".html_safe
+                  = (archival_photo.location.present? ? "Location: #{archival_photo.location}" : "Unknown Location") + ", "
+                  = (archival_photo.contact_id.present? ? "Photographer #{archival_photo.contact.name_only}" : "Unknown Photographer") + ", "
+                  = archival_photo.negative_id.present? ? "Negative # #{archival_photo.negative_id}" : "Unknown Negative #"

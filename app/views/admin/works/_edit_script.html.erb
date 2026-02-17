@@ -1,0 +1,357 @@
+<script type="text/javascript">
+  var tainted = false;
+  function typeahead_with_updater(selector1, selector2, path) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: path + "/?term=%QUERY",
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+      $(selector2).val(data.id);
+    });
+
+    myTypeAhead.on("keyup", function(evt, data) {
+      if($(selector1).val() === "") {
+        $(selector2).val("");
+      }
+    });
+  }
+
+  function detect_year(element) {
+    original_value = $(element).val();
+    if (original_value.indexOf("-") > -1) {
+      parsed_value = original_value.split("-")[2];
+    } else if (original_value.indexOf("/") > -1) {
+      parsed_value = original_value.split("/")[2];
+    } else {
+      parsed_value = "";
+    }
+    return parsed_value;
+  }
+
+  function detect_date(element) {
+    original_value = $(element).val();
+    if (original_value.indexOf("-") > -1) {
+      parsed_value = original_value.replace(/\-/g, "/");
+    } else if (original_value.indexOf("/") > -1) {
+      parsed_value = original_value;
+    } else {
+      parsed_value = "01/01/" + original_value;
+    }
+    return parsed_value;
+  }
+
+  function provenance_form_function() {
+    typeahead_with_updater('#search_owner', '#provenance_contact_id', '<%= search_contact_admin_work_path %>');
+    typeahead_with_updater('#search_provenance_venue', '#provenance_venue_id', '<%= search_admin_venues_path %>');
+    if($.cookie("date_type_acquired") == "year") {
+      year = detect_year("#provenance_date_acquired");
+      $("#provenance_date_acquired").inputmask("y", { "placeholder": "_" });
+      $("#provenance_date_acquired").val(year);
+      $("#acquired_year").text('Input Date');
+    }
+    else {
+      date = detect_date("#provenance_date_acquired");
+      $("#provenance_date_acquired").inputmask("mm/dd/yyyy", { "placeholder": "_" });
+      $("#provenance_date_acquired").val(date);
+      $("#acquired_year").text('Year Only');
+    }
+
+    if($.cookie("date_type_transfered") == "year") {
+      year = detect_year("#provenance_date_transfered");
+      $("#provenance_date_transfered").inputmask("y", { "placeholder": "_" });
+      $("#provenance_date_transfered").val(year);
+      $("#transfered_year").text('Input Date');
+    }
+    else {
+      date = detect_date("#provenance_date_transfered");
+      $("#provenance_date_transfered").inputmask("mm/dd/yyyy", { "placeholder": "_" });
+      $("#provenance_date_transfered").val(date);
+      $("#transfered_year").text('Year Only');
+    }
+
+    $("#acquired_year, #transfered_year").click(function(event) {
+      if($(this).text() == "Year Only") {
+        field = $("#provenance_date_" + $(this).data("id"));
+        year = detect_year(field);
+        field.inputmask("y", { "placeholder": "_" });
+        field.val(year);
+        $(this).text('Input Date');
+        $.cookie("date_type_" + $(this).data("id"), "year", { path: '/' });
+      }
+      else {
+        field = $("#provenance_date_" + $(this).data("id"));
+        date = detect_date(field);
+        field.inputmask("mm/dd/yyyy", { "placeholder": "_" });
+        field.val(date);
+        $(this).text('Year Only');
+        $.cookie("date_type_" + $(this).data("id"), "date", { path: '/' });
+      }
+      return false;
+    });
+  }
+
+  function open_edit_provenance(that) {
+    $popup = $('#proverlay');
+    $('body').modalmanager('loading');
+    $popup.load('/admin/works/<%= @work.id %>/edit_provenance/' + that, '', function(){
+      $popup.on('show.bs.modal', function() {
+        provenance_form_function();
+      }).modal();
+    });
+    $('#edit_provenance').validate({
+      rules: {
+        "search_contact": {
+          required: true
+        }
+      }
+    });
+  }
+
+  function delete_provenance(that) {
+    var sure_delete = confirm("Do you want to delete this provenance?");
+    if (sure_delete) {
+      $.ajax({
+        type: 'post',
+        data: {'provenanceid': that},
+        dataType: 'script',
+        url: "<%= delete_provenance_admin_work_url %>"
+      });
+    }
+  };
+
+  function toggle_hidden() {
+    var isHidden = $('#work_is_hidden').val();
+    if (isHidden === "true" || isHidden === "1") {
+      $('#work_is_hidden').val("false");
+      $('#hide_work').text("Hide");
+      $.ajax({
+        type: "POST",
+        url: "<%= show_work_admin_works_url %>",
+        data: {
+          id: $("#hide_work").data("id")
+        }
+      });
+    } else {
+      $('#work_is_hidden').val("true");
+      $('#hide_work').text("Show");
+      $.ajax({
+        type: "POST",
+        url: "<%= hide_work_admin_works_url %>",
+        data: {
+          id: $("#hide_work").data("id")
+        }
+      });
+    }
+  }
+
+  if ($('.alert').text().length > 0) {
+    $('.alert').fadeIn('fast').delay(5000).fadeOut('slow');
+  }
+
+  <% if can? :manage, Work %>
+    $('body').on('click', '.edit_provenance_link', function() {
+      $getid = $(this).attr('data-objectid');
+      open_edit_provenance($getid);
+      return false;
+    });
+
+    $('body').on('click', '.delete_provenance_link', function() {
+      $getid = $(this).attr('data-objectid');
+      delete_provenance($getid);
+      return false;
+    });
+  <% end %>
+
+  $('body').on('click', '.new_provenance_link', function() {
+    var isChanged = $("#edit_work").data('changed');
+
+    if(isChanged) {
+      var result = confirm("Some data has not been saved in the Work form. Would you like to save it now?");
+      if (result == false) {
+        $popup = $('#proverlay');
+        $('body').modalmanager('loading');
+        $popup.load('<%= new_provenance_admin_work_path(@work.id) %>', '', function(){
+          $popup.on('show.bs.modal', function() {
+            provenance_form_function();
+          }).modal();
+        });
+        $('#new_provenance').validate({
+          rules: {
+            "search_contact": {
+              required: true
+            }
+          }
+        });
+        return false;
+      } else {
+        $("#edit_work").submit();
+      }
+    } else {
+      $popup = $('#proverlay');
+      $('body').modalmanager('loading');
+      $popup.load('<%= new_provenance_admin_work_path(@work.id) %>', '', function(){
+        $popup.on('show.bs.modal', function() {
+          provenance_form_function();
+        }).modal();
+      });
+      $('#new_provenance').validate({
+        rules: {
+          "search_contact": {
+            required: true
+          }
+        }
+      });
+      return false;
+    }
+  });
+
+  $('body').on('click', '.provenance_check_box', function() {
+    owner_name = $(this).data('owner');
+    if ($(this).siblings('a').hasClass('the_owner')) {
+      question_set = 'remove ';
+    } else {
+      question_set = 'set ';
+    }
+    var make_owner = confirm("Do you want to " + question_set + owner_name + " as the current owner?");
+    if (make_owner === true) {
+      $.ajax({
+        type: 'post',
+        data: {'provenance_id': $(this).val()},
+        dataType: 'script',
+        url: "<%= set_provenance_owner_admin_work_url(:id => @work.id) %>"
+      });
+    } else {
+      $(this).prop('checked', false);
+    }
+  });
+
+  $("#bibliography_bibliography_type_id").change(function(event) {
+    $.get("<%= new_admin_bibliography_path %>", $(this), null, "script");
+    if($(this).val() === "") {
+      $("#bibliography_overlay").removeClass('modal-overflow');
+      $("#bibliography_overlay").css('margin-top', '-141.5px');
+    }
+    else {
+      $("#bibliography_overlay").addClass('modal-overflow');
+      $("#bibliography_overlay").css('margin-top', '0px');
+    }
+    return false;
+  });
+
+  $(".new_bibliography_link").on('click',function (e) {
+    var isChanged = $("#edit_work").data('changed');
+    if(isChanged) {
+      var result = confirm("Some data has not been saved in the Work form. Would you like to save it now?");
+      if (result) {
+        $("#edit_work").submit();
+        e.stopPropagation();
+      }
+    }
+  })
+
+  $(".new_archival_photo_link").on('click',function (e) {
+    var isChanged = $("#edit_work").data('changed');
+    if(isChanged) {
+      var result = confirm("Some data has not been saved in the Work form. Would you like to save it now?");
+      if (result) {
+        $("#edit_work").submit();
+        e.stopPropagation();
+      }
+    }
+  })
+
+  <% if can? :manage, Work %>
+    $('#provenance_list_container').sortable({
+      delay: 500,
+      update: function(){
+        $.ajax({
+          type: 'post',
+          data: $('#provenance_list_container').sortable('serialize'),
+          dataType: 'script',
+          url: "<%= sort_provenances_admin_works_url(:id => @work.id) %>"
+        });
+      }
+    });
+
+    $('#works_images').sortable({
+      update: function(){
+        $.ajax({
+            type: 'post',
+            data: $('#works_images').sortable('serialize'),
+            dataType: 'script',
+            url: "<%= sort_photos_admin_works_url(:id => @work.id) %>"
+        });
+      }
+    });
+  <% end %>
+
+  $("#work_button").click(function(event) {
+    if($("#new_work").length > 0) {
+      $("#new_work").submit();
+    }
+    if($("#edit_work").length > 0) {
+      $("#edit_work").submit();
+    }
+  });
+
+  $("#edit_work :input").change(function() {
+    $(this).closest('form').data('changed', true);
+  });
+
+  $('body').on('click', '#new_venue_link', function() {
+    $('#venue_overlay').modal('toggle');
+    typeahead_with_updater('#search_venue', '#parent_id', '<%= search_admin_venues_path %>');
+    $('#venue_overlay').on('hidden.bs.modal', function () {
+      $('#venue_parent_id').val(null);
+      $('#search_venue').val(null);
+      $('#venue_venue_name').val(null);
+      $('#venue_address_attributes_street').val(null);
+      $('#venue_address_attributes_street2').val(null);
+      $('#venue_address_attributes_city').val(null);
+      $('#venue_address_attributes_state').val(null);
+      $('#venue_address_attributes_postal_code').val(null);
+      $('#venue_address_attributes_country').val(null);
+      $('#venue_contacts_attributes_0_phone').val(null);
+      $('#venue_contacts_attributes_0_website').val(null);
+      $('#venue_is_public_collection').val(null);
+    });
+
+  });
+
+  $(document).ready(function() {
+    $.urlParam = function(name) {
+      var results = new RegExp('[\?&amp;]' + name + '=([^&amp;#]*)').exec(window.location.href);
+      return results === null ? 0 : (results[1] || 0);
+    };
+
+    if ($.urlParam('edit_provenance') !== 0) {
+      open_edit_provenance($.urlParam('edit_provenance'));
+      return false;
+    }
+  });
+
+  $('#edit_work').find('input').keypress(function(e){
+    if ( e.which == 13 && event.target.tagName != 'TEXTAREA' ) // Enter key = keycode 13
+      {
+          $(this).next().focus();  //Use whatever selector necessary to focus the 'next' input
+          return false;
+      }
+  });
+  $(document).ready(function() {
+    $('input').change(function() {
+      tainted = true;
+    });
+    $('#edit_work').on('submit', function() {
+      tainted = false;
+    });
+  });
+//  window.onbeforeunload = function(e) {
+//    if (tainted) {
+//      var returnText = "You have not saved your changes. Are you sure you want to leave this page?";
+//      alert(returnText);
+//      (e || window.event).returnValue = returnText;
+//      return returnText;
+//    }
+//  };
+</script>

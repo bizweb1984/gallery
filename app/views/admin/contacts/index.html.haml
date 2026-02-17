@@ -1,0 +1,29 @@
+.row
+  .col-lg-10
+    %h1 
+      Contacts 
+      |
+      = link_to "Venues", admin_venues_path
+  .col-lg-2
+    %br
+    %span.help-block.dropdown
+      = link_to "Advanced Search", new_admin_saved_search_path(:saved_search_type => "contacts"), :remote => true, :class => "btn btn-primary dropdown-toggle advanced-search", :"data-hover" => "dropdown", :"data-toggle" => "dropdown"
+      = content_tag :ul, id: 'saved-search-list', class: 'dropdown-menu pull-right' do
+        = content_tag :li, class: 'hidden-lg hidden-md' do
+          .col-md-12
+            = link_to 'Add New', new_admin_saved_search_path(:saved_search_type => "contacts"), :remote => true, :class => 'btn btn-info btn-block'
+        - if @saved_searches.any?
+          = render partial: "shared/saved_search", :collection => @saved_searches
+        - else
+          = content_tag :li, class: 'hidden-sm hidden-xs' do
+            .col-md-12
+              = content_tag :p, 'No Data', :class => 'text-center'
+.row
+  .col-lg-12
+    = render :partial => "contacts_grid", :locals => {:contacts_grid => @contacts_grid}
+- if can? :create, Contact
+  .row
+    .col-lg-12
+      = link_to 'New Contact', new_admin_contact_path, :class => "btn btn-primary"
+.modal.fade#history_content
+.modal.fade#advanced_search

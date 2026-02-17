@@ -1,0 +1,19 @@
+.row
+  .col-lg-12
+    %h1
+    %h1
+      = link_to "Contacts", admin_contacts_path
+      |
+      Venues
+  .col-lg-12#venue-container
+    = render :partial => "venues_grid", :locals => {:venues_grid => @venues_grid}
+- if can? :create, Venue
+  .row
+    .col-lg-12
+      = link_to 'New Venue',  "#", :"data-toggle" => "modal", :"data-target" => "#venue_overlay", :class => "btn btn-primary"
+
+.modal.fade#venue_overlay
+  = render partial: 'venue_overlay',
+    locals: {venue: @venue, original_venues: @original_venues, original_page: true, contact: @contact}
+= content_for :scripts do
+  = render :partial => 'script'

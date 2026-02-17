@@ -1,0 +1,14 @@
+.row
+  .col-md-12
+    = image_tag default_image_url(bibliography, :normal), :class => 'img-responsive'
+.row
+  .col-md-12
+    = form_for new_photo, :url => create_photo_admin_bibliography_url, :html => {:method => :post, :multipart => true} do |f|
+      .row
+        .col-md-8.form-group
+          = f.label :photo, "File"
+          = f.file_field :photo, :class => "form-control", :disabled => ((can? :manage, Bibliography) ? false : true)
+        .col-md-4.form-group
+          %br
+          %span.help-block
+            = f.submit :value => "Upload", :class => 'btn btn-primary', :disabled => ((can? :manage, Bibliography) ? false : true)

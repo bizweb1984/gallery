@@ -1,0 +1,269 @@
+﻿- title "Public Collections"
+.container
+  .row
+    .col-md-6
+      %h2.title Museums Collections
+    .col-xs-12.col-md-6.thumb
+      %ul#myTab.nav.nav-pills.museum_tab.pull-right
+        %li.disabled
+          %a Choose View:
+        %li
+          = link_to "► Map", museum_collection_home_index_url
+        %li.active
+          = link_to "► List", museum_collection_list_home_index_url
+#myTabContent.tab-content
+  #museums_map.tab-pane.fade
+    .col-md-12
+      .row
+        #world-map.world-map-wrap
+  #museums_list.tab-pane.fade.in.active
+    .container.museum_list
+      .col-md-12
+        .row
+          - @grouped_public_collections.each do |public_collections|
+            .col-md-6
+              .row
+                - public_collections.each do |public_collections|
+                  .col-md-12
+                    %h3.alphabet-legend
+                      = public_collections[0]
+                    - public_collections[1].each do |venue|
+                      %strong
+                        = link_to "#{venue.title}#{", #{venue.address.country}" if venue.address && venue.address.country?}", museum_collection_detail_home_index_url(venue)
+                      %br
+  / tab-pane museumlist
+/ tab-content
+#new-york-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Museum of Modern Art
+    %li
+      %a{href: "#"} ► Metropolitan Museum of Art
+    %li
+      %a{href: "#"} ► Solomn R. Guggenheim Museum
+    %li
+      %a{href: "#"} ► Grey Art Gallery at NYU
+    %li
+      %a{href: "#"} ► The Morgan Library & Museum
+    %li
+      %a{href: "#"} ► Whitney Museum of American Art
+#andover-MA-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Addison Gallery of American Art, Phillips Academy
+    %li
+      %a{href: "#"} ► Baltimore Museum of Art
+#akron-OH-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Akron Art Museum
+#buffalo-NY-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Albright-Knox Art Gallery
+#oberlin-OH-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Allen Memorial Art Museum, Oberlin College
+#little-rock-AR-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Arkansas Art Center
+#los-angeles-CA-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► The Armand Hammer Museum of Art and Cultural Center
+    %li
+      %a{href: "#"} ► The Museum of Contemporary Art, Los Angeles
+#sydney-australia-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Art Gallery of New South Wales
+#chicago-IL-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► The Art Institute of Chicago
+    %li
+      %a{href: "#"} ► Museum of Contemporary Art Chicago
+#binghamtom-NY-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Binghamton University Art Museum
+#birmingham-AL-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Birmingham Museum of Art
+#austin-TX-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Blanton Museum of Art, University of Texas at Austin
+#brooklyn-NY-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Brooklyn Museum
+#wilmington-NC-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Cameron Art Museum
+#pittsburgh-PA-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► The Carnegie Museum of Art
+#mason-city-IA-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Charles H. MacNider Museum
+#cincinnati-OH-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Cincinnati Art Museum
+#cleveland-OH-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Cleveland Museum of Art
+#waterville-ME-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Colby College Museum of Art
+#dallas-TX-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Dallas Museum of Art
+#dayton-OH-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► The Dayton Art Institute
+#denver-CO-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Denver Art Museum
+#des-moines-IA-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Des Moines Art Center
+#detroit-MI-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Detroit Institute of Arts
+#dublin-ireland-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Dublin City Gallery, The Hugh Lane
+#madison-WI-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Madison Museum of Contemporary Art
+#memphis-TN-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Memphis Brooks Museum of Art
+#houston-TX-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► The Menil Collection
+    %li
+      %a{href: "#"} ► The Museum of Fine Arts, Houston
+#bloomington-IL-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Merwin & Wakeley Galleries, Ames School of Art, Illinois Wesleyan University
+#st-louis-MO-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Mildred Lane Kemper Art Museum, Washington University
+#milwaukee-WI-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Milwaukee Art Museum
+#minneapolis-MN-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Minneapolis Institute of Arts
+#st-paul-MN-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Minnesota Museum of American Art
+#fort-worth-TX-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Modern Art Museum of Fort Worth
+#montclair-NJ-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Montclair Art Museum
+#montgomery-AL-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Montgomery Museum of Fine Arts
+#south-hadley-MA-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Mount Holyoke College Art Museum
+#topeka-KS-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Mulvane Art Museum, Washburn University
+#utica-NY-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Munson-Williams-Proctor Arts Institute Museum of Art
+#les-sables-d-olonne-france-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Musee de lAbbaye St. Croix
+#paris-france-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Musee National d'Art Moderne, Centre Pompidou
+#madrid-spain-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Museo Nacional Centro de Arte Reina Sofia
+#lisboa-portugal-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Museu Colecção Berardo Arte Moderna e Contemporanea
+#barcelona-spain-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Museu d'Art Contemporani de Barcelona
+#cologne-germany-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Museum Ludwig
+#fort-lauderdale-FL-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► The Museum of Art, Fort Lauderdale
+#la-jolla-CA-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Museum of Contemporary Art San Diego La Jolla
+#boston-MA-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Museum of Fine Arts Boston
+#durham-NC-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Nasher Museum of Art at Duke University
+#washington-DC-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► The National Gallery of Art
+#canberra-australia-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► National Gallery of Australia
+#ottawa-canada-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► National Gallery of Canada
+#victoria-australia-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► National Gallery of Victoria
+#Kansas-MO-popup.marker-popup{style: "position:absolute; display:none"}
+  %ul.list-unstyled.marker_map
+    %li
+      %a{href: "#"} ► Nelson-Atkins Museum of Art

@@ -1,0 +1,28 @@
+.modal-header
+  .row
+    .col-md-12.form-group
+      %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+        ×
+  .row
+    .col-md-4
+      %h4 Add work to slideshow
+    = form_tag search_admin_works_path, :method => "get", :id => "search_work_form" do
+      .col-md-5.form-group
+        = text_field_tag "search_work", "", :class => "form-control search_work", :placeholder => 'search'
+      .col-md-3.form-group
+        = select_tag 'work_filter', options_for_select([ ["Title", "title"], ["CR #", "cr_number"] ]), :class => "form-control"
+.modal-body
+  .col-md-12.form-group
+    = form_for slideshow, :url => admin_slideshows_url, :html => {:method => :post, :remote => true} do |f|
+      .row
+        %ul#works_list.list-thumbnail-works-overlay
+      .row
+        .col-md-12.form-group
+          = f.label :caption
+          = f.text_field :caption, :class => "form-control", :required => true
+      .row
+        .col-md-6
+          %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+            Close
+        .col-md-6.text-right
+          = f.submit :value => "Save", :class => 'btn btn-primary'

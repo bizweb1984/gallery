@@ -1,0 +1,12 @@
+%li.list-group-item.row{id: "provenance_attachment_#{attachment.id}"}
+  .col-sm-10
+    = link_to attachment.file_name, attachment.file_name.url
+  .col-sm-2
+    .pull-right
+      = link_to lock_provenance_attachment_admin_work_url(id: attachment.id), remote: true, method: :post do
+        - if attachment.is_viewable?
+          %i.fa.fa-unlock.fa-lg{:title => "Public"}
+        - else
+          %i.fa.fa-lock.fa-lg{:title => "Private"}
+      = link_to delete_provenance_attachment_admin_work_url(id: attachment.id), remote: true, method: :delete do
+        %i.fa.fa-trash-o.fa-lg{:title => "Delete"}

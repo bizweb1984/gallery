@@ -1,0 +1,16 @@
+- exhibitions.each do |exhibition|
+  %p.bibliograph
+    - if exhibition.works.where(is_hidden: false).count > 0 && !exhibition.is_hidden
+      = link_to exhibition.exhibition_list, exhibitions_home_index_path(exhibition), :title => (exhibition.group_show ? "group exhibition" : "solo exhibition")
+    - else
+      = exhibition.exhibition_list
+    - if exhibition.has_child?
+      Travelled to:
+  - if exhibition.has_child?
+    .row{:style => 'margin-bottom:10px'}
+      - exhibition.child_exhibitions.each do |child_exhibition|
+        .col-md-11.col-xs-11.exhibition-child-indent
+          - if child_exhibition.works.where(is_hidden: false).count > 0
+            = link_to child_exhibition.exhibition_list(false), exhibitions_home_index_path(child_exhibition), :title => (child_exhibition.group_show ? "group exhibition" : "solo exhibition")
+          - else
+            = child_exhibition.exhibition_list(false)

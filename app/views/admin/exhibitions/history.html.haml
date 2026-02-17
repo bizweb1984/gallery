@@ -1,0 +1,23 @@
+.row
+  .col-lg-12
+    %h1 Exhibition History
+.row
+  .col-lg-12
+    - if @exhibition_changes.present?
+      %ul.list-group
+        - @exhibition_changes.each do |exhibition_change|
+          %li.list-group-item
+            .row
+              .col-lg-3
+                = slashed_date(exhibition_change.created_at)
+              .col-lg-8
+                = raw(exhibition_change.content)
+      .row
+        .col-lg-12
+          .pagination.pagination-sm.non_border
+            = paginate @exhibition_changes
+    - else
+      %h3
+        There's no history for this exhibition
+
+= link_to 'Back', admin_exhibitions_path, :class => "btn btn-danger"

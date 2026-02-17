@@ -1,0 +1,23 @@
+= grid(contacts_grid) do |g|
+  - g.column name: "First Name", attribute: "first_name" do |contact|
+    - contact.first_name
+  - g.column name: "Last Name", attribute: "last_name" do |contact|
+    - contact.last_name
+  - g.column name: "City", attribute: "city", assoc: :address do |contact|
+    - contact.address.city if contact.address
+  - g.column name: "State", attribute: "state", assoc: :address do |contact|
+    - contact.address.state if contact.address
+  - g.column name: "Country", attribute: "country", assoc: :address do |contact|
+    - contact.address.country if contact.address
+  - g.column name: "Company", attribute: "company" do |contact|
+    - contact.company if contact.company
+  - g.column class: "wice-grid-icons-columns" do |contact|
+    - link_to edit_admin_contact_path(contact) do
+      %i.fa.fa-lg{title: "Edit", class: ((can? :manage, Contact) ? "fa-pencil" : "fa-search-plus")}
+  - if can? :manage, Contact
+    - g.column class: "wice-grid-icons-columns" do |contact|
+      - link_to admin_contact_path(contact), method: :delete, data: { confirm: 'Are you sure?' } do
+        %i.fa.fa-trash-o.fa-lg{title: "Delete"}
+    - g.column class: "wice-grid-icons-columns" do |contact|
+      - link_to history_admin_contact_path(contact), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true do
+        %i.fa.fa-history.fa-lg{title: "History"}

@@ -1,0 +1,21 @@
+# == Schema Information
+#
+# Table name: global_settings
+#
+#  id         :integer          not null, primary key
+#  name       :string(255)
+#  title      :string(255)
+#  value      :text
+#  created_at :datetime
+#  updated_at :datetime
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  value: MyText
+
+two:
+  name: MyString
+  value: MyText

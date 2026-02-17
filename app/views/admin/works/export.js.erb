@@ -1,0 +1,14 @@
+$('#export-excel-button').replaceWith('<%=j render partial: 'export_button', locals: { excel_generator: @excel_generator }%>');
+var getButtonA, linkIdA;
+linkIdA = '#processing-button';
+getButtonA = function() {
+  return $.get('/admin/works/export_status', {saved_search_id: $('#saved_search_id').val()}, function(data) {
+    $(linkIdA).replaceWith(data);
+    if (data.includes('disabled')) {
+      return setTimeout(function() {
+        return getButtonA();
+      }, 5000);
+    }
+  });
+};
+getButtonA();

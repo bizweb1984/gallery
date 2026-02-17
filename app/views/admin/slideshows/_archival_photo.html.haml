@@ -1,0 +1,8 @@
+%li{:id => "archival_photo_#{archival_photo.id}"}
+  = image_tag default_image_url(archival_photo, :thumb), :class => "img-responsive"
+  .row
+    .col-md-6.form-group
+      = archival_photo.title
+    - if can? :manage, Slideshow
+      .col-md-6.form-group
+        = radio_button_tag "slideshow[archival_photo_id]", archival_photo.id, false

@@ -1,0 +1,62 @@
+.white-section
+  .container
+    .row.thumb
+      .col-md-6
+        %h3.title
+          %i.fa.fa-lg.fa-file-text
+          Catalogue Raisonné
+    .row
+      .col-sm-5.col-md-4.col-xs-5
+        .thumb.cursor_pointer
+          = image_tag image_pdf_role_path_with_fallback(@work), :class => "img-responsive art_work_view", :"data-src" => popup_home_url(@work, :search_result => session[:search])
+      .col-sm-7.col-md-8.col-xs-7
+        %div
+          %p
+            %b>= @work.title
+            - if @work.circa.present?
+              = ", #{@work.circa}"
+            %br
+            = @work.medium_type_display
+            %br
+            = @work.measurement_in_fraction_in
+            %br
+            = @work.measurement_in_cm
+            %br
+            = @work.cr_number
+            %br
+            = @work.signed
+          %br
+    .row.session
+      .col-md-12
+        %dl.descriptions
+          %dt Collection
+          %dd
+            - if @work.provenances.present?
+              = @work.provenances[0].credit_line
+            - else
+              = @work.current_owner.class.name == "Contact" ? @work.current_owner.try(:full_name) : @work.current_owner.try(:venue_name)
+          %dt Provenance
+          - @work.provenances.each do |provenance|
+            %dd= provenance.credit_line
+          %dt Exhibitions
+          - @exhibitions.each do |exhibition|
+            %dd
+              %span
+                = exhibition.exhibition_list
+              - if exhibition.has_child?
+                Travelled to:
+            - if exhibition.has_child?
+              .row{:style => 'margin-bottom:10px'}
+                - exhibition.child_exhibitions_with_certain_work(@work).each do |child_exhibition|
+                  .col-md-11.col-xs-11.exhibition-child-indent
+                    %span
+                      = child_exhibition.exhibition_list(false)
+          %dt Bibliography
+          - @bibliographies.each do |bibliography|
+            %dd
+              = raw bibliography.verbose_entry_plus(@work)
+          - if @work.note.present? && @work.note.note.present?
+            %dt
+              Note
+              %dd
+                = @work.note.note

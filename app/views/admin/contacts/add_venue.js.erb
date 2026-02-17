@@ -1,0 +1,7 @@
+$('#venues_container').append(
+  '<%=j render partial: "/admin/contacts/venue_item", locals: {contact: @contact, venue: @venue} %>'
+);
+$('#venue_overlay').modal('toggle');
+$('#associated_venue_id').val(null);
+$('#associate_search_venue').val(null);
+$('#venue_counter').text('<%= "Venues (#{@venues_size})" %>')

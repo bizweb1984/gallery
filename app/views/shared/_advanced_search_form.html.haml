@@ -1,0 +1,125 @@
+.modal-header
+  %button.close{"aria-hidden" => "true", "data-dismiss" => "modal"}
+    ×
+  %h4
+    Advanced Search
+.modal-body#advanced_search_form
+  = form_tag url_search, :method => :get do
+    .row
+      .col-md-3.form-group
+        = label_tag 'search[title]', 'Title'
+        = text_field_tag 'search[title]', params[:search].present? ? params[:search][:title] : '', class: "form-control"
+        %span#search_required{style: "color:red;display:none;"} required
+      .col-md-3.form-group
+        = label_tag 'search[cr_number]', 'CR Number'
+        = text_field_tag 'search[cr_number]', params[:search].present? ? params[:search][:cr_number] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[estate]', 'Estate #'
+        = text_field_tag 'search[estate_number]', params[:search].present? ? params[:search][:estate_number] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[location_note]', 'H&W #'
+        = text_field_tag 'search[location_note]', params[:search].present? ? params[:search][:location_note] : '', class: "form-control"
+    .row
+      .col-md-3.form-group
+        = label_tag 'search[mckee_number]', 'McKee #'
+        = text_field_tag 'search[mckee_number]', params[:search].present? ? params[:search][:mckee_number] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[old_cr]', 'Old CR Number'
+        = text_field_tag 'search[old_cr]', params[:search].present? ? params[:search][:old_cr] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[location]', 'Location'
+        = text_field_tag 'search[location]', params[:search].present? ? params[:search][:location] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[date]', 'Date'
+        = text_field_tag 'search[date]', params[:search].present? ? params[:search][:date] : '', class: "form-control"
+    .row
+      .col-md-3.form-group
+        = label_tag 'search[circa_begin]', 'Year Begin'
+        = text_field_tag 'search[circa_begin]', params[:search].present? ? params[:search][:circa_begin] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[circa_end]', 'Year End'
+        = text_field_tag 'search[circa_end]', params[:search].present? ? params[:search][:circa_end] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[media_type]', 'Media Type'
+        = select_tag 'search[media_type]', options_from_collection_for_select(MediaType.all, 'id', 'media_type', params[:search].present? && params[:search][:media_type].present? ? params[:search][:media_type] : ''), :include_blank => true, class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[medium_type]', 'Medium Type'
+        = text_field_tag 'search[medium_type]', (medium_type.present? ? medium_type : ''), class: "form-control"
+    .row
+      .col-md-3.form-group
+        = label_tag 'search[status]', 'Status'
+        = text_field_tag 'search[status]', (status.present? ? status : ''), class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[condition]', 'Condition'
+        = text_field_tag 'search[condition]', params[:search].present? ? params[:search][:condition] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[gift_or_sale]', 'Status Date'
+        = text_field_tag 'search[gift_or_sale]', params[:search].present? ? params[:search][:gift_or_sale] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[framed]', 'framed'
+        = select_tag 'search[framed]', options_for_select([[''],['No frame'],['Old frame'], ['Damaged frame'],['New frame']]), {:class => "form-control"}
+    .row
+      .col-md-3.form-group
+        = label_tag 'search[height_from]', 'Height from'
+        = text_field_tag 'search[height_from]', params[:search].present? ? params[:search][:height_from] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[height_to]', 'Height to'
+        = text_field_tag 'search[height_to]', params[:search].present? ? params[:search][:height_to] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[width_from]', 'Width from'
+        = text_field_tag 'search[width_from]', params[:search].present? ? params[:search][:width_from] : '', class: "form-control"
+      .col-md-3.form-group
+        = label_tag 'search[width_to]', 'Width to'
+        = text_field_tag 'search[width_to]', params[:search].present? ? params[:search][:width_to] : '', class: "form-control"
+    - if params[:controller] == 'admin/saved_searches'
+      .row
+        .col-md-3.form-group
+          = hidden_field_tag 'search[venue_id]', params[:search].present? ? params[:search][:venue_id] : ''
+          = label_tag "search[venue_name]", "Venue name"
+          = text_field_tag 'search[venue_name]', params[:search].present? ? params[:search][:venue_name] : '', class: 'form-control', autocomplete: 'off'
+        .col-md-3.form-group
+          = hidden_field_tag 'search[contact_id]', params[:search].present? ? params[:search][:contact_id] : ''
+          = label_tag "search[contact_name]", "Current Owner"
+          = text_field_tag 'search[contact_name]', params[:search].present? ? params[:search][:contact_name] : '', class: 'form-control', autocomplete: 'off'
+        .col-md-3.form-group
+          = label_tag 'search[search_title]', 'Search Title'
+          = text_field_tag 'search[search_title]', params[:search].present? ? params[:search][:search_title] : '', class: "form-control search-box"
+        .col-md-3.form-group
+          %br
+          = label_tag 'search[save_search]' do
+            = check_box_tag 'search[save_search]', true, params[:search].present? ? true : false
+            Save Search
+    - else
+      .row
+        .col-md-3.form-group
+          = hidden_field_tag 'search[venue_id]', params[:search].present? ? params[:search][:venue_id] : ''
+          = label_tag "search[venue_name]", "Venue name"
+          = text_field_tag 'search[venue_name]', params[:search].present? ? params[:search][:venue_name] : '', class: 'form-control', autocomplete: 'off'
+        .col-md-3.form-group
+          = hidden_field_tag 'search[contact_id]', params[:search].present? ? params[:search][:contact_id] : ''
+          = label_tag "search[contact_name]", "Current Owner"
+          = text_field_tag 'search[contact_name]', params[:search].present? ? params[:search][:contact_name] : '', class: 'form-control', autocomplete: 'off'
+    .row
+      .col-md-6
+        %a.btn.btn-danger{"data-dismiss" => "modal", href: "#"}
+          Close
+      .col-md-6.text-right
+        = submit_tag "Search", class: 'btn btn-primary search'
+:javascript
+  $("#advanced_search_form .btn.btn-primary.search").bind("click", function (event) {
+    event.preventDefault();
+    var chkState = $("#search_save_search").is(':checked'),
+        title = '';
+
+    if(chkState) {
+      title = $("#advanced_search_form .search-box").val();
+      if(title=='') {
+        // $("#search_required").css("display","inherit");
+        alert("please input the value in search title field for saving search result.")
+      } else {
+        $("#advanced_search_form").find('form').submit();
+      }
+    } else {
+      $("#advanced_search_form").find('form').submit();
+    }
+  })

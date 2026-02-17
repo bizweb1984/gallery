@@ -1,0 +1,19 @@
+<% if @success %>
+  $('#new_bibliography')[0].reset();
+  $('#bibliography_overlay').modal("hide");
+  $('#bibliography_form').html('');
+  $('.flash_notification').append("<div class='alert alert-info'><button class='close' data-dismiss='alert'>×</button>Bibliography was successfully created.</div>");
+  setTimeout(function() {location.reload()}, 5000)
+  if ($('#bibliography_list')) {
+    $('#bibliography_list .container-striped').append('<%= j(render partial: '/admin/works/bibliography_item', locals: { bibliography: @bibliography }) %>')
+    var string_number = $('#bibliography_toggle_number').text();
+    var string_array = string_number.match( /\d+/);
+    if (string_array.length) {
+      var new_number = parseInt(string_array[0]);
+      var new_text = "Bibliography (" + (new_number + 1) + ")";
+      $('#bibliography_toggle_number').text(new_text);
+    }
+  }
+<% else %>
+  $('#bibliography_overlay .modal-header').append("<div class='alert alert-danger fade in'><button class='close' data-dismiss='alert'>×</button><%= @bibliography.errors.full_messages.to_sentence %></div>");
+<% end %>

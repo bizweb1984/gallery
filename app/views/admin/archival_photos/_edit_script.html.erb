@@ -1,0 +1,13 @@
+<script type='text/javascript'>
+  $('#included_works').sortable({
+    update: function(){
+          $.ajax({
+              type: 'post',
+              data: $('#included_works').sortable('serialize'),
+              dataType: 'script',
+              url: "<%= admin_archival_photo_sort_works_path(@archival_photo) %>"
+          });
+        }
+  });
+
+</script>

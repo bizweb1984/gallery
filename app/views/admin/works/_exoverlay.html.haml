@@ -1,0 +1,43 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Exhibition View
+.modal-body
+  .row
+    .col-md-7
+      .row
+        .col-md-12
+          %h5
+            Exhibition Title
+      .row
+        .col-md-12
+          %h4
+            Group Show
+      .row
+        .col-md-12
+          %h5
+            Venue
+      .row
+        .col-md-12
+          %h4
+            McKee Gallery
+      .row
+        .col-md-9
+          %h7
+            Exhibition Images
+        .col-md-3
+          %h7
+            Works In Show
+    .col-md-5
+      .row
+        .col-md-12
+          %h5
+            Exhibition Cover
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close
+    .col-md-6.text-right
+      %a.btn.btn-primary{:href => "#", :"data-dismiss" => "modal"}
+        Save

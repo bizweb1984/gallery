@@ -1,0 +1,17 @@
+# == Schema Information
+#
+# Table name: media_types
+#
+#  id         :integer          not null, primary key
+#  media_type :string(255)
+#  created_at :datetime
+#  updated_at :datetime
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  media_type: MyString
+
+two:
+  media_type: MyString

@@ -1,0 +1,27 @@
+%li
+  .row
+    .col-md-6.text-right
+      .image-overlay.img-holder
+        = image_tag default_work_image_url(work_thumbnail, :thumb), :class => "img-thumbnail"
+        .action-icons
+          = link_to edit_admin_work_path(work_thumbnail) do
+            %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, Work) ? "fa-pencil" : "fa-search-plus")}
+          - if can? :manage, Work
+            = link_to admin_work_path(work_thumbnail), :method => :delete, :data => { :confirm => 'Are you sure?' } do
+              %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+            = link_to history_admin_work_path(work_thumbnail), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true do
+              %i.fa.fa-history.fa-lg{:title => "History"}
+            = link_to '#', :"data-id" => work_thumbnail.id, :class => 'suggest_correction' do
+              %i.fa.fa-comment.fa-lg{:title => "Suggest a correction"}
+    .col-md-6
+      = work_thumbnail.cr_number
+      %br
+      = truncate(work_thumbnail.title, length: 32, separator: ' ')
+      %br
+      = work_thumbnail.circa
+      - if work_thumbnail.medium_type.present?
+        %br
+        = work_thumbnail.medium_type.medium_type
+      %br
+      %div.size_tooltip{:"data-toggle" => "tooltip", :"data-placement" => "top", :title => work_thumbnail.measurement_in_cm}
+        = work_thumbnail.measurement_in_fraction_in

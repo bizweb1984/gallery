@@ -1,0 +1,15 @@
+<% if @success %>
+  if(typeof($("#edit_caption").data('modal')) !== 'undefined' && $("#edit_caption").data('modal').isShown) {
+    $('.edit_slideshow')[0].reset();
+    $('#edit_caption').modal("hide");
+    $("#edit_caption_" + <%= @slideshow.id%>).text("<%= @slideshow.caption %>");
+  }
+  else {
+    if($('.alert-info', '.flash_notification').length > 0) {
+      $('.flash_notification').show().fadeOut(4000);
+    }
+    else {
+      $('.flash_notification').append("<div class='alert alert-info'><button class='close' data-dismiss='alert'>×</button>Delay and transition time was successfully updated.</div>").show().fadeOut(4000);
+    }  
+  }
+<% end %>

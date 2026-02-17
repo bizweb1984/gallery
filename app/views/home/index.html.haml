@@ -1,0 +1,74 @@
+﻿.white-section
+  .container
+    .row
+      .col-md-9.col-md-push-3
+        .row
+          .col-md-12.swiper-container.home-swiper
+            .swiper-wrapper
+              - @slideshows.each do |slideshow|
+                .swiper-slide
+                  .home-slideshow-container
+                    = image_tag default_work_image_url(slideshow.sourceable, :slideshow),
+                      class: "img-responsive"
+                    %p
+                      = slideshow.caption
+          %ul.list-inline.text-right.home_carousel-controls
+            %li
+              .slideshow-recordset
+            %li
+              %a
+                = image_tag("works_pres/works_pres_2.png", :class => "img-rounded img-responsive button-prev")
+            %li
+              %a
+                = image_tag("works_pres/works_pres_3.png", :class => "img-rounded img-responsive button-next")
+            %li
+              %a
+                = image_tag("slider_btn-pause.png", :class => "img-rounded img-responsive button-pause")
+      .col-md-3.col-md-pull-9.introduction
+        %h2.title= @home_introduction.title
+        .description
+          = @home_introduction.content.html_safe
+
+.gray-section
+  .container
+    .row
+      .col-md-3
+        %h2.title
+          = @home_catalogue_raisonne.title
+          %br>/
+          (Paintings)
+        .description
+          = truncate(@home_catalogue_raisonne.content.html_safe, :length => 250, :separator => " ", :omission => "", escape: false)
+          = link_to "► Read More", "#home_catalogue_raisonne", :class => "more inline" if @home_catalogue_raisonne.content.html_safe.length > 250
+      .col-md-9
+        %h2.title= @home_life.title
+        .description{style: "text-align: left !important"}
+          = @home_life.content.html_safe
+    .row
+      .col-md-3.thumb
+        %h2.title= @home_current.title
+        .description
+          = raw truncate(@home_current.content.html_safe, :length => 150, :separator => " ", :omission => "", escape: false)
+          = link_to "► Read More", "#home_current", :class => "more inline" if @home_current.content.html_safe.length > 150
+      .col-md-9.thumb
+        %h2.title Timeline
+        .description.hometimeline_bg
+          #timeline-scroll.timeline-scroll
+            - @timelines.each do |timeline|
+              .timeline_item
+                .timeline_header
+                  %h6= timeline.sourceable.circa_begin
+                .timeline_content
+                  = image_tag default_work_image_url(timeline.sourceable, :thumb), :class => "img-responsive"
+                  .caption
+                    %p
+                      %b= timeline.caption
+                      %br
+                      dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod
+.hidden
+  #home_catalogue_raisonne.cbox-read-more
+    = @home_catalogue_raisonne.content.html_safe
+  #home_current.cbox-read-more
+    = @home_current.content.html_safe
+= content_for :scripts do
+  = render :partial => 'index_script'

@@ -1,0 +1,25 @@
+- associated_name = associated.class.name.titleize
+.modal-header
+  .row
+    .col-md-12.form-group
+      %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+        ×
+  .row
+    .col-md-4
+      %h4
+        = "Add Works to #{associated_name}"
+    = form_tag search_path_name, :method => "get", :id => "search_work_form" do
+      = hidden_field_tag "temp_work_ids[]", nil, :class => "temp_work_ids" if params[:action] == "new"
+      .col-md-5.form-group
+        = text_field_tag "search_work", "", :class => "form-control search_work", :placeholder => 'search'
+      .col-md-3.form-group
+        = select_tag 'work_filter', options_for_select([ ["Title", "title"], ["CR #", "cr_number"] ]), :class => "form-control"
+.modal-body
+  - input_name = associated.class.name.underscore + "[work_ids][]"
+  = form_for associated, :url => add_path_name, :html => {:method => :post, :remote => true, :id => "selected_works"} do |f|
+    = hidden_field_tag input_name
+    .row
+      .col-lg-12.form-group.text-right
+        = f.submit "Add Selected Works to #{associated_name}", :class => "btn btn-primary"
+    %ul#works_list.list-thumbnail-works-overlay
+      = render :partial => 'admin/works/work', :collection => works, :locals => {:associated => associated, :cbt_name => input_name}

@@ -1,0 +1,5 @@
+$("#saved-search-list").on("ajax:success", "div a.remove_saved_search", function(event, data, status, xhr) {
+  $(event.target).parents('.saved_search').fadeOut("slow", function() {
+    $(this).remove();
+  });
+});

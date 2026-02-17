@@ -1,0 +1,3 @@
+$("#edit_venue_overlay").html("<%= j(render :partial => 'edit_overlay', :locals => {:venue => @venue, :original_venues => @original_venues, contact_build: @contact_build}) %>");
+$("#edit_venue_overlay").modal("show");
+$('.edit_venue').validate();

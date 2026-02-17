@@ -1,0 +1,102 @@
+<script type="text/javascript">
+  $('body').on('click', '.delete_contact_link', function() {
+    var contactId = $(this).attr('data-objectid');
+    var venueId = $(this).attr('data-venueid');
+    deleteContact(contactId, venueId);
+    return false;
+  });
+
+  $(document).on('change', '#contact_honorific, #contact_first_name, #contact_last_name, #contact_title, #contact_company, #contact_phone, #contact_fax, #contact_website, #contact_email', function() {
+    emptyAutocomplete()
+    $('#search_contact').prop('disabled', true);
+  });
+
+  $('#contact_overlay').on('hidden', function() {
+    emptyRegular();
+    emptyAutocomplete();
+    $('#search_contact').prop('disabled', false);
+    $('#contact_honorific').prop('disabled', false);
+    $('#contact_first_name').prop('disabled', false);
+    $('#contact_last_name').prop('disabled', false);
+    $('#contact_title').prop('disabled', false);
+    $('#contact_company').prop('disabled', false);
+    $('#contact_phone').prop('disabled', false);
+    $('#contact_fax').prop('disabled', false);
+    $('#contact_website').prop('disabled', false);
+    $('#contact_email').prop('disabled', false);
+  });
+
+  function deleteContact(contactId, venueId) {
+    var sureDelete = confirm("Do you want to delete this contact?");
+    var deleteURL = "/admin/contacts/".concat(contactId).concat('/destroy_from_venue');
+    if (sureDelete) {
+      $.ajax({
+        type: 'DELETE',
+        dataType: 'script',
+        url: deleteURL,
+        data: {
+          id: contactId,
+          venue_id: venueId
+        }
+      });
+    }
+  };
+
+  function typeahead_with_updater(selector1, selector2) {
+    var myTypeAhead = $(selector1).typeahead({
+      remote: "<%= search_admin_contacts_path %>/?term=%QUERY",
+      limit: 15
+    });
+
+    myTypeAhead.on("typeahead:selected", function(evt, data) {
+      $(selector2).val(data.id);
+      emptyRegular();
+      $('#contact_honorific').prop('disabled', true);
+      $('#contact_first_name').prop('disabled', true);
+      $('#contact_last_name').prop('disabled', true);
+      $('#contact_title').prop('disabled', true);
+      $('#contact_company').prop('disabled', true);
+      $('#contact_phone').prop('disabled', true);
+      $('#contact_fax').prop('disabled', true);
+      $('#contact_website').prop('disabled', true);
+      $('#contact_email').prop('disabled', true);
+    });
+  };
+
+  function emptyRegular() {
+    $('#contact_honorific').val(null);
+    $('#contact_first_name').val(null);
+    $('#contact_last_name').val(null);
+    $('#contact_title').val(null);
+    $('#contact_company').val(null);
+    $('#contact_phone').val(null);
+    $('#contact_fax').val(null);
+    $('#contact_website').val(null);
+    $('#contact_email').val(null);
+  };
+
+  function emptyAutocomplete() {
+    $('#contact_id').val(null);
+    $('#search_contact').val(null);
+  };
+
+  typeahead_with_updater('#search_contact', '#contact_id');
+
+  var tainted = false;
+  $(document).ready(function() {
+    $(document).on('change', 'input', function() {
+      tainted = true;
+    });
+    $('#edit_venue').on('submit', function() {
+      tainted = false;
+    });
+  });
+//  window.onbeforeunload = function(e) {
+//    if (tainted) {
+//      var returnText = "You have not saved your changes. Are you sure you want to leave this page?";
+//      alert(returnText);
+//      (e || window.event).returnValue = returnText;
+//      return returnText;
+//    }
+//  };
+</script>

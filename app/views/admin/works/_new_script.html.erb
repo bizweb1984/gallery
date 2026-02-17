@@ -1,0 +1,46 @@
+<script type='text/javascript'>
+  var tainted = false;
+  $("#work_button").click(function(event) {
+    if($("#new_work").length > 0) {
+      $("#new_work").submit();
+    }
+    if($("#edit_work").length > 0) {
+      $("#edit_work").submit();
+    }
+  });
+
+  var toggle_hidden = function() {
+    var isHidden = $('#work_is_hidden').val();
+    if (isHidden === "true") {
+      $('#work_is_hidden').val("false");
+      $('#hide_work').text("Hide");
+    } else {
+      $('#work_is_hidden').val("true");
+      $('#hide_work').text("Show");
+    }
+  }
+
+  $('#new_work').find('input').keypress(function(e){
+    if ( e.which == 13 && event.target.tagName != 'TEXTAREA' ) // Enter key = keycode 13
+      {
+          $(this).next().focus();  //Use whatever selector necessary to focus the 'next' input
+          return false;
+      }
+  });
+  $(document).ready(function() {
+    $('input').change(function() {
+      tainted = true;
+    });
+    $('#new_work').on('submit', function() {
+      tainted = false;
+    });
+  });
+//  window.addEventListener("beforeunload", function(e) {
+//    if (tainted) {
+//      var returnText = "You have not saved your changes. Are you sure you want to leave this page?";
+//      alert(returnText);
+//      (e || window.event).returnValue = returnText;
+//      return returnText;
+//    }
+//  });
+</script>

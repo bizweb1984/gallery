@@ -1,0 +1,18 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Note
+.modal-body
+  = form_for associated_work, :url => url_path, :html => {:method => :put, :remote => true} do |f|
+    = f.fields_for :note do |note|
+      .row
+        .col-md-12.form-group
+          = note.label :note
+          = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Bibliography) || (can? :manage, Exhibition) ? false : true)
+      .row
+        .col-md-6
+          %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+            Close
+        .col-md-6.text-right
+          = f.submit :value => "Save", :class => 'btn btn-primary'

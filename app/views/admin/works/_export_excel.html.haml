@@ -1,0 +1,20 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Export Excel
+.modal-body
+  = form_tag export_admin_works_url, method: :get, remote: true do
+    = hidden_field_tag 'saved_search_id', excel_generator.saved_search_id
+    .row
+      - Work.columns.each do |column|
+        .col-md-6.form-group
+          = label_tag "columns[#{column.name}]" do
+            = check_box_tag "columns[#{column.name}]", true, excel_generator.processed_columns.include?(column.name)
+            = column.name
+    .row
+      .col-md-6
+        %a.btn.btn-danger{href: '#', :"data-dismiss" => "modal"}
+          Close
+      .col-md-6.text-right
+        = render partial: 'export_button', locals: {excel_generator: excel_generator}

@@ -1,0 +1,44 @@
+.row
+  .col-md-12.form-group
+    = f.label :title, "Name"
+    = f.text_field :title, :class => "form-control", :required => true, :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.label :subject, "Subject Matter / Location"
+    = f.text_area :subject, :class => "form-control", :rows => '3', :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.label :location, "Storage Location"
+    = f.text_field :location, :class => "form-control", disabled: ((can? :manage, ArchivalPhoto) ? false : true)
+.row
+  .col-md-4.form-group
+    = f.label :date_taken, "Year Taken"
+    = f.text_field :date_taken, :class => "form-control cds-year", :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+  .col-md-8.form-group
+    = f.label :storage_location, "Location"
+    = f.text_field :storage_location, :class => "form-control", :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+.row
+  .col-md-4.form-group
+    = f.label :negative_id
+    = f.text_field :negative_id, :class => "form-control", :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+  .col-md-6.form-group
+    = f.hidden_field :contact_id
+    = label_tag "search_contact", "Photo Credit"
+    = text_field_tag 'search_contact', @archival_photo.contact.nil? ? "" : @archival_photo.contact.name_only, :class => "form-control search_contact", :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+  .form-group
+    %br
+    %span.button-inline
+      = link_to "New", "#", :"data-toggle" => "modal", :"data-target" => "#contact_overlay", :class => "btn btn-primary", :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+.row
+  .col-md-12.form-group
+    = f.label :permission_for_use do
+      = f.check_box :permission_for_use, :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+      Permission for use
+.row
+  .col-md-12.form-group
+    = f.fields_for :note do |note|
+      = note.label :note
+      = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+.row
+  .col-md-4.form-group
+    = f.submit :value => "Save Changes", :class => "btn btn-primary", :disabled => ((can? :manage, ArchivalPhoto) ? false : true)

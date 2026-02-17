@@ -1,0 +1,12 @@
+%meta{charset: "utf-8"}/
+%meta{content: "IE=edge", "http-equiv" => "X-UA-Compatible"}/
+%meta{content: "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no", name: "viewport"}/
+%title= content_for?(:title) ? yield(:title) : @header_title
+%meta{content: @meta_desc, name: "description"}
+
+<!-- Open Graph data -->
+%meta{content: @og_title, property: "og:title"}
+%meta{content: @og_type, property: "og:type"}
+%meta{content: @og_url, property: "og:url"}
+%meta{content: @og_image, property: "og:image"}
+%meta{content: @og_desc, property: "og:description"}

@@ -1,0 +1,31 @@
+- if saved_search_type ==  "work_recordsets"
+  - works.each do |work|
+    %tr
+      %td= work.cr_number
+      %td= work.title
+      %td= work.circa
+      %td.grid-icons-columns{ style: 'text-align:center' }
+        = link_to '#', class: 'save_recordset_delete', data: { confirm: 'Are you sure?' } do
+          %i.fa.fa-trash-o.fa-lg{ title: "Delete" }
+      = hidden_field_tag 'search[ids][]', work.id
+- if saved_search_type ==  "exhibition_recordsets"
+  - exhibitions.each do |exhibition|
+    %tr
+      %td= exhibition.exhibition_title
+      %td= exhibition.exhibition_date_string
+      %td= exhibition.venue.venue_name
+      %td.grid-icons-columns{ style: 'text-align:center' }
+        = link_to '#', class: 'save_recordset_delete', data: { confirm: 'Are you sure?' } do
+          %i.fa.fa-trash-o.fa-lg{ title: "Delete" }
+      = hidden_field_tag 'search[ids][]', exhibition.id
+- if saved_search_type ==  "bibliography_recordsets"
+  - bibliographies.each do |bibliography|
+    %tr
+      %td= bibliography.bibliography
+      %td= bibliography.verbose_entry
+      %td= bibliography.sort_date
+      %td.grid-icons-columns{ style: 'text-align:center' }
+        = link_to '#', class: 'save_recordset_delete', data: { confirm: 'Are you sure?' } do
+          %i.fa.fa-trash-o.fa-lg{ title: "Delete" }
+      = hidden_field_tag 'search[ids][]', bibliography.id
+

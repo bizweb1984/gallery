@@ -1,0 +1,26 @@
+= grid(bibliographies_grid) do |g|
+  - g.column :name => "all" do |bibliography|
+    - check_box_tag "ids[]", bibliography.id, false
+  - g.column :name => "Bibliography", :attribute => "bibliography" do |bibliography|
+    - bibliography.bibliography
+  - g.column :name => "Author", :assoc => :author, :attribute => "first_name" do |bibliography| # joined table
+    - bibliography.author.name_only if bibliography.author.present?
+  - g.column :name => 'Venue', :assoc => :venue, :attribute => 'venue_name' do |bibliography| # joined table
+    - bibliography.venue.venue_name if bibliography.venue.present?
+  - g.column :name => "Verbose Entry", :attribute => "verbose_entry", :class => "verbose-entry" do |bibliography|
+    - raw bibliography.verbose_entry
+  - g.column :name => "Notes", :assoc => :note, :attribute => "note" do |bibliography| # joined table
+    - bibliography.note.note if bibliography.note.present?
+  - g.column :name => "Sort Date", :attribute => "sort_date", :filter_type => :bootstrap_datepicker do |bibliography|
+    - if bibliography.sort_date.present?
+      - raw bibliography.sort_date.to_formatted_s(:date_only_slashed)
+  - g.column :class => "wice-grid-icons-columns" do |bibliography|
+    - link_to edit_admin_bibliography_path(bibliography) do
+      %i.fa.fa-lg{:title => "Edit", :class => ((can? :manage, Bibliography) ? "fa-pencil" : "fa-search-plus")}
+  - if can? :manage, Bibliography
+    - g.column :class => "wice-grid-icons-columns" do |bibliography|
+      - link_to admin_bibliography_path(bibliography), :method => :delete, :data => { :confirm => 'Are you sure?' } do
+        %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+    - g.column :class => "wice-grid-icons-columns" do |bibliography|
+      - link_to history_admin_bibliography_path(bibliography), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true do
+        %i.fa.fa-history.fa-lg{:title => "History"}

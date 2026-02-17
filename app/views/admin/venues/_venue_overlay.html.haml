@@ -1,0 +1,15 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Add new venue
+.modal-body
+  = form_for venue, url: admin_venues_url, html: {method: :post, remote: true} do |f|
+    = render partial: "admin/venues/form", locals: {f: f, original_venues: original_venues, contact: contact}
+    .row
+      .col-md-6
+        %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+          Close
+
+    -if defined?(original_page)
+      = hidden_field_tag :original_page, true

@@ -1,0 +1,14 @@
+.row.form-group
+  .col-md-12
+    .row
+      .col-md-10#page_desc.text-right
+        = "Page #{archival_photos.current_page} of #{archival_photos.total_pages}"
+      .col-md-2
+        = form_tag admin_archival_photos_path, method: :get, id: 'limit_form', remote: true do
+          = select_tag :limit, options_for_select([12, 24, 48], selected: params[:limit] || 24), class: 'form-control'
+.row
+  %ul#thumbnail_archival_photos
+    = render :partial => "archival_photo_thumbnail", :collection => archival_photos
+.row
+  .col-md-12.text-center#thumb_archival_photos_pagination
+    = paginate archival_photos, :remote => true

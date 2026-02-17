@@ -1,0 +1,222 @@
+<script type='text/javascript'>
+  $('.suggest_correction').click(function() {
+    work_id = $(this).data('id');
+    $('#work_suggestion_work_id').val(work_id);
+    $('#suggestwork').modal('toggle');
+    return false;
+  });
+  $('.size_tooltip').tooltip();
+
+  var searchAsync = function(event) {
+    var query = {};
+    var is_filled = false;
+
+    // check previous URL and get params order if any
+    query_tring = window.location.search.substring(1);
+    queries = query_tring.split("&");
+
+    for(i=0; i<queries.length; i++) {
+        temp = queries[i].split('=');
+        if(temp[0] == "order" || temp[0] == "direction") {
+          query[temp[0]] = temp[1];
+        }
+    }
+
+    query["q"] = {};
+    $("input, select", "#filter_works_table, #search_work_form").each(function(index, el) {
+      if($(this).val() != "" || $(this).is("select")){
+        if($(this).attr("id") == "order_works_admin") {
+          query[$(this).attr("name")] = $(this).val();
+          delete query["direction"];
+        }
+        else {
+          query["q"][$(this).attr("name")] = $(this).val();
+        }
+        is_filled = true;
+      }
+    });
+    event.preventDefault();
+    var type = query["q"]["per"];
+    if(is_filled == true) {
+      var params = $.param(query);
+      window.location.href = "/admin/works?" + params;
+    }
+  };
+
+  $("input, select", "#filter_works_table, #search_work_form").keypress(function(event) {
+    if (event.which == 13) {
+      searchAsync(event);
+    }
+  });
+
+  $("#filter_year").inputmask("9999[-9999]");
+  $("#create_pdf_select").change(function() {
+    if ($(this).val() === "save_search") {
+      $("input:checkbox:checked").each(function(){
+        $('<input>').attr({
+          type: 'hidden',
+          id: 'search_ids_',
+          name: 'search[ids][]',
+          value: $(this).val()
+        }).appendTo('#save_search_selected_works form');
+      });
+
+      $('#save_search_selected_works').modal("show");
+    } else if ($(this).val() === "raisonne_view") {
+      $(this).closest("form").submit();
+    }
+  });
+  $("#check_all").click(function() {
+    if ($('input:checkbox').first().prop('checked')) {
+      $('input:checkbox').prop('checked', false);
+    } else {
+      $('input:checkbox').prop('checked', true);
+    }
+  });
+
+  var md = new MobileDetect(window.navigator.userAgent);
+  if(md.mobile()) {
+    $("button.save-set").removeClass('save-set');
+  }
+
+  $(".save-set").click(function() {
+    $('#save_recordset h4').text('Save Recordset');
+    $('#search_set_title').val('').prop( "disabled", false );
+    $('#search_set_id').remove();
+
+    if ($("input:checkbox:checked").length > 0) {
+      $('#save_recordset tbody').empty();
+      $("input:checkbox:checked").each(function(){
+        $('<tr></tr>').html(
+          '<td>' + $(this).parents('tr').children().eq(2).text() + '</td>' +
+          '<td>' + $(this).parents('tr').children().eq(1).text() + '</td>' +
+          '<td>' + $(this).parents('tr').children().eq(3).text() + '</td>' +
+          '<td class="grid-icons-columns" style="text-align:center"><a class="save_recordset_delete" data-confirm="Are you sure?" href="#" rel="nofollow"><i class="fa fa-trash-o fa-lg" title="Delete"></i></a></td>'
+        ).append($('<input>').attr({
+          type: 'hidden',
+          id: 'search_ids_',
+          name: 'search[ids][]',
+          value: $(this).val()
+        })).appendTo('#save_recordset tbody');
+      });
+    } else {
+      $('#save_recordset tbody').html("<tr><td colspan=4 class='text-center'>Please select at least one record from list to add recordset</td></tr>");
+    }
+
+    $('#save_recordset').modal("show");
+    return false;
+  });
+
+  $(".append-set").click(function() {
+    $('#save_recordset').find('#search_set_title').val($(this).attr('data-set-title')).prop( "disabled", true );
+    $('#save_recordset h4').text('Append to Recordset');
+
+    $('<input>').attr({
+        type: 'hidden',
+        id: 'search_set_id',
+        name: 'search[set_id]',
+        value: $(this).attr('data-set-id')
+    }).appendTo('#save_recordset form');
+
+    if ($("input:checkbox:checked").length > 0) {
+      $('#save_recordset tbody').empty();
+      $("input:checkbox:checked").each(function(){
+        $('<tr></tr>').html(
+          '<td>' + $(this).parents('tr').children().eq(2).text() + '</td>' +
+          '<td>' + $(this).parents('tr').children().eq(1).text() + '</td>' +
+          '<td>' + $(this).parents('tr').children().eq(3).text() + '</td>' +
+          '<td class="grid-icons-columns" style="text-align:center"><a class="save_recordset_delete" data-confirm="Are you sure?" href="#" rel="nofollow"><i class="fa fa-trash-o fa-lg" title="Delete"></i></a></td>'
+        ).append($('<input>').attr({
+          type: 'hidden',
+          id: 'search_ids_',
+          name: 'search[ids][]',
+          value: $(this).val()
+        })).appendTo('#save_recordset tbody');
+      });
+    } else {
+      $('#save_recordset tbody').html("<tr><td colspan=4 class='text-center'>Please select at least one record from list to append</td></tr>");
+    }
+
+    // $("input:checkbox:checked").each(function(){
+    //   $('<input>').attr({
+    //     type: 'hidden',
+    //     id: 'search_ids_',
+    //     name: 'search[ids][]',
+    //     value: $(this).val()
+    //   }).appendTo('#save_recordset form');
+    // });
+
+    $('#save_recordset').modal("show");
+    // $('#save_recordset form').submit();
+    return false;
+  });
+
+  $('#save_recordset form').submit(function() {
+    if ($('#search_ids_').length == 0) {
+      alert('Need at least one record to save recordset');
+
+      return false;
+    }
+  });
+
+  $(document).on("click", ".save_recordset_delete", function(event) {
+    $(this).parents('tr').remove();
+    if ($('#save_recordset tbody').children().length == 0) { $('#save_recordset tbody').html("<tr><td colspan=4 class='text-center'>Please left at least one record to save</td></tr>"); }
+
+    return false;
+  });
+
+  $(document).on("change", "#order_works_admin, #per_works_admin, #media_works_admin, #medium_works_admin", function(event) {
+    var value = $(this).val();
+    if(value == "all") {
+      var result = confirm("Would you like to see ALL 3000+?");
+      if (result == false) {
+        $(this).val("20")
+      }
+    }
+    searchAsync(event);
+  });
+
+//  $("#per_works_admin").on("click", function(event) {
+//
+//    searchAsync(event);
+//  });
+
+  $(document).on('click', '.export_link', function() {
+    $.get('/admin/works/export_page', {saved_search_id: $(this).data('id')}, function(data) {
+      $('#export_excel').html(data);
+    });
+    $('#export_excel').modal('toggle');
+    return false;
+  });
+
+  $(function() {
+    var checkProcessDownload, getButton, linkId;
+    linkId = '#processing-button';
+    getButton = function() {
+      return $.get('/admin/works/export_status', {saved_search_id: $('#saved_search_id').val()}, function(data) {
+        $(linkId).replaceWith(data);
+        if (data.includes('disabled')) {
+          return setTimeout(function() {
+            return getButton();
+          }, 5000);
+        }
+      });
+    };
+    checkProcessDownload = function() {
+      if ($(linkId).data('download')) {
+        return setTimeout(function() {
+          return getButton();
+        }, 5000);
+      }
+    };
+    if (linkId) {
+      $(document).on('click', linkId, function() {
+        return checkProcessDownload();
+      });
+      if ($(linkId).attr('disabled')) {
+        return getButton();
+      }
+    }
+  });
+</script>

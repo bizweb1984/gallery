@@ -1,0 +1,7 @@
+- slideshows.each do |slideshow|
+  %div
+    .works_slideshow_container
+      = link_to "#" do
+        = image_tag default_work_image_url(slideshow.sourceable, :slideshow), :class => "img-responsive"
+      .caption.works_slideshow_container_caption
+        %p= slideshow.caption

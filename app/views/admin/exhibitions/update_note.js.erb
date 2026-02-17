@@ -1,0 +1,4 @@
+<% if @success %>
+  $("#note_overlay").modal("hide");
+  $("#associated_work_note_" + <%= @exhibition_work.id%>).text("<%= @exhibition_work.note.note %>");
+<% end %>

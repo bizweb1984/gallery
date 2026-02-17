@@ -1,0 +1,21 @@
+# == Schema Information
+#
+# Table name: exhibition_works
+#
+#  id            :integer          not null, primary key
+#  exhibition_id :integer
+#  work_id       :integer
+#  created_at    :datetime
+#  updated_at    :datetime
+#  position      :integer
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  exhibition_id: 1
+  work_id: 1
+
+two:
+  exhibition_id: 1
+  work_id: 1

@@ -1,0 +1,3 @@
+$("#edit_caption").html("<%= j(render :partial => 'edit_overlay', :locals => {:slideshow => @slideshow}) %>");
+$("#edit_caption").modal("show");
+$('.edit_slideshow').validate();

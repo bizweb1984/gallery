@@ -1,0 +1,16 @@
+<% if @success %>
+  <% if params[:action] == "add_selected_works" %>
+    $("#add_works_overlay").modal("hide");
+    $("#works_list").html("");
+  <% else %>
+    $("#works_list").html("");
+  <% end %>
+  $("#search_work_form")[0].reset();
+  <% if @associated_object.class.name == "Bibliography" %>
+    $("#included_works_bibliography").html("<%= j render :partial => 'shared/work', :collection => @associated_works, :locals => {:cbt_name => @associated_object.class.name.underscore + '[work_ids][]', :parent => @associated_object, :parent_works => @associated_object.bibliography_works} %>")
+  <% elsif @associated_object.class.name == "Exhibition" %>
+    $("#included_works_exhibition").html("<%= j render :partial => 'shared/work', :collection => @associated_works, :locals => {:cbt_name => @associated_object.class.name.underscore + '[work_ids][]', :parent => @associated_object, :parent_works => @associated_object.exhibition_works} %>")
+  <% else %>
+    $("#included_works").html("<%= j render :partial => 'admin/works/work', :collection => @associated_works, :locals => {:remove => true, :cbt_name => @associated_object.class.name.underscore + '[work_ids][]'} %>")
+  <% end %>
+<% end %>

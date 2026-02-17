@@ -1,0 +1,37 @@
+.modal-header
+  %button.close{"aria-hidden" => "true", "data-dismiss" => "modal"}
+    ×
+  .row
+    .col-md-6
+      %h4
+        Arrange Installation Photos
+    .col-md-6.text-right
+      = button_tag "unlock all", :type => "button", :class => "btn btn-primary", :id => "unlock_button"
+.modal-body#arrange_photos_form
+  .row
+    #modal_images.list-inline
+      - installation_photos.each_with_index do |photo, idx|
+        - unless photo.new_record?
+          = content_tag_for :div, photo, class: "col-xs-4 col-sm-4 col-md-3"  do
+            .image-overlay.img-holder
+              - if (can? :manage, Exhibition) || (can? :edit_photo, Exhibition)
+                = link_to delete_photo_admin_exhibition_url(exhibition.id, :photo_id => photo.id), :method => :delete, :data => {:confirm => "Are you sure you want to delete this photo?"}, :class => 'image-delete right' do
+                  %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+                = link_to lock_photo_admin_exhibition_url(exhibition.id, :photo_id => photo.id), :class => 'image-lock' do
+                  - if photo.is_viewable?
+                    %i.fa.fa-unlock.fa-lg{:title => "Unlocked"}
+                  - else
+                    %i.fa.fa-lock.fa-lg{:title => "Locked"}
+              = link_to photo.photo_url, :target => "_blank" do
+                = image_tag photo.photo_url(:thumb)
+  .row
+    .col-md-6
+      %a.btn.btn-danger{"data-dismiss" => "modal", href: "#"}
+        Close
+    .col-md-6.text-right
+      = button_tag "Save", :type => "button", :class => "btn btn-primary", :id => "arrange_photo_button"
+
+  :javascript
+    $('#arrange_photo_button').bind('click', function () {
+      window.location.reload();
+    })

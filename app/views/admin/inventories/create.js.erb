@@ -1,0 +1,22 @@
+<% if @success %>
+  if($("#persistant").is(":checked")) {
+    $("input, textarea", "#new_inventory").not(".persistant, :submit, #inventory_inventoriable_id, #search_work").val("");
+  }
+  else {
+    $("input, textarea", "#new_inventory").not(":submit, #inventory_inventoriable_id, #search_work").val("");
+  }
+  $("#inventory_history").html("<%= j(render :partial => 'inventory_history', :collection => @inventory_history) %>");
+  <% if @last_inventory.inventory_timestamp %>
+    $("#inventory_inventory_date").val("<%= @last_inventory.inventory_timestamp.strftime('%m-%d-%Y') %>");
+    $("#inventory_inventory_time").val("<%= @last_inventory.inventory_timestamp.strftime('%l:%M %p') %>");
+  <% end %>
+  $("#undo-inventory").removeAttr("disabled");
+<% else %>
+  if($('.alert-info', '.flash_notification').length > 0) {
+    $('.flash_notification').show().fadeOut(4000);
+  }
+  else {
+    $('.flash_notification').append("<div class='alert alert-info'><button class='close' data-dismiss='alert'>×</button><%= @errors %></div>").show().fadeOut(4000);
+  }
+<% end %>
+$("#search_work").focus().select();

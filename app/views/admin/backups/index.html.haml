@@ -1,0 +1,31 @@
+.row
+  .col-lg-12
+    %h1 Listing Backups
+.row
+  .col-lg-12
+    = grid(@backups_grid) do |g|
+      - g.column name: "Time", attribute: "backup_time", filter: false do |backup|
+        - backup.backup_time
+      - g.column name: "URL", filter: false do |backup|
+        - backup.s3_url
+      - if can? :manage, Backup
+        - g.column class: "wice-grid-icons-columns" do |backup|
+          - link_to backup.file_url do
+            %i.fa.fa-download.fa-lg{title: "Download"}
+        - g.column class: "wice-grid-icons-columns" do |backup|
+          - link_to restore_admin_backup_path(backup), data: { confirm: 'Are you sure?' } do
+            %i.fa.fa-undo.fa-lg{title: "Restore"}
+        - g.column class: "wice-grid-icons-columns" do |backup|
+          - link_to destroy_admin_backup_path(backup), method: :delete, data: { confirm: 'Are you sure?' } do
+            %i.fa.fa-trash-o.fa-lg{title: "Delete"}
+- if can? :manage, Backup
+  .row
+    .col-lg-12
+      = link_to 'New backup', create_admin_backups_path, class: "btn btn-primary"
+- if can? :manage, Backup
+  .row
+    .col-lg-12
+      %h1 Restore Backup
+      = form_tag upload_admin_backups_url, id: "upload_backup_form", multipart: true do
+        = file_field_tag "upload_file", class: "form-control search_work", placeholder: 'Upload File', accept: "text/x-sql, text/sql, text/plain"
+        = submit_tag "Restore", class: "btn btn-primary", :id => "restore_backup"

@@ -1,0 +1,49 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Add new contact
+.modal-body
+  = form_for contact, :url => admin_create_contact_url, :html => {:method => :post, :remote => true} do |f|
+    .row
+      .col-md-12.form-group
+        = f.label :honorific
+        = f.text_field :honorific, :class => "form-control"
+    .row
+      .col-md-12.form-group
+        = f.label :first_name
+        = f.text_field :first_name, :class => "form-control", :required => true
+    .row
+      .col-md-12.form-group
+        = f.label :last_name
+        = f.text_field :last_name, :class => "form-control"
+    .row
+      .col-md-12.form-group
+        = f.label :title
+        = f.text_field :title, :class => "form-control"
+    .row
+      .col-md-12.form-group
+        = f.label :company
+        = f.text_field :company, :class => "form-control"
+    .row
+      .col-md-12.form-group
+        = f.label :phone
+        = f.text_field :phone, :class => "form-control"
+    .row
+      .col-md-12.form-group
+        = f.label :fax
+        = f.text_field :fax, :class => "form-control"
+    .row
+      .col-md-12.form-group
+        = f.label :website
+        = f.text_field :website, :class => "form-control"
+    .row
+      .col-md-12.form-group
+        = f.label :email
+        = f.email_field :email, :class => "form-control"
+    .row
+      .col-md-6
+        %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+          Close
+      .col-md-6.text-right
+        = f.submit :value => "Save", :class => 'btn btn-primary'

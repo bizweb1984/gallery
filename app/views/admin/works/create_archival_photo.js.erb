@@ -1,0 +1,7 @@
+<% if @success %>
+  $('#archival_photo_overlay').modal("hide");
+  $('.flash_notification').append("<div class='alert alert-info'><button class='close' data-dismiss='alert'>×</button>Archival photo was successfully created.</div>");
+  setTimeout(function() {location.reload()}, 5000)
+<% else %>
+  $('#archival_photo_overlay .modal-header').append("<div class='alert alert-danger fade in'><button class='close' data-dismiss='alert'>×</button><%= @errors %></div>");
+<% end %>

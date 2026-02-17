@@ -1,0 +1,11 @@
+<% if @work.present? %>
+  $("#show_work_info").html("<%= j(render :partial => 'work_info', :locals => {:work => @work}) %>");
+  $("#inventory_inventoriable_id").val("<%= @work.id %>");
+  <% if @inventory_history.present? %>
+    $("#inventory_history").html("<%= j(render :partial => 'inventory_history', :collection => @inventory_history) %>");
+    <% if @last_inventory.inventory_timestamp %>
+      $("#inventory_inventory_date").val("<%= @last_inventory.inventory_timestamp.strftime('%m-%d-%Y') %>");
+      $("#inventory_inventory_time").val("<%= @last_inventory.inventory_timestamp.strftime('%l:%M %p') %>");
+    <% end %>
+  <% end %>
+<% end %>

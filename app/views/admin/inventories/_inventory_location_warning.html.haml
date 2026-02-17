@@ -1,0 +1,18 @@
+.modal-body
+  Do you want to add inventory location?
+  = form_for inventory_location, :url => admin_inventory_locations_path(inventory_location), :html => {:method => :post, :remote => true} do |f|
+    .row
+      .col-md-12.form-group
+        = f.hidden_field :name
+    .hidden
+      .row
+        .col-md-12.form-group
+          = f.fields_for :note do |note|
+            = note.label :note
+            = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, InventoryLocation) ? false : true)
+    .row
+      .col-md-6
+        %a.btn.btn-danger#no-added-inventory-location{:href => "#", :"data-dismiss" => "modal"}
+          No
+      .col-md-6.text-right
+        = f.submit :value => "Yes", :class => 'btn btn-primary'

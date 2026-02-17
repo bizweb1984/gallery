@@ -1,0 +1,41 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    New Photo Entry
+.modal-body
+  .row
+    %p.field_titles
+      Name of Owner
+    %input#owner.text_box_modal{:name => "owner", :type => "input", :value => "Jonathan &amp; David"}/
+  .row
+    .col-md-4
+      %p.field_titles
+        Acquired
+      %p
+        %input#datepickerPR1.date_box_modal{:type => "text"}/
+    .col-md-4.centered
+      %p
+      \&nbsp;TO
+    .col-md-4
+      %p.field_titles
+        Transfered
+      %p
+        %input#datepickerPR2.date_box_modal.align-right{:align => "right", :type => "text"}/
+  .row.creditline
+    %p.field_titles.works_pubn_title
+      Credit Line
+    %textarea.works_pubn_box{:name => "description", :rows => "8"}
+      Public View of the Provenance
+  .row.provnotes
+    %p.field_titles.works_pubn_title
+      Private Notes
+    %textarea.works_pubn_box{:name => "description", :rows => "8"}
+      Notes on the Provenance entry go here
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close
+    .col-md-6.text-right
+      %a.btn.btn-primary{:href => "#", :"data-dismiss" => "modal"}
+        Save

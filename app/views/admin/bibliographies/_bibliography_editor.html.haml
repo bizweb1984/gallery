@@ -1,0 +1,30 @@
+%li
+  .row
+    .col-md-6.form-group
+      %span
+        = text_area_tag "verbose_entry_#{bibliography_editor.id}", bibliography_editor.verbose_entry.present? ? bibliography_editor.verbose_entry : bibliography_editor.show_virtual_entry, :class => "form-control verbose_entry", :rows => '5', :disabled => ((can? :editor, Bibliography) ? false : true), :"data-id" => bibliography_editor.id
+        = link_to "Reset", "#", :class => "bibliography_editor_reset", :"data-text" => bibliography_editor.verbose_entry.present? ? bibliography_editor.verbose_entry : bibliography_editor.show_virtual_entry, :"data-id" => bibliography_editor.id
+      %span{:id => "update_message_#{bibliography_editor.id}"}
+    .col-md-5.form-group
+      .col-md-6
+        = bibliography_editor.bibliography
+        %br
+        %div{:id => "vb_issue_#{bibliography_editor.id}"}
+          - if bibliography_editor.issue?
+            = button_tag "MARKED AS ISSUE", :type => "button", :class => "btn btn-warning mark_as_issue", :id => "mark_as_issue_#{bibliography_editor.id}", :"data-id" => bibliography_editor.id
+          - else
+            = button_tag "MARK AS ISSUE", :type => "button", :class => "btn btn-primary mark_as_issue", :id => "mark_as_issue_#{bibliography_editor.id}", :"data-id" => bibliography_editor.id
+      .col-md-6
+        = text_area_tag :note_issue, bibliography_editor.note_issue.present? ? bibliography_editor.note_issue : "", :class => "form-control note_issue", :rows => '5', :placeholder => "Leave note about issue", :"data-id" => bibliography_editor.id
+    .col-md-1.form-group
+      Status
+      %span
+      = link_to history_admin_bibliography_path(bibliography_editor), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true do
+        %i.fa.fa-history.fa-lg{:title => "History"}
+      %div{:id => "vb_status_#{bibliography_editor.id}"}
+        - if bibliography_editor.is_complete?
+          = button_tag "COMPLETE", :type => "button", :class => "btn btn-success is_complete", :id => "is_complete_#{bibliography_editor.id}", :"data-id" => bibliography_editor.id
+        - else
+          = button_tag "PENDING", :type => "button", :class => "btn btn-primary is_complete", :disabled => (bibliography_editor.issue ? true : false), :id => "is_complete_#{bibliography_editor.id}", :"data-id" => bibliography_editor.id
+      %br
+      = "ID: #{bibliography_editor.id}"

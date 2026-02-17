@@ -1,0 +1,11 @@
+%li{:id => "works_#{work.id}"}
+  = image_tag default_work_image_url(work, :thumb), :class => "img-responsive"
+  .row
+    .col-md-6.form-group
+      = work.title
+    - if can? :manage, Work
+      .col-md-6.form-group
+        = check_box_tag cbt_name, work.id, (remove ||=false) ? false : ((associated ||=false) ? associated.works.include?(work) : temp_works.include?(work)), :class => "selected_works"
+        %br
+        - if bibliography ||=false
+          = link_to "Note", "#", :"data-toggle" => "modal", :"data-target" => "#note_overlay", :"data-objectid" => work.id, :"data-parentid" => bibliography.id, :class => "note_overlay"

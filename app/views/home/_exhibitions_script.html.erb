@@ -1,0 +1,9 @@
+<script type='text/javascript'>
+  var md = new MobileDetect(window.navigator.userAgent);
+  if(md.mobile()) {
+    $('.dropdown-period ul li:first-child').show();
+    $('body').on('click', "a[data-toggle='dropdown']", function() {
+      return false;
+    });
+  }  
+</script>

@@ -1,0 +1,3 @@
+$("#thumbnail_works").html("<%= j render :partial => 'work_thumbnail', :collection => @works %>");
+$(".thumb_works_pagination").html("<%= j paginate @works, :remote => true %>")
+$("#limit_order_form").attr("action", "<%= request.original_url %>");

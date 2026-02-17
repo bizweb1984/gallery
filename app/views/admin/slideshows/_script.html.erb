@@ -1,0 +1,110 @@
+<script type='text/javascript'>
+  $('#home_slideshow').sortable({
+    update: function(){
+      $.ajax({
+        type: 'post',
+        data: $('#home_slideshow').sortable('serialize'),
+        dataType: 'script',
+        url: "<%= sort_slideshow_admin_slideshows_path(:place => 'home') %>"
+      });
+    }
+  });
+
+  $('#works_slideshow').sortable({
+    update: function(){
+      $.ajax({
+        type: 'post',
+        data: $('#works_slideshow').sortable('serialize'),
+        dataType: 'script',
+        url: "<%= sort_slideshow_admin_slideshows_path(:place => 'works') %>"
+      });
+    }
+  });
+
+  $('#selected_paintings_slideshow').sortable({
+    update: function(){
+      $.ajax({
+        type: 'post',
+        data: $('#selected_paintings_slideshow').sortable('serialize'),
+        dataType: 'script',
+        url: "<%= sort_slideshow_admin_slideshows_path(:place => 'selected_paintings') %>"
+      });
+    }
+  });
+
+  $('#selected_drawings_slideshow').sortable({
+    update: function(){
+      $.ajax({
+        type: 'post',
+        data: $('#selected_drawings_slideshow').sortable('serialize'),
+        dataType: 'script',
+        url: "<%= sort_slideshow_admin_slideshows_path(:place => 'selected_drawings') %>"
+      });
+    }
+  });
+
+  $('#timeline_slideshow').sortable({
+    update: function(){
+      $.ajax({
+        type: 'post',
+        data: $('#timeline_slideshow').sortable('serialize'),
+        dataType: 'script',
+        url: "<%= sort_slideshow_admin_slideshows_path(:place => 'timeline') %>"
+      });
+    }
+  });
+
+  $('body').on('click', '.edit_caption', function() {
+    $.ajax({
+        type: 'get',
+        dataType: 'script',
+        url: "/admin/slideshows/"+$(this).attr('data-objectid')+"/edit"
+    });
+    return false;
+  });
+
+  $('body').on('click', '.add_works_overlay', function () {
+    var place = $(this).data('place');
+    if($('#slideshow_place').length == 0) {
+      $('<input>').attr({
+        type: 'hidden',
+        id: 'slideshow_place',
+        name: 'slideshow[place]',
+        value: place
+      }).appendTo('form#new_slideshow');
+    }
+    else {
+      $('#slideshow_place').val(place);
+    }
+  });
+  $('body').on('click', '.add_archival_photos_overlay', function () {
+    var place = $(this).data('place');
+    if($('#slideshow_place').length == 0) {
+      $('<input>').attr({
+        type: 'hidden',
+        id: 'slideshow_place',
+        name: 'slideshow[place]',
+        value: place
+      }).appendTo('form#new_slideshow');
+    }
+    else {
+      $('#slideshow_place').val(place);
+    }
+  });
+
+  var gridster = $(".gridster ul").gridster({
+    widget_margins: [10, 10],
+    widget_base_dimensions: ["auto", 120],
+    max_cols: 6,
+    draggable: {
+      stop: function(e, ui, $widget) {
+        $.ajax({
+          type: 'post',
+          data: { gridster_position: gridster.serialize() },
+          dataType: 'script',
+          url: "<%= sort_slideshow_admin_slideshows_path(:place => 'scrapbook') %>"
+        });
+      }
+    }
+  }).data('gridster');
+</script>

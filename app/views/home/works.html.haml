@@ -1,0 +1,101 @@
+﻿.white-section
+  .container
+    .row
+      .col-md-12
+        %h3.title.selected Selected Paintings
+    .row
+      .col-md-12
+        .row
+          .col-md-12.swiper-container.home-swiper
+            .swiper-wrapper
+              = render partial: 'swiper_partial', locals: { slideshows: @selected_paintings}
+          %ul.list-inline.text-right.home_carousel-controls
+            %li
+              .slideshow-recordset
+            %li
+              %a
+                = image_tag("works_pres/works_pres_2.png", :class => "img-rounded img-responsive button-prev")
+            %li
+              %a
+                = image_tag("works_pres/works_pres_3.png", :class => "img-rounded img-responsive button-next")
+            %li
+              %a
+                = image_tag("slider_btn-pause.png", :class => "img-rounded img-responsive button-pause")
+    .session
+      %h3.title Selections Of Works
+      .row.session
+        .col-sm-6.col-md-3
+          .thumb
+            %a.select_work_type{href: "#", :"data-type" =>"drawings", :"data-src" => select_work_type_home_index_path}
+              = image_tag("works_pres/works_pres_5.png", :class => "img-rounded img-responsive")
+              .capt
+                %b Drawings
+        .col-sm-6.col-md-3
+          .thumb
+            %a.select_work_type{href: "#", :"data-type" =>"lithographs", :"data-src" => select_work_type_home_index_path}
+              = image_tag("works_pres/works_pres_6.png", :class => "img-rounded img-responsive")
+              .capt
+                %b Lithographs
+        .col-sm-6.col-md-3
+          .thumb
+            %a.select_work_type{href: "#", :"data-type" =>"murals", :"data-src" => select_work_type_home_index_path}
+              = image_tag("works_pres/works_pres_7.png", :class => "img-rounded img-responsive")
+              .capt
+                %b Murals
+        .col-sm-6.col-md-3
+          .thumb
+            %a.select_work_type{href: "#", :"data-type" =>"paintings", :"data-src" => select_work_type_home_index_path}
+              = image_tag("works_pres/works_pres_8.png", :class => "img-rounded img-responsive")
+              .capt
+                %b Paintings
+.gray-section{style: "margin-bottom:-30px"}
+  .container
+    .row
+      .col-md-3.col-sm-3
+        %h4.title
+          Browse The Paintings
+        %ul.list-unstyled.catabrowse.accordion-body#collapse-two
+          %li
+            = link_to search_result_home_index_url('search[tag]' => "Early") do
+              %span{style: "color: #EB8787"} 1930 - 1943
+              %span   Early Work
+          %li
+            = link_to search_result_home_index_url('search[tag]' => "Murals") do
+              %span{style: "color: #D17272"} 1940 - 1947
+              %span   Murals
+          %li
+            = link_to search_result_home_index_url('search[tag]' => "Abstract") do
+              %span{style: "color: #A76060"} 1950 - 1959
+              %span   Abstract Work
+          %li
+            = link_to search_result_home_index_url('search[tag]' => "Figurative") do
+              %span{style: "color: #854949"} 1960 - 1969
+              %span   A Return to Figurative
+          %li
+            = link_to search_result_home_index_url('search[tag]' => "Late") do
+              %span{style: "color: #5E3232"} 1970 - 1980
+              %span   Late Work
+      .col-md-3.col-sm-3
+        %h4.title
+          MUSEUM COLLECTIONS
+        .description
+          Philip Guston's paintings and drawings are part of the permanent collections of 134 museums in the United States and abroad.
+          Listed by city and state or country, <a href='/home/museum_collection' class='home-grey'>Museum Collection</a> pages included all Guston holdings, with access to complete details on every work. A searchable <a href='/home/museum_collection_list' class='home-grey'>museum database</a> is on the homepage for the Catalogue Raisonné.
+      .col-md-3.col-sm-3
+        %h4.title
+          EXHIBITIONS
+        .description
+          The art of Philip Guston has been widely shown. To date, it has been featured in approximately 130 solo exhibitions at 164 venues all over the world. With the work of other artists, his paintings and drawings have been included in over 1800 group shows. Every known exhibition, whether solo or group, can be found <a href='/home/exhibitions?type=all' class='home-grey'>here</a>, illustrated with the specific works shown. A searchable <a href='/home/catalogue_raisonne' class='home-grey'>exhibition database</a> is on the homepage for the Catalogue Raisonné.
+      .col-md-3.col-sm-3
+        %h4.title
+          BIBLIOGRAPHY
+        .description
+          All known published references to Philip Guston's life and works can be found in a searchable <a href='/home/bibliography' class='home-grey'>bibliographic database</a> on the hompage for the Catalogue Raisonné. Relevant references for each work are listed on the CR pages for individual works.
+.hidden
+  #home_catalogue_raisonne.cbox-read-more
+    = @home_catalogue_raisonne.content.html_safe
+  #home_current.cbox-read-more
+    = @home_current.content.html_safe
+    .hidden
+= content_for :scripts do
+  = render :partial => 'slideshow_script'

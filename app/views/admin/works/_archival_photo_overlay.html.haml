@@ -1,0 +1,14 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    New Archival Photo
+.modal-body
+  = form_for archival_photo, :as => :archival_photo, :url => create_archival_photo_admin_work_path(work), :method => :post, :remote => true do |f|
+    = render :partial => 'admin/archival_photos/form', :locals => {:f => f}
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close
+= content_for :scripts do
+  = render :partial => 'admin/archival_photos/script'

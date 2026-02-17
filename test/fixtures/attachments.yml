@@ -1,0 +1,30 @@
+# == Schema Information
+#
+# Table name: attachments
+#
+#  id              :integer          not null, primary key
+#  file_name       :string(255)
+#  attachable_type :string(255)
+#  attachable_id   :integer
+#  attachment_type :string(255)
+#  file_number     :string(255)
+#  created_at      :datetime
+#  updated_at      :datetime
+#  is_viewable     :boolean          default(FALSE)
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  file_name: MyString
+  attachable_type: MyString
+  attachable_id: 1
+  type: 
+  file_number: MyString
+
+two:
+  file_name: MyString
+  attachable_type: MyString
+  attachable_id: 1
+  type: 
+  file_number: MyString

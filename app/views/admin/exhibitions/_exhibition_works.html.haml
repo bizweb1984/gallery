@@ -1,0 +1,15 @@
+.row
+  .col-md-12
+    = form_for exhibition, :url => admin_exhibition_delete_selected_works_path(exhibition), :html => {:method => :delete, :remote => true} do |f|
+      = hidden_field_tag "exhibition[work_ids][]"
+      .row
+        .col-md-3
+          %h4 Included Works
+        .col-md-3
+          = link_to "Add Works", "#", class: "btn btn-primary", id: 'add_works_button', :disabled => ((can? :manage, Exhibition) ? false : true)
+        .col-md-3
+          = link_to "Sort Works", resort_admin_exhibition_url(exhibition), method: :post, class: "btn btn-primary", :disabled => ((can? :manage, Exhibition) ? false : true)
+        .col-md-3.form-group
+          = f.submit "Remove Selected", data: { confirm: "Are you sure?" }, :class => "btn btn-danger", :disabled => ((can? :manage, Exhibition) ? false : true)
+      %ul#included_works_exhibition.list-thumbnail-works
+        = render :partial => 'shared/work', :collection => exhibition_works, :locals => {:cbt_name => 'exhibition[work_ids][]', :parent => exhibition, :parent_works => exhibition.exhibition_works}

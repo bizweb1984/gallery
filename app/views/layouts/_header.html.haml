@@ -1,0 +1,69 @@
+.container
+  .navbar-header.hidden-lg.hidden-md
+    %button.navbar-toggle.collapsed{"data-target" => ".bs-navbar-collapse", "data-toggle" => "collapse", type: "button"}
+      %span.sr-only Menu
+      %span.icon-bar
+      %span.icon-bar
+      %span.icon-bar
+    = link_to home_index_url do
+      = image_tag "logo.png", :class => "header-logo img-responsive"
+  %nav.menu.collapse.navbar-collapse.bs-navbar-collapse
+    %ul.navigation.navbar-nav
+      %li.dropdown
+        %a.dropdown-toggle{"data-toggle" => "dropdown", href: "#"}
+          Work
+          %b.caret
+        %ul.dropdown-menu
+          %li
+            %a{href: "/home/works"} Work Home Page
+          %li
+            %a{href: "/home/catalogue_raisonne"} Catalogue Raisonné
+          %li
+            %a{href: "/home/chronology"} Chronology
+          %li
+            %a{href: "/home/exhibitions"} Exhibitions
+          %li
+            %a{href: "/home/museum_collection_list"} Public Collections
+          %li
+            %a{href: "#"} A Selection Of Paintings
+          %li
+            %a{href: "#"} A Selection Of Drawings
+          %li
+            %a{href: "/home/a_retrospective_view"} A Retrospective View
+      %li.dropdown
+        %a.dropdown-toggle{"data-toggle" => "dropdown", href: ""}
+          Life
+          %b.caret
+        %ul.dropdown-menu
+          %li
+            %a{href: "/home/life_home"} Life Home Page
+          %li
+            %a{href: "/home/chronology"} Chronology
+          %li
+            %a{href: "/home/scrapbook"} Scrapbook
+          %li
+            %a{href: "#"} Timeline
+          %li
+            %a{href: "#"} Selected Bibliography
+          %li
+            %a{href: "#"} Film & Audio
+          %li
+            %a{href: "#"} Awards - Honors
+          %li
+            %a{href: "#"} PG Library
+          %li
+            %a{href: "#"} Ephemera
+      %li
+        %a{href: "/home/catalogue_raisonne"} Catalogue Raisonné
+      %li
+        %a{href: "#"} Current
+      %li
+        %a{href: "#"} Call For Work
+      - if user_signed_in?
+        %li.hidden-lg.hidden-md.hidden-sm
+          = link_to "Logout", destroy_user_session_url, :method => :delete
+      - else
+        %li.hidden-lg.hidden-md.hidden-sm
+          = link_to "Login", new_user_session_url
+        %li.hidden-lg.hidden-md.hidden-sm
+          = link_to "Register", new_user_registration_url

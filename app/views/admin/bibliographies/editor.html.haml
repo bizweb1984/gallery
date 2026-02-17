@@ -1,0 +1,32 @@
+.row
+  .col-md-12.text-center.biblio_editor_pagination
+    = paginate @bibliographies
+.row
+  .col-md-12.form-group
+    .row.form-group
+      = form_tag editor_admin_bibliographies_url, :method => "get", :id => "search_biblio_editor_form" do
+        .col-md-2
+          = text_field_tag "q[biblio_id]", @biblio_id, :class => "form-control id", :placeholder => 'ID'
+        .col-md-2
+          = text_field_tag "q[bibliography]", @bibliography, :class => "form-control bibliography", :placeholder => 'Bibliography'
+        .col-md-2
+          = select_tag "q[issue]", options_for_select([ ["Issue", "true"] ], :selected => @issue), prompt: '-- Marked As --', :class => "form-control", :id => "marked_as_biblio_editor"
+        .col-md-1
+          = label_tag "per", "Per page"
+        .col-md-1
+          = select_tag "per", options_for_select([ ["20", "20"], ["50", "50"], ["100", "100"] ], :selected => @per), :class => "form-control", :id => "per_biblio_editor"
+        .col-md-1
+          = label_tag "order", "Order By"
+        .col-md-2
+          = select_tag "order", options_for_select([ ["ID", "id DESC"], ["Bibliography", "bibliography DESC"], ["Complete", "is_complete DESC"], ["Issue", "issue DESC"] ], :selected => @order), prompt: '-- Order By --', :class => "form-control", :id => "order_biblio_editor"
+.row
+  .col-md-12.form-group
+    %ul#biblio_editor
+      = render :partial => "bibliography_editor", :collection => @bibliographies
+.row
+  .col-md-12.text-center.biblio_editor_pagination
+    = paginate @bibliographies
+
+.modal.fade#history_content
+= content_for :scripts do
+  = render :partial => 'editor_script'

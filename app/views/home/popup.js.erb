@@ -1,0 +1,5 @@
+$(".swiper-wrapper", ".swiper-content").append("<%= j render :partial => 'art_work_slide', :collection => @works %>");
+$(".swiper-wrapper", ".swiper-nav").append("<%= j render :partial => 'art_work_nav', :collection => @works %>");
+<% if @page %>
+  $("#popup_pagination").data("pagination", "<%= @page %>")
+<% end %>

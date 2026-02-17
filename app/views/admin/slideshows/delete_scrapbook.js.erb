@@ -1,0 +1,3 @@
+<% if @success %>
+  $("#scrapbook_slideshow").html("<%= j render :partial => 'slideshow', :collection => @scrapbook_slideshow, :locals => {:remove => true, :cbt_name => 'scrapbook_slideshow[archival_photo_ids][]'} %>");
+<% end %>

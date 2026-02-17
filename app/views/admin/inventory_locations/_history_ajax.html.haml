@@ -1,0 +1,28 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Inventory Location History
+.modal-body
+  .row
+    .col-lg-12
+      - if inventory_location_changes.present?
+        %ul.list-group
+          - inventory_location_changes.each do |inventory_location_change|
+            %li.list-group-item
+              .row
+                .col-lg-3
+                  = slashed_date(inventory_location_change.created_at)
+                .col-lg-8
+                  = raw(inventory_location_change.content)
+        .row
+          .col-lg-12
+            .pagination.pagination-sm.non_border
+              = paginate inventory_location_changes, :remote => true
+      - else
+        %h3
+          There's no history for this inventory location
+  .row
+    .col-md-6
+      %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+        Close

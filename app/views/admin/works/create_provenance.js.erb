@@ -1,0 +1,13 @@
+<% if @success %>
+  $("#proverlay").modal("hide");
+  $('.flash_notification').append("<div class='alert alert-info'><button class='close' data-dismiss='alert'>×</button>Successfully add new provenance</div>");
+  setTimeout(function() {location.reload()}, 5000)
+<% else %>
+  if($('.alert-danger').length > 0) {
+    $('.alert-danger').show().fadeOut(4000);
+  }
+  else {
+    $('#proverlay .modal-header').append("<div class='alert alert-danger fade in'><button class='close' data-dismiss='alert'>×</button><%= @errors %></div>");
+    $('.alert-danger').show().fadeOut(4000);
+  }
+<% end %>

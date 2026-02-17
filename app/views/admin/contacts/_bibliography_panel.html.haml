@@ -1,0 +1,23 @@
+.panel.panel-default
+  .panel-heading
+    .row
+      .col-md-4
+        = link_to ("Bibliography" + " (" + (bibliographies.size).to_s + ")"),
+          "#bibliographies_list", :"data-toggle" => "collapse", :"data-parent" => "#accordion"
+  .panel-collapse.collapse.in#bibliographies_list
+    .panel-body
+      .row
+        .col-md-12.container-striped
+          - bibliographies.each do |bibliography|
+            - unless bibliography.new_record?
+              .row
+                .col-md-12
+                  - if bibliography.author.present?
+                    = bibliography.author.name_only + ", "
+                  - if bibliography.entity.present?
+                    = bibliography.entity.publisher_name  + ", "
+                  - if bibliography.venue.present?
+                    = bibliography.venue.venue_name + ", "
+                  = link_to bibliography.bibliography,
+                    edit_admin_bibliography_path(bibliography), :target => "_blank"
+                  = bibliography.publish_date.to_s

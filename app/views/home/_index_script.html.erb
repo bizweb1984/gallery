@@ -1,0 +1,94 @@
+<script type='text/javascript'>
+  $(function(){
+    function paintings_swiper(transition_time, delay_time, size) {
+      var home_swiper = $('.home-swiper').swiper({
+        autoplay: transition_time,
+        loop: true,
+        speed: delay_time,
+        onInit: function(swiper) {
+          $('.slideshow-recordset').html('Image '+(swiper.activeLoopIndex+1)+' of  '+size);
+        },
+        onSlideChangeStart: function(swiper) {
+          $('.slideshow-recordset').html('Image '+(swiper.activeLoopIndex+1)+' of  '+size);
+        }
+      });
+      $('.button-next').click(function(){
+        home_swiper.swipeNext();
+      });
+      $('.button-prev').click(function(){
+        home_swiper.swipePrev();
+      });
+      $('.button-pause').click(function(){
+        home_swiper.stopAutoplay();
+      });
+      var md = new MobileDetect(window.navigator.userAgent);
+      if (md.mobile()) {
+        $('.swiper-slide img').css("width", "auto");
+        var imgHeight = $(".swiper-slide").height();
+        $('.swiper-slide img').css("height", (imgHeight - 30 + "px"));
+      }
+    }
+
+    paintings_swiper(<%= @selected_painting.transition_time %>, <%= @selected_painting.delay_time %>, +<%= @selected_paintings.size %>);
+
+    $(document).on('click', '#selected_drawing_slideshow', function() {
+      $('#slideshow_title').html('Selected Drawings');
+      var home_swiper = $('.home-swiper').swiper();
+      var slides = [
+        <% @selected_drawings.each do |drawing| %>
+          <%=raw "'<div class=\"swiper-slide\"><div class=\"home-slideshow-container\">#{image_tag(default_work_image_url(drawing.sourceable, :slideshow), class: 'img-responsive')}<p>#{drawing.caption}</p></div></div>'," %>
+        <% end %>
+      ];
+      home_swiper.stopAutoplay();
+      home_swiper.removeAllSlides();
+      home_swiper.appendSlide(slides);
+      home_swiper.startAutoplay();
+      return false;
+    });
+
+    $(document).on('click', '#mural_slideshow', function() {
+      $('#slideshow_title').html('Murals');
+      var home_swiper = $('.home-swiper').swiper();
+      var slides = [
+        <% @murals.each do |drawing| %>
+          <%=raw "'<div class=\"swiper-slide\"><div class=\"home-slideshow-container\">#{image_tag(default_work_image_url(drawing.sourceable, :slideshow), class: 'img-responsive')}<p>#{drawing.caption}</p></div></div>'," %>
+        <% end %>
+      ];
+      home_swiper.stopAutoplay();
+      home_swiper.removeAllSlides();
+      home_swiper.appendSlide(slides);
+      home_swiper.startAutoplay();
+      return false;
+    });
+
+    $(document).on('click', '#litograph_slideshow', function() {
+      $('#slideshow_title').html('Litographs');
+      var home_swiper = $('.home-swiper').swiper();
+      var slides = [
+        <% @litographs.each do |drawing| %>
+          <%=raw "'<div class=\"swiper-slide\"><div class=\"home-slideshow-container\">#{image_tag(default_work_image_url(drawing.sourceable, :slideshow), class: 'img-responsive')}<p>#{drawing.caption}</p></div></div>'," %>
+        <% end %>
+      ];
+      home_swiper.stopAutoplay();
+      home_swiper.removeAllSlides();
+      home_swiper.appendSlide(slides);
+      home_swiper.startAutoplay();
+      return false;
+    });
+
+    $(document).on('click', '#selected_painting_slideshow', function() {
+      $('#slideshow_title').html('Selected Paintings');
+      var home_swiper = $('.home-swiper').swiper();
+      var slides = [
+        <% @selected_paintings.each do |drawing| %>
+          <%=raw "'<div class=\"swiper-slide\"><div class=\"home-slideshow-container\">#{image_tag(default_work_image_url(drawing.sourceable, :slideshow), class: 'img-responsive')}<p>#{drawing.caption}</p></div></div>'," %>
+        <% end %>
+      ];
+      home_swiper.stopAutoplay();
+      home_swiper.removeAllSlides();
+      home_swiper.appendSlide(slides);
+      home_swiper.startAutoplay();
+      return false;
+    });
+  });
+</script>

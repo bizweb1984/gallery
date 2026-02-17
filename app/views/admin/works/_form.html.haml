@@ -1,0 +1,131 @@
+.row
+  .col-md-6.form-group
+    = f.label :title
+    = f.text_field :title, :class => "form-control", :required => true, :disabled => ((can? :manage, Work) ? false : true)
+    %p
+  .col-md-3.form-group
+    = f.label :medium_type_id, "Medium"
+    = f.select :medium_type_id, medium_types, {:include_blank => "Select One"}, {:class => "form-control", :disabled => ((can? :manage, Work) ? false : true)}
+  .col-md-1.form-group
+    %br
+    = f.label :is_circa, :class => 'checkbox-inline' do
+      = f.check_box :is_circa, :disabled => ((can? :manage, Work) ? false : true)
+      Circa
+  .col-md-2.form-group
+    = f.label :circa, "Time Period"
+    = f.text_field :circa, :class => "form-control", :placeholder => "1969-1970", :disabled => ((can? :manage, Work) ? false : true)
+.row
+  .col-md-4
+    .row
+      .col-md-5.form-group.nopadding-right
+        .row
+          .col-lg12.nopadding-right
+            = label_tag "height_view", "Height"
+        .row
+          .col-lg-6.nopadding-right
+            = text_field_tag "height_view", "", :class => "form-control change_unit littlepadding", :disabled => ((can? :manage, Work) ? false : true)
+          .col-lg-6.nopadding
+            = select_tag "height_decimal", options_for_select(INCHES), :class => "form-control change_unit nopadding", :disabled => ((can? :manage, Work) ? false : true)
+      .col-md-2
+        X
+      .col-md-5.form-group.nopadding-right
+        .row
+          .col-lg12.nopadding-right
+            = label_tag "width_view", "Width"
+        .row
+          .col-lg-6.nopadding-right
+            = text_field_tag "width_view", "", :class => "form-control change_unit littlepadding", :disabled => ((can? :manage, Work) ? false : true)
+          .col-lg-6.nopadding
+            = select_tag "width_decimal", options_for_select(INCHES), :class => "form-control change_unit nopadding", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-2.form-group
+    = f.hidden_field :width
+    = f.hidden_field :height
+    = hidden_field_tag 'original_unit'
+    = label_tag "change_unit", "Units"
+    = select_tag "change_unit", options_for_select(MEASUREMENTS), :class => "form-control change_unit", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-3.form-group
+    = f.label :dimention_notes, "Unit Notes"
+    = f.text_field :dimention_notes, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-3.form-group
+    = f.label :cr_number, 'CR#'
+    = f.text_field :cr_number, :class => "form-control", :required => true, :disabled => ((can? :manage, Work) ? false : true), :style => "background-color:#ffcccc"
+    = f.label :old_cr, 'Old CR#'
+    = f.text_field :old_cr, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+
+.row
+  .col-md-3.form-group
+    = f.label :last_known_location, "Location"
+    = f.text_field :last_known_location, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-3.form-group
+    = f.label :last_known_date, "Location Date"
+    = f.text_field :last_known_date, :class => "form-control cds", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-3.form-group
+    = f.label :location_note, "H&W#"
+    = f.text_field :location_note, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-3.form-group
+    = f.label :estate_number, "Estate#"
+    = f.text_field :estate_number, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+.row
+  .col-md-3.form-group
+    = f.label :gift_or_sale, "Status Date"
+    = f.text_field :gift_or_sale, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-3.form-group
+    = f.label :status
+    = f.text_field :status, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-3.form-group
+    = f.label :media_type_id, "Category"
+    = f.select :media_type_id, media_types, {:include_blank => "Select One"}, {:class => "form-control", :disabled => ((can? :manage, Work) ? false : true)}
+  .col-md-3.form-group
+    = f.label :mckee_number, "McKee #"
+    = f.text_field :mckee_number, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+.row
+  .col-md-6
+    .row
+      .col-md-12.form-group
+        = f.fields_for :note do |note|
+          = note.label :note
+          = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, Work) ? false : true)
+    .row.form-group
+      .col-md-12.form-group
+        = f.label :private_note, :class => "private_note_text"
+        = f.text_area :private_note, :class => "form-control", :rows => '5', :placeholder => "Type private notes here", :disabled => ((can? :manage, Work) ? false : true)
+  .col-md-6
+    .row
+      .col-md-12.form-group
+        = f.label :signed, "Signature"
+        = f.text_field :signed, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+    .row
+      .col-md-6.form-group
+        = f.label :condition, "Condition"
+        = f.text_field :condition, :class => "form-control", :disabled => ((can? :manage, Work) ? false : true)
+      .col-md-6.form-group
+        = f.label :framed, "Framed"
+        = f.select :framed, options_for_select([[''],['No frame'],['Old frame'], ['Damaged frame'],['New frame']],work.framed),{}, {:class => "form-control", :disabled => ((can? :manage, Work) ? false : true)}
+    .row.form-group
+      .col-md-12.form-group
+        = f.label :tag_list, "Tags (separate by commas)"
+        = f.text_field :tag_list, :class => "form-control", :placeholder => "Head, Bottle, Klan, Light, Square", :disabled => ((can? :manage, Work) ? false : true)
+    .row.form-group
+      .col-md-4
+        = f.submit :value => "Save Changes", :class => "btn btn-primary", :disabled => ((can? :manage, Work) ? false : true)
+      .col-md-2
+        = f.hidden_field :is_hidden
+        %a.btn.btn-default#hide_work{:onclick => "toggle_hidden()", :"data-id" => @work.id, :disabled => ((can? :manage, Work) ? false : true)}
+          - if work.is_hidden == 'true' || work.is_hidden == '1' || work.is_hidden
+            Show
+          - else
+            Hide
+      - if params[:action] == 'edit'
+        .col-md-3
+          = link_to 'History', history_admin_work_path(work), :"data-toggle" => "modal", :"data-target" => "#history_content", :"data-remote" => true, :class => 'btn btn-info'
+      .col-md-3
+        = link_to 'Back', admin_works_path, :class => "btn btn-danger"
+:javascript
+  $('.private_note_text').bind("click", function() {
+    $('#work_private_note').each(function () {
+      this.setAttribute('style', 'height:' + (this.scrollHeight) + 'px;overflow-y:hidden;');
+    }).on('input', function () {
+      this.style.height = 'auto';
+      this.style.height = (this.scrollHeight) + 'px';
+    });
+  })

@@ -1,0 +1,44 @@
+- if provenance.contact.present? || provenance.venue.present?
+  %li{:"data-id" => provenance.id, :id => "provenance_#{provenance.id}"}
+    - if can? :manage, Work
+      = check_box_tag "is_owner[#{provenance.id}]", provenance.id, (provenance.is_owner ? true : false), :class => 'provenance_check_box', :"data-owner" => provenance.contact.present? ? provenance.contact.name_only : provenance.venue.venue_name
+    - if provenance.private_note.present?
+      = image_tag "view-a-comment-icon.png"
+    - if provenance.attachments.present?
+      %i.fa.fa-file-text-o{:title => "Document"}
+    - if can? :manage, Work
+      = link_to "#", :class => 'delete_provenance_link', :"data-objectid" => provenance.id do
+        %i.fa.fa-trash-o.fa-lg{:title => "Delete"}
+    = link_to '#', :style => 'width:100%', :class => "edit_provenance_link", :"data-objectid" => provenance.id do
+      %span{:class => "#{provenance.is_owner ? 'the_owner' : ''}"}
+        - if provenance.contact.present?
+          = provenance.contact.name_only
+        - else
+          = provenance.venue.venue_name
+      %span
+        - if provenance.date_acquired.present?
+          - if !provenance.date_transfered.present?
+            - if (provenance.date_acquired.month == 1 && provenance.date_acquired.day == 1)
+              = provenance.date_acquired.year.to_s
+            - else
+              = slashed_date(provenance.date_acquired)
+          - else
+            - if provenance.date_acquired.month == 1 && provenance.date_acquired.day == 1
+              - if provenance.date_transfered.month == 1 && provenance.date_transfered.day == 1
+                = provenance.date_acquired.year.to_s + '-' + provenance.date_transfered.year.to_s
+              - else
+                = provenance.date_acquired.year.to_s + '-' + slashed_date(provenance.date_transfered)
+            - else
+              - if provenance.date_transfered.month == 1 && provenance.date_transfered.day == 1
+                = slashed_date(provenance.date_acquired) + '-' + provenance.date_transfered.year.to_s
+              - else
+                = slashed_date(provenance.date_acquired) + '-' + slashed_date(provenance.date_transfered)
+        - else
+          - if provenance.date_transfered.present?
+            - if (provenance.date_transfered.month == 1 && provenance.date_transfered.day == 1)
+              = provenance.date_transfered.year.to_s
+            - else
+              = slashed_date(provenance.date_transfered)
+      %br
+      %span
+        = provenance.credit_line

@@ -1,0 +1,32 @@
+.row.search_result_row
+  - result = works[0]
+  .col-md-6.col-lg-6.col-xs-6.col-sm-6
+    .col-md-6.col-lg-6.col-xs-12.col-sm-6
+      = front_thumbnail(default_work_role_image_url(result, :thumb2), popup_home_url(result, :search_result => session[:search]), raisonne_view_home_index_url(result), result.popup_position)
+    .col-md-6.col-lg-6.col-xs-12.col-sm-6
+      %p
+        = link_to raisonne_view_home_index_url(result) do
+          %b
+            = "#{result.title}#{", #{result.circa}" if result.circa.present?}"
+        %br
+        = result.medium_type_display
+        %br
+        = raw "<span class='size_tooltip' data-toggle='tooltip' data-placement='top' title='#{result.measurement_in_cm}'>#{result.measurement_in_fraction_in}</span>"
+        %br
+        = result.cr_number
+  - if works[1]
+    - result = works[1]
+    .col-md-6.col-lg-6.col-xs-6.col-sm-6
+      .col-md-6.col-lg-6.col-xs-12.col-sm-6
+        = front_thumbnail(default_work_role_image_url(result, :thumb2), popup_home_url(result, :search_result => session[:search]), raisonne_view_home_index_url(result), result.popup_position)
+      .col-md-6.col-lg-6.col-xs-12.col-sm-6
+        %p
+          = link_to raisonne_view_home_index_url(result) do
+            %b
+              = "#{result.title}#{", #{result.circa}" if result.circa.present?}"
+          %br
+          = result.medium_type_display
+          %br
+          = raw "<span class='size_tooltip' data-toggle='tooltip' data-placement='top' title='#{result.measurement_in_cm}'>#{result.measurement_in_fraction_in}</span>"
+          %br
+          = result.cr_number

@@ -1,0 +1,23 @@
+.row
+  .col-md-12.form-group
+    = f.label :name
+    = f.text_field :name, :class => "form-control", :required => true
+.row
+  .col-md-12.form-group
+    = f.label :description
+    = f.text_field :description, :class => "form-control"
+.row.form-group
+  .col-md-6
+    = f.label :last_inventoried_date
+    = f.text_field :last_inventoried_date, :class => "form-control cds"
+  .col-md-6
+    = f.label :last_inventoried_time
+    = f.text_field :last_inventoried_time, :class => "form-control timepicker"
+.row
+  .col-md-12.form-group
+    = f.fields_for :note do |note|
+      = note.label :note
+      = note.text_area :note, :class => "form-control", :rows => '5', :disabled => ((can? :manage, InventoryLocation) ? false : true)
+.row.form-group
+  .col-md-12.text-right
+    = f.submit :value => "Save", :class => 'btn btn-primary', :disabled => ((can? :manage, InventoryLocation) ? false : true)

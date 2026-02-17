@@ -1,0 +1,71 @@
+<script type='text/javascript'>
+  var searchAsync = function(event) {
+    var query = {};
+    var is_filled = false;
+
+    // check previous URL and get params order if any
+    var query_string = window.location.search.substring(1);
+    var queries = query_string.split("&");
+
+    for (var i = 0; i < queries.length; i++) {
+      var temp = queries[i].split('=');
+      if(temp[1] !== "") {
+        query[temp[0]] = temp[1];
+        is_filled = true;
+      }
+    }
+
+    event.preventDefault();
+
+    if(is_filled) {
+      var params = $.param(query);
+      window.location.href = "/admin/exhibitions/title_edit?" + params;
+    }
+  };
+
+  $("input", "#search_exhibition_title_editor_form").keypress(function(event) {
+    if (event.which == 13) {
+      searchAsync(event);
+    }
+  });
+
+
+  $(".is_complete").click(function() {
+    var that = $(this);
+    var dataId = that.data("id");
+    var newValue = $("input[data-id=" + dataId + "]").val();
+    $.ajax({
+      type: 'post',
+      url: "<%= save_exhibition_title_admin_exhibitions_url %>",
+      data: {
+        id: dataId,
+        value: newValue
+      },
+      success: function() {
+      }
+    });
+  });
+
+  var timeoutId;
+  $('.verbose_entry').redactor({
+    changeCallback: function() {
+      var that = this;
+      var dataId = that.$editor.data("id");
+      var newValue = $("input[data-id=" + dataId + "]").val();
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(function() {
+        $.ajax({
+          type: 'post',
+          url: "<%= save_exhibition_title_admin_exhibitions_url %>",
+          data: {
+            id: dataId,
+            value: newValue
+          },
+          success: function() {
+            $("#update_message_"+dataId).text("The title has been updated").fadeIn('slow').delay(3000).fadeOut('slow');
+          }
+        });
+      }, 3000);
+    }
+  });
+</script>

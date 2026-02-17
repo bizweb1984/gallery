@@ -1,0 +1,11 @@
+<%
+  results_string = ""
+  @works.in_groups_of(2) do |works|
+    x = render :partial => "result", :locals => {:works => works}
+    results_string << (x).html_safe
+  end
+%>
+
+$("#results").html("<%= j results_string.html_safe %>");
+$("#result-pagination").html("<%= j paginate @works %>");
+artwork_colorbox();

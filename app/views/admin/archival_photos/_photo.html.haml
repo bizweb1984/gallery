@@ -1,0 +1,18 @@
+.row
+  .col-md-12
+    - if archival_photo.photo.present? && !archival_photo.photo.new_record?
+      = link_to default_image_url(@archival_photo), :target => "_blank" do
+        = image_tag default_image_url(@archival_photo, :normal), :class => 'img-responsive'
+    - else
+      %h5 No photo for this archival photo. Please upload a photo.
+.row
+  .col-md-12
+    = form_for new_photo, :url => url, :html => {:method => :post, :multipart => true} do |f|
+      .row
+        .col-md-8.form-group
+          = f.label :photo, "File"
+          = f.file_field :photo, :class => "form-control", :disabled => ((can? :manage, ArchivalPhoto) ? false : true)
+        .col-md-4.form-group
+          %br
+          %span.help-block
+            = f.submit :value => "Upload", :class => 'btn btn-primary', :disabled => ((can? :manage, ArchivalPhoto) ? false : true)

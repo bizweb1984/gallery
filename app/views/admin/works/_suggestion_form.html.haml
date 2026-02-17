@@ -1,0 +1,19 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Suggest Correction
+.modal-body
+  = form_tag create_suggestion_admin_works_url, :id => "work_suggestion_form" do
+    = hidden_field_tag "work_suggestion[work_id]", ''
+    = hidden_field_tag "work_suggestion[user_id]", current_user.id
+    .row
+      .col-md-12.form-group
+        = label_tag "work_suggestion[message]", "Message"
+        = text_area_tag "work_suggestion[message]", "", :class =>  "form-control"
+    .row
+      .col-md-6
+        %a.btn.btn-danger{:href => "#", :"data-dismiss" => "modal"}
+          Close
+      .col-md-6.text-right
+        = submit_tag "Save", :class => 'btn btn-primary'

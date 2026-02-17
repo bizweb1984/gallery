@@ -1,0 +1,142 @@
+- title "Life Home Page"
+.white-section
+  .container
+    .row
+      .col-md-6
+        %h2.title The Life of Philip Guston
+      .col-xs-12.col-md-6.thumb
+        %ul#myTab.nav.nav-pills.museum_tab.pull-right
+          %li.active
+            %a{"data-toggle" => "tab", href: "#brief_biography"} BRIEF BIOGRAPHY
+          %li
+            %a{"data-toggle" => "tab", href: "#full_biography"} FULL BIOGRAPHY
+    .row.session
+      #myTabContent.tab-content
+        #brief_biography.tab-pane.fade.in.active
+          .col-md-12
+            .description
+              = image_tag("life_home/life_home_1.png", :class => "img-responsive")
+              %p 1013 Born on June 27th, in Montreal, Canada (as Philip Goldstein), the youngest of Louis Goldstein's and Rachel Ehrenleib's seven children. His parents were Rusian immigrants from Odessa, who had settled in Canada around 1905.
+              %p 1919 The Goldstein family moves to Los Angeles.
+              %p 1925 Encouraged by his mother, Guston begins to draw at home, copying cartoon strips from the newspapers.
+              %p 1926 His mother enrolls him in a cartoon-drawing correspondece course from the Cleveland School of Cartooning.
+              %p 1927 He enrolls in the Los Angeles Manual Arts High School where he meets Jackson Pollock, Paul McCoy And Manuel Tolegian Jenar. Through their art teacher, John de St. Vrain Schwankovsky, the two friends are introduce to modern European art -especialy Cubist painting-, oriental philosophy, mystics Ouspensky and Krishnamurti theosophy and mystic literature. Wins the sketching drawing contest run by the newspaper The Los Angeles Times.
+        #full_biography.tab-pane.fade
+          .col-md-12
+            .description
+              = image_tag("life_home/life_home_1.png", :class => "img-responsive")
+              %p
+                %b Lorem ipsum
+                dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat
+                %br
+                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.
+              %p 1013 Born on June 27th, in Montreal, Canada (as Philip Goldstein), the youngest of Louis Goldstein's and Rachel Ehrenleib's seven children. His parents were Rusian immigrants from Odessa, who had settled in Canada around 1905.
+              %p 1919 The Goldstein family moves to Los Angeles.
+              %p 1925 Encouraged by his mother, Guston begins to draw at home, copying cartoon strips from the newspapers.
+              %p 1926 His mother enrolls him in a cartoon-drawing correspondece course from the Cleveland School of Cartooning.
+              %p 1927 He enrolls in the Los Angeles Manual Arts High School where he meets Jackson Pollock, Paul McCoy And Manuel Tolegian Jenar. Through their art teacher, John de St. Vrain Schwankovsky, the two friends are introduce to modern European art -especialy Cubist painting-, oriental philosophy, mystics Ouspensky and Krishnamurti theosophy and mystic literature. Wins the sketching drawing contest run by the newspaper The Los Angeles Times.
+        / tab-pane museumlist
+      / tab-content
+    .row.session
+      .col-md-12
+        %h2.title Archives
+      .col-md-5
+        %ul.list-unstyled.catabrowse
+          %li
+            ►
+            %a{href: "#"} SELECTED BIBLIOGRAPHY
+          %li
+            ►
+            %a{href: "#"} FILM & AUDIO
+      .col-md-5
+        %ul.list-unstyled.catabrowse
+          %li
+            ►
+            %a{href: "#"} AWARDS - HONORS
+          %li
+            ►
+            %a{href: "#"} SCRAPBOOK OF PHOTOS
+      .col-md-2
+        %ul.list-unstyled.catabrowse
+          %li
+            ►
+            %a{href: "#"} PG LIBRARY
+          %li
+            ►
+            %a{href: "#"} EPHEMERA
+    .row.session
+      .col-md-12.thumb
+        %h2.title Timeline
+        .description.hometimeline_bg
+          #timeline-scroll.timeline-scroll
+            .timeline_item
+              .timeline_header
+                %h6 1923
+              .timeline_content
+                = image_tag("timeline_1.png", :class => "img-responsive")
+                .caption
+                  %p
+                    %b Lorem ipsum
+                    %br
+                    dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod
+            .timeline_item
+              .timeline_header
+                %h6 1930
+              .timeline_content
+                = image_tag("timeline_2.png", :class => "img-responsive")
+                .caption
+                  %p
+                    %b Lorem ipsum
+                    %br
+                    dolor sit amet, consectetuer adipiscing elit
+            .timeline_item
+              .timeline_header
+                %h6 1937
+              .timeline_content
+                = image_tag("timeline_3.png", :class => "img-responsive")
+                .caption
+                  %p
+                    %b Lorem ipsum
+                    %br
+                    dolor sit amet, consectetuer
+            .timeline_item
+              .timeline_header
+                %h6 1940
+              .timeline_content
+                = image_tag("timeline_4.png", :class => "img-responsive")
+                .caption
+                  %p
+                    %b Lorem ipsum
+                    %br
+                    dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod
+            .timeline_item
+              .timeline_header
+                %h6 1950
+              .timeline_content
+                = image_tag("timeline_1.png", :class => "img-responsive")
+                .caption
+                  %p
+                    %b Lorem ipsum
+                    %br
+                    dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod
+            .timeline_item
+              .timeline_header
+                %h6 1960
+              .timeline_content
+                = image_tag("timeline_2.png", :class => "img-responsive")
+                .caption
+                  %p
+                    %b Lorem ipsum
+                    %br
+                    dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod
+            .timeline_item
+              .timeline_header
+                %h6 1970
+              .timeline_content
+                = image_tag("timeline_3.png", :class => "img-responsive")
+                .caption
+                  %p
+                    %b Lorem ipsum
+                    %br
+                    dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod
+        %h4 Take a magical journey through the life of Philip Guston

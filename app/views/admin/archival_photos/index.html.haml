@@ -1,0 +1,20 @@
+.row
+  .col-lg-6
+    %h1 Listing Archival Photos
+  .col-lg-2
+    %br
+    %span.help-block
+      - if @list_view == "archival_photos_grid"
+        = link_to "Thumbnail View", admin_archival_photos_url(:view_type => "thumbnail_view"), :class => "btn btn-primary"
+      - else
+        = link_to "List View", admin_archival_photos_url(:view_type => "listing_view"), :class => "btn btn-primary"
+.row
+  .col-lg-12
+    = render :partial => @list_view, :locals =>  { :archival_photos => @archival_photos }
+- if can? :create, ArchivalPhoto
+  .row
+    .col-lg-12
+      = link_to 'New Archival Photo', new_admin_archival_photo_path, :class => "btn btn-primary"
+.modal.fade#history_content
+= content_for :scripts do
+  = render :partial => 'index_script'

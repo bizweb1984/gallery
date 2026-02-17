@@ -1,0 +1,39 @@
+.swiper-container.swiper-content
+  .swiper-wrapper
+    - @works.each do |work|
+      - if work.photos.present?
+        .swiper-slide{:class => ("slide-active" if work.id == @work.id)}
+          .artworkview_container_parent
+            .artworkview_container
+              = image_tag default_work_image_url(work), :'data-zoom-image' => default_work_image_url(work)
+              - if is_zoom(work)
+                = link_to '#', :class => 'zoom_view', :'data-src' => popup_home_url(work.default_photo.present? ? work.default_photo.id : work.photos.rank(:thumb_position).first.id) do
+                  %i.fa.fa-lg.fa-search-plus
+          .swiper-caption
+            .swiper-title
+              %span>= work.title
+              - if work.circa.present?
+                = ", #{work.circa}"
+            = image_tag 'share_pinterest.png'
+            = image_tag 'share_share.png'
+            = link_to image_tag('share_facebook.png'), "http://www.facebook.com/sharer/sharer.php?u=#{CGI.escape raisonne_view_home_index_url(work)}", :target => "_blank"
+            .artwork-view-recordset
+            - if @page
+              #popup_pagination.hidden{:"data-pagination" => @page, :'data-src' => popup_home_url(@work, :search_result => session[:search]), :"data-total-pages" => @works.total_pages}
+.swiper-container{:class => (params[:exhibition].present? ? "swiper-nav2" : "swiper-nav")}
+  .swiper-wrapper
+    .swiper-slide.arrow-right
+      .swiper-nav-img-wrapper
+        %a{:href => "#"}
+          %i.fa.fa-8x.fa-caret-square-o-right
+    - @works.each do |work|
+      - if work.photos.present?
+        .swiper-slide{:class => ("active-nav" if work.id == @work.id)}
+          .swiper-nav-img-wrapper
+            = image_tag default_work_image_url(work, :thumb)
+    .swiper-slide.arrow-left
+      .swiper-nav-img-wrapper
+        %a{:href => "#"}
+          %i.fa.fa-8x.fa-caret-square-o-left
+.minimize_swiper
+  = link_to "HIDE THUMBNAILS", "#", :class => "hide_thumbnails"

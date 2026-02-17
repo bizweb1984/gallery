@@ -1,0 +1,8 @@
+.row
+  .col-lg-12
+    %h1 Search Works
+.row
+  .col-lg-12
+    = render :partial => 'listing_view', :locals =>  { :works => @works }
+= content_for :scripts do
+  = render :partial => 'index_script'

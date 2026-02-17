@@ -1,0 +1,9 @@
+.modal-header
+  %button.close{:"data-dismiss" => "modal", :"aria-hidden" => "true"}
+    ×
+  %h4
+    Edit Provenance Entry
+.modal-body
+  = form_for @provenance, :url => update_provenance_admin_work_url(@work, :provenanceid => @provenance.id), :html => {:method => :put, :remote => true} do |f|
+    = render :partial => "provenance_form", :locals => {:f => f, :provenance => @provenance}
+  = render partial: "upload_provenance_document", locals: {attachments: @provenance_attachments, new_attachment: @new_provenance_attachment, provenance: @provenance}

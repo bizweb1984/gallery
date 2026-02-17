@@ -1,0 +1,5 @@
+$("#saved-recordset-list").on("ajax:success", "div a.remove_saved_recordset", function(event, data, status, xhr) {
+  $(event.target).parents('.saved_recordset').fadeOut("slow", function() {
+    $(this).remove();
+  });
+});

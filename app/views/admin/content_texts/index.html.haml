@@ -1,0 +1,23 @@
+.row
+  .col-lg-12
+    %h1 Content Text
+.row
+  .col-lg-12
+    = form_tag update_texts_admin_content_texts_url, :method => :put do
+      - for content_text in @content_texts
+        = fields_for "content_texts[]", content_text do |f|
+          .row
+            .col-md-6.form-group
+              = f.hidden_field :page_type
+          .row
+            .col-md-6.form-group
+              = f.label :title
+              = f.text_field :title, :class => "form-control"
+          .row
+            .col-md-6.form-group
+              = f.label :content
+              = f.text_area :content, :class => "form-control redactor", :rows => "5"
+      - if can? :manage, ContentText
+        .row
+          .col-md-12.form-group
+            = submit_tag "Save", :class => "btn btn-primary"

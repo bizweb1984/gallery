@@ -1,0 +1,15 @@
+<% if @success %>
+  $("#proverlay").modal("hide");
+  $('.flash_notification').append("<div class='alert alert-info'><button class='close' data-dismiss='alert'>×</button>Successfully update the provenance</div>");
+  // replace provenance
+  $('li[data-id=<%= @provenance.id %>]').html("<%= j(render(:partial => 'provenance', :locals => {:provenance => @provenance})).html_safe %>")
+  $('.alert').delay(5000).fadeOut('slow');
+<% else %>
+  if($('.alert-danger').length > 0) {
+    $('.alert-danger').show().fadeOut(4000);
+  }
+  else {
+    $('#proverlay .modal-header').append("<div class='alert alert-danger fade in'><button class='close' data-dismiss='alert'>×</button><%= @errors %></div>");
+    $('.alert-danger').show().fadeOut(4000);
+  }
+<% end %>

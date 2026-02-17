@@ -1,0 +1,15 @@
+.row
+  .col-md-6.col-lg-6.col-xs-6.col-sm-6
+    .col-md-6.col-lg-6.col-xs-12.col-sm-6
+      %p
+        %b>= work.title
+        - if work.circa.present?
+          = ", #{work.circa}"
+        %br
+        = work.medium_type_display
+        %br
+        = raw "<span class='size_tooltip' data-toggle='tooltip' data-placement='top' title='#{work.measurement_in_cm}'>#{work.measurement_in_fraction_in}</span>"
+        %br
+        = work.cr_number
+    .col-md-6.col-lg-6.col-xs-12.col-sm-6
+      = image_tag default_work_image_url(work, :thumb), :class => "img-thumbnail img-responsive"

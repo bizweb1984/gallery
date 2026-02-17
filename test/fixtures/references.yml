@@ -1,0 +1,50 @@
+# == Schema Information
+#
+# Table name: references
+#
+#  id                :integer          not null, primary key
+#  work_id           :integer
+#  entity_id         :integer
+#  reference         :string(255)
+#  type_id           :integer
+#  author_id         :integer
+#  publish_date      :date
+#  volume            :string(255)
+#  part              :string(255)
+#  edition           :string(255)
+#  pages             :string(255)
+#  excerpt_id        :integer
+#  created_at        :datetime
+#  updated_at        :datetime
+#  reference_type_id :integer
+#
+
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  work_id: 1
+  entity_id: 1
+  reference: MyString
+  note_id: 1
+  type_id: 1
+  author_id: 1
+  publish_date: 2013-10-09
+  volume: MyString
+  part: MyString
+  edition: MyString
+  pages: MyString
+  excerpt_id: 1
+
+two:
+  work_id: 1
+  entity_id: 1
+  reference: MyString
+  note_id: 1
+  type_id: 1
+  author_id: 1
+  publish_date: 2013-10-09
+  volume: MyString
+  part: MyString
+  edition: MyString
+  pages: MyString
+  excerpt_id: 1

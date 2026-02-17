@@ -1,0 +1,42 @@
+$('#save_recordset h4').text('Edit Recordset');
+$('#search_set_title').val('<%= @saved_recordset.title %>').prop( "disabled", false );
+$('#search_set_id').remove();
+<% if @saved_recordset.saved_search_type == "work_recordsets" %>
+  $('<input>').attr({
+      type: 'hidden',
+      id: 'search_set_id',
+      name: 'search[set_id]',
+      value: '<%= @saved_recordset.id %>'
+  }).appendTo('#save_recordset form');
+  $('#save_recordset table').show();
+  $('#save_recordset tbody').html("<%= j render partial: 'save_recordset_list', locals: { works: @works, saved_search_type: @saved_recordset.saved_search_type } %>");
+
+  $('#save_recordset').modal("show");
+<% end %>
+
+<% if @saved_recordset.saved_search_type == "exhibition_recordsets" %>
+  $('<input>').attr({
+    type: 'hidden',
+    id: 'search_set_id',
+    name: 'search[set_id]',
+    value: '<%= @saved_recordset.id %>'
+  }).appendTo('#save_exhibition_recordset form');
+  $('#save_exhibition_recordset table').show();
+  $('#save_exhibition_recordset tbody').html("<%= j render partial: 'save_recordset_list', locals: { exhibitions: @exhibitions, saved_search_type: @saved_recordset.saved_search_type } %>");
+
+  $('#save_exhibition_recordset').modal("show");
+<% end %>
+
+<% if @saved_recordset.saved_search_type == "bibliography_recordsets" %>
+  $('<input>').attr({
+    type: 'hidden',
+    id: 'search_set_id',
+    name: 'search[set_id]',
+    value: '<%= @saved_recordset.id %>'
+  }).appendTo('#save_recordset form');
+  $('#save_recordset table').show();
+  $('#save_recordset tbody').html("<%= j render partial: 'save_recordset_list', locals: { bibliographies: @bibliographies, saved_search_type: @saved_recordset.saved_search_type } %>");
+
+  $('#save_recordset').modal("show");
+<% end %>
+

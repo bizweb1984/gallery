@@ -1,0 +1,27 @@
+/*
+* This is a manifest file that'll be compiled into application.css, which will include all the files
+* listed below.
+*
+* Any CSS and SCSS file within this directory, lib/assets/stylesheets, vendor/assets/stylesheets,
+* or vendor/assets/stylesheets of plugins, if any, can be referenced here using a relative path.
+*
+* You're free to add application-wide styles to this file and they'll appear at the top of the
+* compiled file, but it's generally better to create a new file per style scope.
+*
+*= require_self
+*= require shared/bootstrap
+*= require shared/font-awesome
+*= require shared/bootstrap-modal-bs3patch
+*= require shared/bootstrap-modal
+*= require frontend/font
+*= require frontend/jquery.mCustomScrollbar
+*= require frontend/owl.carousel
+*= require frontend/jquery-jvectormap-1.2.2
+*= require frontend/bootstrap-touch-carousel
+*= require frontend/idangerous.swiper
+*= require frontend/placeholder_polyfill.min
+*= require shared/jquery.gridster
+*= require frontend/colorbox
+*= require frontend/artworkview
+*= require frontend/style
+*/

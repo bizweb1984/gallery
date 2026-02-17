@@ -1,0 +1,57 @@
+.modal-header
+  %button.close{"aria-hidden" => "true", "data-dismiss" => "modal"}
+    ×
+  %h4
+    Advanced Search
+.modal-body#advanced_search_form
+  = form_tag admin_exhibitions_url, :method => :get do
+    .row
+      .col-md-6.form-group
+        = label_tag 'search[venue]', 'Venue'
+        = text_field_tag 'search[venue]', params[:search].present? ? params[:search][:venue] : '', :class => "form-control"
+      .col-md-6.form-group
+        = label_tag 'search[group_show]', 'Group Show'
+        = select_tag 'search[group_show]', options_for_select([["Solo", 0], ["Group", 1]], params[:search].present? ? params[:search][:group_show] : ''), :include_blank => true, :class => "form-control"
+    .row.input-daterange
+      .col-md-6.form-group
+        = label_tag 'search[opening_date_from]', 'Opening Date From'
+        = text_field_tag 'search[opening_date_from]', params[:search].present? ? params[:search][:opening_date_from] : '', :class => "form-control"
+      .col-md-6.form-group
+        = label_tag 'search[opening_date_to]', 'Opening Date To'
+        = text_field_tag 'search[opening_date_to]', params[:search].present? ? params[:search][:opening_date_to] : '', :class => "form-control"
+    .row
+      .col-md-4.form-group
+        = label_tag 'search[exhibition_title]', 'Exhibition Title'
+        = text_field_tag 'search[exhibition_title]', params[:search].present? ? params[:search][:exhibition_title] : '', :class => "form-control"
+      .col-md-4.form-group
+        %br
+        = label_tag 'search[save_search]' do
+          = check_box_tag 'search[save_search]', true, params[:search].present? ? true : false
+          Save Search
+      .col-md-4.form-group
+        = label_tag 'search[search_title]', 'Search Title'
+        = text_field_tag 'search[search_title]', params[:search].present? ? params[:search][:search_title] : '', :class => "form-control search-exhibition-title"
+    .row
+      .col-md-6
+        %a.btn.btn-danger{"data-dismiss" => "modal", href: "#"}
+          Close
+      .col-md-6.text-right
+        = submit_tag "Search", :class => 'btn btn-primary exhibition search'
+:javascript
+  $("#advanced_search_form .btn.btn-primary.exhibition.search").bind("click", function (event) {
+    event.preventDefault();
+    var chkState = $("#search_save_search").is(':checked'),
+        title = '';
+
+    if(chkState) {
+      title = $("#advanced_search_form .search-exhibition-title").val();
+      if(title=='') {
+        // $("#search_required").css("display","inherit");
+        alert("please input the value in search title field for saving search result.")
+      } else {
+        $("#advanced_search_form").find('form').submit();
+      }
+    } else {
+      $("#advanced_search_form").find('form').submit();
+    }
+  })
